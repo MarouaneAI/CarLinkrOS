@@ -2460,3 +2460,7 @@ Venció el {}	Expired on {}
 Fijar la garantía	Set warranty
 ¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.	Set today, {}, as the installation date? The CarLinkr warranty lasts 1 year. This cannot be changed afterwards.
 Fijar	Set
+Solo como recordatorio: cuenta la fecha real de instalación	Reminder only: the actual installation date applies
+¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?	Start the 1-year CarLinkr warranty today, {}?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	You can also do this later in Settings → About. Once set, it cannot be changed.
+Empezar hoy	Start today

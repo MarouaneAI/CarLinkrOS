@@ -2419,3 +2419,7 @@ Venció el {}	Verlopen op {}
 Fijar la garantía	Garantie vastleggen
 ¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.	Vandaag, {}, vastleggen als inbouwdatum? De CarLinkr-garantie geldt 1 jaar. Daarna kan dit niet meer worden gewijzigd.
 Fijar	Vastleggen
+Solo como recordatorio: cuenta la fecha real de instalación	Alleen ter herinnering: de werkelijke inbouwdatum is leidend
+¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?	De CarLinkr-garantie van 1 jaar vandaag, {}, laten ingaan?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Je kunt dit ook later doen via Instellingen → Over. Eenmaal vastgelegd kan het niet meer worden gewijzigd.
+Empezar hoy	Vandaag starten

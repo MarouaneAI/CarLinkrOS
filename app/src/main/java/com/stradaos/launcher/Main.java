@@ -14270,11 +14270,13 @@ public class Main extends Activity {
                     ask("car_tag", "Etiqueta corta (versión o placa). Déjalo vacío si no quieres", "", new Runnable() { public void run() {
                     chooseAccent(new Runnable() { public void run() {
                     chooseFontSize(new Runnable() { public void run() {
+                    wizardWarranty(new Runnable() { public void run() {
                         prefs.edit().putBoolean("setup_done", true).apply();
                         rebuild();
                         reviewShortcuts(new Runnable() { public void run() {
                             if (!askDefaultHome(new Runnable() { public void run() { pickPhoto(); } })) pickPhoto();
                         } });
+                    }});
                     }});
                     }});
                     }});
@@ -14331,7 +14333,7 @@ public class Main extends Activity {
     private void ask(final String key, String title, String def, final Runnable next) {
         final android.widget.EditText et = field();
         et.setSingleLine(true);
-        et.setText(prefs.getString(key, def));
+        et.setText(prefs.getString(key, I18n.t(def)));   // CarLinkr: voorgevulde tekst in de taal van de app (was altijd Spaans)
         et.setSelection(et.getText().length());
         FrameLayout wrap = new FrameLayout(this);
         int pad = (int) (20 * s);
@@ -18275,17 +18277,39 @@ public class Main extends Activity {
             end.setTimeInMillis(inst);
             end.add(java.util.Calendar.MONTH, CL_WARRANTY_MONTHS);
             boolean valid = System.currentTimeMillis() < end.getTimeInMillis();
-            String sub = I18n.t("Instalado el {}").replace("{}", df.format(new java.util.Date(inst))) + " · " + I18n.t("Además de tus derechos legales");
+            String sub = I18n.t("Instalado el {}").replace("{}", df.format(new java.util.Date(inst))) + " · " + I18n.t("Además de tus derechos legales") + "\n" + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación");
             String val = I18n.t(valid ? "Hasta el {}" : "Venció el {}").replace("{}", df.format(end.getTime()));
             row(c, "Garantía de CarLinkr", sub, val, null);
         }
+    }
+
+    /** CarLinkr: stap in de eerste installatie: laat de garantie vandaag ingaan, of later via Instellingen → Over. */
+    private void wizardWarranty(final Runnable next) {
+        if (prefs.getLong("cl_installed", 0) != 0) { next.run(); return; }
+        String today = I18n.sdf("d MMMM yyyy").format(new java.util.Date());
+        new TB(this, dlg())
+            .setTitle("Garantía de CarLinkr")
+            .setMessage(I18n.t("¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?").replace("{}", today) + "\n\n"
+                + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación") + "\n"
+                + I18n.t("También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar."))
+            .setPositiveButton("Empezar hoy", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (prefs.getLong("cl_installed", 0) == 0) prefs.edit().putLong("cl_installed", System.currentTimeMillis()).apply();
+                    next.run();
+                }
+            })
+            .setNegativeButton("Después", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { next.run(); }
+            })
+            .setCancelable(false)
+            .show();
     }
 
     private void warrantyConfirm() {
         String today = I18n.sdf("d MMMM yyyy").format(new java.util.Date());
         new TB(this, dlg())
             .setTitle("Fijar la garantía")
-            .setMessage(I18n.t("¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.").replace("{}", today))
+            .setMessage(I18n.t("¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.").replace("{}", today) + "\n\n" + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación"))
             .setPositiveButton("Fijar", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (prefs.getLong("cl_installed", 0) == 0) prefs.edit().putLong("cl_installed", System.currentTimeMillis()).apply();
