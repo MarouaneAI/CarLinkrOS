@@ -1,0 +1,98 @@
+# CarLinkrOS · gids OBD-II-scanner · Nederlands. Formaat: zie ObdGuide.java.
+
+== comprar | Welke scanner koop je | Welke werken en welke je beter laat liggen
+CarLinkrOS werkt met ELM327-scanners, de meest gangbare en betaalbare soort. Ze verbinden via Bluetooth of wifi.
+### Deze werken
+- "Klassieke" Bluetooth (ook aangeduid als SPP, Bluetooth 2.0 of 3.0) of dual mode. Aanbevolen: Vgate iCar Pro (Bluetooth 3.0-versie), Veepeak Mini Bluetooth, OBDLink LX en OBDLink MX+.
+- Wifi: werkt ook, maar zolang het scherm met het netwerk van de scanner verbonden is, heeft het geen internet (online kaart, weer, AI).
+- USB-kabel (ELM327 USB met een chip CH340, FTDI, PL2303 of CP2102): de beste keuze als de Bluetooth van je scherm de scanner niet ziet. Sommige schermen hebben een OTG-adapter nodig.
+### Niet kopen
+- Scanners met alleen BLE (Bluetooth Low Energy, "Bluetooth 4.0" of "alleen iPhone"), zoals de OBDLink CX: Android ziet ze niet als scanner en ze verbinden niet.
+- Heel goedkope klonen met "v2.1" erop: veel daarvan antwoorden slecht of maar half. Heb je er al een? Probeer hem gewoon; soms werkt hij.
+Tip: zoek op de doos of in de advertentie naar "Android" en "Bluetooth 3.0" of "SPP". Staat er alleen "iOS" of "BLE", dan werkt hij niet.
+
+== conector | Waar hij in moet en hoe je koppelt | De OBD-poort en de eerste verbinding
+### De poort
+Hij heeft 16 pinnen en een trapeziumvorm. Bijna altijd zit hij onder het dashboard aan de kant van de bestuurder, ter hoogte van je knieën of naast de zekeringkast; soms achter een klepje. Kun je hem niet vinden? Kijk dan in het instructieboekje van de auto.
+### Koppelen
+- Steek de scanner erin en zet het contact aan (of start de motor). Er hoort een lampje op de scanner te gaan branden.
+- Bluetooth: tik bij Verbinding op "Bluetooth-scanners in de buurt zoeken" en kies hem. Vraagt hij om een pincode, dan is dat bijna altijd 1234 of 0000.
+- Wifi: verbind het scherm met het wifinetwerk van de scanner en vul het IP en de poort in (meestal 192.168.0.10:35000).
+- USB-kabel: sluit hem aan op het scherm, kies bij Verbinding "Scanner met USB-kabel" en geef de toestemming die Android vraagt.
+- Klaar: bij de verbinding hoort "Live" te staan.
+### Verbindt hij niet?
+- Sommige schermen hebben alleen Bluetooth voor de telefoon (handsfree) en Android ziet die niet. Gebruik daar een wifi-scanner.
+- Op FYT-schermen en andere schermen waarvan de Bluetooth niet van Android zelf is, is een scanner met USB-kabel de beste keuze.
+- Bij Verbinding → "Verbindingslogboek" zie je wat de scanner antwoordde.
+Tip: staat de auto een paar dagen stil, haal de scanner er dan uit: sommige trekken de accu leeg, ook als de auto uit staat.
+>> obd_conn | Naar Verbinding
+
+== panel | Het voertuigpaneel | Wat elke meter en kleur betekent
+Het paneel schuift in vanaf de kant van de bestuurder: open het met de tab aan de rand, met een knop in de balk of via Instellingen. Het werkt boven op elk thema.
+### De drie meters
+- Koelvloeistof: de motortemperatuur. Met een warme motor is 80 tot 100 °C normaal.
+- Accu: met draaiende motor hoort hij 13,5 tot 14,8 V aan te geven (de dynamo laadt). Met de motor uit ongeveer 12,6 V.
+- Toerental: hoe snel de motor draait.
+### De kleuren
+- Groen: normaal.
+- Oranje: waarschuwing. Er is iets ongewoons; houd het in de gaten.
+- Rood: alarm. Onderneem snel actie; gaat het om de koelvloeistof, stop dan op een veilige plek.
+Daaronder staan drie kleine waarden (bijvoorbeeld snelheid, motorbelasting of brandstof): tik erop om de grafiek te zien. Nog verder naar beneden staan de actieve waarschuwingen en de storingscodes.
+>> panel | Voertuigpaneel openen
+
+== alertas | Waarschuwingen en hun grenzen | Wanneer CarLinkrOS je waarschuwt en hoe je dat aanpast
+CarLinkrOS houdt de gegevens in de gaten terwijl je rijdt en waarschuwt je op het scherm en met gesproken meldingen, ook als je in Waze zit of muziek luistert.
+- Waarschuwing (oranje): er is iets ongewoons; bijvoorbeeld koelvloeistof boven 100 °C.
+- Alarm (rood): je moet iets doen; bijvoorbeeld koelvloeistof boven 106 °C of een accu die niet laadt. Als het is ingeschakeld, opent het paneel vanzelf.
+- Je krijgt ook een waarschuwing als de koelvloeistof heel snel stijgt en als er een nieuwe storingscode verschijnt.
+### Grenzen aanpassen
+Tik bij Waarschuwingen → "Wanneer elke waarde waarschuwt" op een waarde om die wel of niet in de gaten te houden en om het niveau van waarschuwing en alarm te wijzigen. "Fabriekswaarden" zet alles terug zoals het was.
+De fabriekswaarden passen bij de meeste auto's. Wijzig ze alleen als je je auto goed kent (bijvoorbeeld een motor die normaal warmer draait).
+>> obd_alerts | Naar Waarschuwingen
+
+== codigos | Storingscodes | Wat ze betekenen en wanneer je ze wist
+Merkt de motorcomputer een storing op, dan slaat hij een code op zoals P0301. De letter geeft het systeem aan: P motor en versnellingsbak, B carrosserie, C onderstel, U netwerk.
+- In afwachting: de storing is één keer opgetreden; gebeurt het nog eens, dan wordt hij bevestigd.
+- Bevestigd: de storing is opnieuw opgetreden en kan het motorstoringslampje laten branden.
+Tik op een code om te zien wat hij betekent, hoe ernstig hij is en wat je moet doen.
+### Wanneer wis je ze
+- Pas nadat de storing is verholpen, of om te zien of hij terugkomt.
+- Schrijf de codes eerst op: de monteur gebruikt ze voor de diagnose.
+- Met de motor uit en het contact aan.
+- Wissen lost niets op: is de storing er nog, dan komt de code terug.
+- Na het wissen blijven de emissiemonitors een paar dagen op "niet klaar" staan. Dat is normaal, maar ga dan niet meteen voor de APK of een emissietest.
+>> obd_codes | Naar Storingscodes
+
+== datos | Live gegevens en grafieken | Alles wat je auto doorgeeft
+Bij Live gegevens zie je elke waarde die je auto doorgeeft: snelheid, motorbelasting, gaspedaal, luchttemperatuur, brandstof, brandstofcorrecties en meer. Elke auto geeft andere gegevens door: zie je er een niet, dan biedt je auto hem niet aan.
+- Tik op een waarde om de grafiek te openen.
+- Grafieken tonen tot 3 waarden tegelijk, van 1 tot 30 minuten.
+- Waarden met "berekend" erbij rekent CarLinkrOS uit op basis van andere gegevens (bijvoorbeeld het brandstofverbruik). Ze zijn bij benadering.
+Tip: heeft je motor geen luchtmassameter, vul dan de cilinderinhoud in bij Geavanceerd, dan klopt het brandstofverbruik beter.
+>> obd_live | Naar Live gegevens
+
+== ia | De AI aanzetten, stap voor stap | Optioneel: legt codes uit voor jouw auto
+De AI is optioneel: zonder AI legt CarLinkrOS de meest voorkomende codes al uit. Met AI krijg je uitleg voor jouw specifieke auto. Je hebt een eigen sleutel (API-sleutel) en internet op het scherm nodig.
+### Groq (gratis)
+- Ga naar console.groq.com en log in met Google of je e-mailadres. Geen creditcard nodig.
+- Ga naar "API Keys" → "Create API Key", geef hem een naam en kopieer de sleutel (hij begint met gsk_). Hij wordt maar één keer getoond.
+- In CarLinkrOS: Kunstmatige intelligentie → Aanbieder: Groq → API-sleutel: plak hem.
+Tip: doe dit in de browser op hetzelfde scherm, dan kun je de sleutel kopiëren en plakken. Doe je het op je telefoon, dan moet je hem zorgvuldig overtypen.
+### Claude of OpenAI (betaald)
+- Claude: platform.claude.com → Settings → API keys. Koop eerst tegoed bij Billing.
+- OpenAI: platform.openai.com → API keys. Werkt ook met vooraf betaald tegoed.
+- Kies in CarLinkrOS de aanbieder, plak de sleutel en kies, als erom gevraagd wordt, het model.
+### Tot slot
+- Vul "Je voertuig (voor de AI)" in: merk, model, bouwjaar, motor en versnellingsbak. Dan is het antwoord nauwkeuriger.
+- Tik op "De AI testen". Krijg je antwoord, dan ben je klaar.
+Alleen de code, het voertuig dat je invult en de motorgegevens van dat moment worden verstuurd; nooit je locatie. Elke vraag wordt door je aanbieder in rekening gebracht (bij Groq gratis binnen de limiet).
+>> obd_ai | Naar Kunstmatige intelligentie
+
+== limites | Wat niet uit te lezen is en de gesimuleerde auto | Grenzen van OBD-II en uitproberen zonder scanner
+### Wat OBD-II niet doorgeeft
+- Bandenspanning: bijna geen enkele auto geeft die via standaard OBD-II door. Daarvoor heb je een aparte set bandensensoren (TPMS) nodig.
+- De kilometerstand op het dashboard, het oliepeil en modules zoals ABS, airbags of de automaat zitten bijna nooit in de standaard.
+- Heel oude auto's en sommige oudere diesels hebben mogelijk geen OBD-II.
+### De gesimuleerde auto
+Nog geen scanner? Kies "Gesimuleerde auto" bij Verbinding om te zien hoe alles werkt: meters, gesproken waarschuwingen, een voorbeeldcode en grafieken. Binnen een paar minuten zie je een test met oververhitting en een accuwaarschuwing. Er wordt geen verbinding gemaakt met je echte auto.
+>> demo | Gesimuleerde auto proberen

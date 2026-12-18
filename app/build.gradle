@@ -1,0 +1,150 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Firma de release: se toma de variables de entorno (GitHub Actions). Sin ellas, el APK de release
+// queda sin firmar (así lo necesita F-Droid, que firma con su propia clave).
+def ksPath = System.getenv('STRADAOS_KEYSTORE')
+
+// Versión de Google Play: se compila SOLO con -Pplay (play.yml: bundleRelease -Pplay para Play, assembleDebug -Pplay para la
+// «StradaOS Play Prueba»). Sin -Pplay todo queda exactamente como antes: GitHub, F-Droid y todos los workflows no cambian.
+// Play pide targetSdk 36 y la librería de cobro de Google (minSdk 23); las pantallas Android 4.x siguen con la versión de GitHub.
+def play = project.hasProperty('play')
+
+// 2.51: llave de la prueba de temas con anuncio. Sale de la contraseña de la llave de publicación con HMAC (la misma
+// cuenta que hace worker.yml para el servicio de Cloudflare), así no se escribe en ningún archivo del repositorio.
+// Sin la contraseña (F-Droid, una compilación local o la regresión) queda vacía y la app no ofrece la prueba.
+def trialKey = ''
+// CarLinkr: uit. Anders komt er een HMAC van het sleutelwachtwoord in de APK (en de proefthema's gebruiken we niet).
+def trialPw = null
+if (trialPw) {
+    def mac = javax.crypto.Mac.getInstance('HmacSHA256')
+    mac.init(new javax.crypto.spec.SecretKeySpec(trialPw.getBytes('UTF-8'), 'HmacSHA256'))
+    trialKey = mac.doFinal('stradaos-trial-1'.getBytes('UTF-8')).encodeHex().toString()
+}
+def trialDir = new File(layout.buildDirectory.get().asFile, 'generated/trialkey')
+def trialFile = new File(trialDir, 'com/stradaos/launcher/TrialKey.java')
+trialFile.parentFile.mkdirs()
+def trialSrc = "package com.stradaos.launcher;\n\n/** Generado por app/build.gradle: no se edita ni se sube al repositorio. */\nfinal class TrialKey {\n    private TrialKey() { }\n    static final String K = \"" + trialKey + "\";\n}\n"
+if (!trialFile.exists() || trialFile.text != trialSrc) trialFile.text = trialSrc
+
+android {
+    namespace 'com.stradaos.launcher'
+    compileSdk play ? 36 : 35
+
+    defaultConfig {
+        applicationId 'nl.carlinkr.os'   // CarLinkr: eigen package-ID (de Java-package blijft com.stradaos.launcher)
+        // Android 4.1+: el objetivo del proyecto es revivir pantallas de carro antiguas.
+        minSdk play ? 23 : 16
+        // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
+        targetSdk play ? 36 : 28
+        versionCode 101              // CarLinkr: telt door vanaf hier (moet altijd hoger dan 91 blijven)
+        versionName '1.0.1'
+        manifestPlaceholders = [appLabel: 'CarLinkrOS']
+    }
+
+    signingConfigs {
+        if (ksPath) {
+            release {
+                storeFile file(ksPath)
+                storePassword System.getenv('STRADAOS_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('STRADAOS_KEY_ALIAS')
+                keyPassword System.getenv('STRADAOS_KEY_PASSWORD')
+                enableV1Signing true   // Android 4.x solo entiende la firma v1
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath) signingConfig signingConfigs.release
+        }
+        // Versión de prueba: se instala junto a la normal (otro paquete y otro nombre). En GitHub Actions se firma
+        // con la misma llave que la normal para que cada prueba nueva se instale encima de la anterior.
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-prueba'
+            manifestPlaceholders = [appLabel: play ? 'CarLinkrOS Play Test' : 'CarLinkrOS Test']
+            if (ksPath) signingConfig signingConfigs.release
+        }
+    }
+
+    // Canal.java dice en qué versión se está (GitHub o Play); el manifiesto de Play se mezcla encima del principal
+    // (quita lo que Play no permite y agrega lo que pide targetSdk 36).
+    sourceSets {
+        main.java.srcDirs += play ? 'src/play/java' : 'src/github/java'
+        main.java.srcDirs += trialDir   // TrialKey.java (2.51)
+        if (play) {
+            release.manifest.srcFile 'src/play/AndroidManifest.xml'
+            debug.manifest.srcFile 'src/play/AndroidManifest.xml'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // F-Droid: sin el bloque binario de metadatos de dependencias.
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach {
+            outputFileName = play ? "CarLinkrOS-Play-${variant.versionName}.apk" : "CarLinkrOS-${variant.versionName}.apk"
+        }
+    }
+}
+
+// API oculta de Android 4.0–4.3 (IRemoteControlDisplay) para leer la pista en reproducción.
+// 1) El stub (src/hiddenapi) se compila solo como referencia: NO entra al APK; en el equipo se usa la clase real.
+// 2) RcDisplay (src/legacy), la única clase que la extiende, se compila contra ese stub y se empaqueta en un jar
+//    que sí entra al APK. El resto del código la carga por reflexión y nunca ve la API oculta.
+def androidJar = files({ android.bootClasspath })
+def stubsDir = layout.buildDirectory.dir('intermediates/hiddenapi/stubs')
+def legacyDir = layout.buildDirectory.dir('intermediates/hiddenapi/legacy')
+
+def compileStubs = tasks.register('compileHiddenApiStubs', JavaCompile) {
+    source = fileTree('src/hiddenapi/java')
+    classpath = androidJar
+    destinationDirectory = stubsDir
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+    options.compilerArgs += ['-Xlint:-options']
+}
+def compileLegacy = tasks.register('compileLegacyRc', JavaCompile) {
+    dependsOn compileStubs
+    source = files('src/legacy/java', 'src/main/java/com/stradaos/launcher/RcCallback.java')
+    classpath = androidJar + files(stubsDir)
+    destinationDirectory = legacyDir
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+    options.compilerArgs += ['-Xlint:-options']
+}
+def legacyJar = tasks.register('legacyRcJar', Jar) {
+    // solo las clases (antes también entraba previous-compilation-data.bin, el registro de compilación incremental de Gradle)
+    from(compileLegacy.flatMap { it.destinationDirectory }) { exclude 'com/stradaos/launcher/RcCallback*' }
+    archiveFileName = 'stradaos-legacy-rc.jar'
+    destinationDirectory = layout.buildDirectory.dir('intermediates/hiddenapi')
+}
+tasks.named('preBuild') { dependsOn legacyJar }
+
+dependencies {
+    // P4: cobro de Google para los temas de pago, SOLO en la versión de Play (la de GitHub sigue sin librerías).
+    // Necesita -Pandroid.useAndroidX=true (lo pasan play.yml y regresion-play.yml).
+    if (play) {
+        implementation 'com.android.billingclient:billing:9.1.0'
+        // la librería trae kotlin-stdlib 1.8 y, por otra dependencia, kotlin-stdlib-jdk8 1.6 (clases repetidas): se alinean
+        implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    }
+    implementation files(layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar')).builtBy(legacyJar)
+}

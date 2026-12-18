@@ -1,0 +1,2401 @@
+# CarLinkrOS Â· vertaling nl
+Radio	Radio
+Cámara	Camera
+Archivos	Bestanden
+Ajustes	Instellingen
+Música	Muziek
+Navegación	Navigatie
+Navegador	Browser
+Navegador web	Webbrowser
+Equipo	Headunit
+Elige primero la app de música Bluetooth	Kies eerst de app voor Bluetooth-muziek
+Música Bluetooth	Bluetooth-muziek
+No se pudo abrir la app	Kan de app niet openen
+Mi app	Mijn app
+Mi vehículo	Mijn voertuig
+Toca para poner la foto de tu vehículo	Tik om een foto van je voertuig toe te voegen
+Velocidad	Snelheid
+Diagnóstico del mapa	Kaartdiagnose
+Buscando GPS…	Zoeken naar gps…
+Buscando GPS	Gps zoeken
+En vivo · sin internet	Live · offline
+Última posición · sin internet	Laatste positie · offline
+Mapa en vivo	Live kaart
+Última posición conocida	Laatst bekende positie
+Nada sonando	Er speelt niets
+Radio, Bluetooth o USB	Radio, Bluetooth of USB
+Internet desde la pantalla	Internet op het scherm
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	Kan “{}” niet openen. Houd de knop ingedrukt om een andere app te kiezen.
+Botón {} · {}	Knop {} · {}
+Cambiar app o función	App of functie wijzigen
+Cambiar el nombre	Naam wijzigen
+Restablecer ({})	Herstellen ({})
+Botón restablecido	Knop hersteld
+Cerrar	Sluiten
+Cerrar  ✕	Sluiten  ✕
+★  Funciones de CarLinkrOS (Música, Navegación, Android Auto…)	★  Functies van CarLinkrOS (Muziek, Navigatie, Android Auto…)
+¿Qué abre el botón {}?	Wat opent knop {}?
+Función del botón {}	Functie van knop {}
+Nombre del botón {} (vacío = el de la app)	Naam van knop {} (leeg = naam van de app)
+Guardar	Opslaan
+Cancelar	Annuleren
+Guardado: {}	Opgeslagen: {}
+Elige tu app de música	Kies je muziekapp
+Elige tu app de navegación	Kies je navigatieapp
+Automático · {}	Automatisch · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	Goedemorgen
+Buenas tardes	Goedemiddag
+Buenas noches	Goedenavond
+Diagnóstico del reproductor	Diagnose van de speler
+Accesibilidad	Toegankelijkheid
+Activa «Carátula de Android Auto» (CarLinkrOS)	Zet “Hoesafbeelding van Android Auto” (CarLinkrOS) aan
+No se pudo abrir Accesibilidad	Kan Toegankelijkheid niet openen
+Activa «Pista actual de AA» en Open Headunit	Zet “AA current track” aan in Open Headunit
+«Ninguna aplic. funciona con este accesorio USB»	“Geen geïnstalleerde apps werken met dit USB-accessoire”
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	Die melding komt van een spiegel-app die af fabriek op het scherm staat (EasyConnection/CarbitLink) en de USB inpikt vóór de app die jij hebt gekozen.\n\n1. Koppel de telefoon los.\n2. Instellingen → Apps → EasyConnection → “Gegevens wissen”.\n3. Zet de auto uit en weer aan.\n4. Staat je telefoon in Open Headunit → USB op “Genegeerd”? Tik erop om hem toe te staan.
+Abrir EasyConnection	EasyConnection openen
+No hay apps de espejo instaladas	Geen spiegel-apps geïnstalleerd
+Exportando… puede tardar un minuto	Exporteren… dit kan een minuut duren
+Diagnóstico listo	Diagnose klaar
+Se guardó en:\n{}\n\nCopia la carpeta CarLinkrDiag a una memoria USB y adjúntala en un «issue» del repositorio de CarLinkrOS en GitHub.	Opgeslagen in:\n{}\n\nKopieer de map CarLinkrDiag naar een USB-stick en voeg die toe aan een issue in de CarLinkrOS-repository op GitHub.
+12 horas	12-uursnotatie
+24 horas	24-uursnotatie
+Automático	Automatisch
+Automática	Automatisch
+Auto	Auto
+12 horas (a.m./p.m.)	12-uursnotatie (a.m./p.m.)
+Formato de hora	Tijdnotatie
+Se aplicará al reiniciar CarLinkrOS	Wordt actief als CarLinkrOS opnieuw start
+Rojo	Rood
+Naranja	Oranje
+Amarillo	Geel
+Verde	Groen
+Turquesa	Turquoise
+Azul	Blauw
+Morado	Paars
+Rosa	Roze
+Plata	Zilver
+Bienvenido a CarLinkrOS	Welkom bij CarLinkrOS
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	We stellen de launcher helemaal naar jouw smaak in: je naam, je voertuig, de kleur en de foto. Het duurt nog geen minuut en je kunt alles later aanpassen via het tandwiel ⚙.
+Empezar	Starten
+¿Cómo te llamas?	Hoe heet je?
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	Naam van het voertuig (bijv. Mazda 2, Golf GTI)
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	Korte aanduiding (uitvoering of kenteken). Laat leeg als je er geen wilt
+Después	Later
+No encontrada	Niet gevonden
+¿Qué app abre cada botón?	Welke app opent elke knop?
+Están bien	Ziet er goed uit
+Siguiente	Volgende
+Color de acento	Accentkleur
+Elegir otra foto	Andere foto kiezen
+Quitar la foto	Foto verwijderen
+Elegir foto	Foto kiezen
+Foto del vehículo	Foto van het voertuig
+¿De dónde sacamos la foto?	Waar halen we de foto vandaan?
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Tip: gebruik een foto van de zij- of voorkant van de auto. Hij wordt gebruikt zoals hij is, dus het mooist is een uitgeknipte foto (PNG zonder achtergrond) of een foto tegen een effen achtergrond.
+Memoria / USB	Opslag / USB
+Galería	Galerij
+Elige la foto	Kies de foto
+Buscando fotos…	Foto's zoeken…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	Geen foto's gevonden (.jpg/.png). Zet ze op de USB-stick of in Download.
+Quitando el fondo…	Achtergrond verwijderen…
+No se pudo abrir la imagen	Kan de afbeelding niet openen
+No se pudo abrir la imagen: {}	Kan de afbeelding niet openen: {}
+La foto ya trae fondo transparente	De foto heeft al een transparante achtergrond
+No se detectó un fondo liso (se usará tal cual)	Geen effen achtergrond gevonden (de foto wordt gebruikt zoals hij is)
+Vista previa · nivel {} de 4	Voorbeeld · niveau {} van 4
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	Voorbeeld · niveau {} van 4 (haalt ook de weerspiegeling op de vloer weg)
+Usar esta	Deze gebruiken
+Foto guardada	Foto opgeslagen
+No se pudo guardar la foto	Kan de foto niet opslaan
+Quitar más fondo	Meer achtergrond weghalen
+Quitando más fondo…	Meer achtergrond weghalen…
+No es una imagen válida	Geen geldige afbeelding
+App elegida	Gekozen app
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	Voor CarPlay is een authenticatiechip van Apple in de headunit nodig. Met alleen een app kun je het dus niet inschakelen.\n\n• Heeft je scherm ingebouwde CarPlay? Houd deze knop ingedrukt en kies de bijbehorende app (ZLink, CarLink, TLink…).\n• Zo niet, dan kun je een USB-CarPlay-adapter voor Android-schermen gebruiken (zoals Carlinkit/AutoKit): installeer de app ervan en deze knop opent hem.
+Entendido	Begrepen
+Elegir app	App kiezen
+Volver al inicio	Terug naar start
+Tu vehículo	Je voertuig
+Apariencia	Weergave
+Conexión	Verbinding
+Accesos y apps	Snelkoppelingen en apps
+Mapa y clima	Kaart en weer
+Sistema	Systeem
+Acerca de	Over
+Datos	Gegevens
+Tu nombre	Je naam
+Aparece en el saludo de la pantalla de inicio	Staat in de begroeting op het startscherm
+Nombre del vehículo	Naam van het voertuig
+Etiqueta	Aanduiding
+Versión o placa. Déjala vacía para ocultarla	Uitvoering of kenteken. Laat leeg om te verbergen
+Etiqueta (vacío para ocultarla)	Aanduiding (leeg om te verbergen)
+Foto	Foto
+Se recorta y se le quita el fondo automáticamente	Wordt automatisch bijgesneden en vrijstaand gemaakt
+Configurada	Ingesteld
+Sin foto	Geen foto
+Idioma	Taal
+Automático: el del sistema	Automatisch: de taal van het systeem
+Tema	Thema
+Modo	Modus
+Automático: claro de 6 a.m. a 6 p.m.	Automatisch: licht van 6.00 tot 18.00 uur
+Oscuro	Donker
+Claro	Licht
+Color	Kleur
+Botones, anillo del reproductor, ruta y etiquetas	Knoppen, ring van de speler, route en labels
+Reloj	Klok
+Celular	Telefoon
+Cómo conectar el celular	Hoe de telefoon verbinden
+La app que se abre al conectar por USB	De app die opent als je via USB verbindt
+Preguntar	Vragen
+App de Android Auto	App voor Android Auto
+Botón naranja de la tarjeta central	Oranje knop op de middelste kaart
+App de CarPlay	App voor CarPlay
+Requiere pantalla con CarPlay o un adaptador	Vereist een scherm met CarPlay of een adapter
+Ninguna	Geen
+Ninguno	Geen
+Ayuda	Hulp
+El celular dice «Ninguna aplic. funciona…»	De telefoon zegt “Geen geïnstalleerde apps werken…”
+Cómo evitar que EasyConnection tome el USB	Zo voorkom je dat EasyConnection de USB inpikt
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	Onderste balk (houd ze op het startscherm ingedrukt om ze te wijzigen)
+App: {}	App: {}
+Función: {}	Functie: {}
+Apps preferidas	Favoriete apps
+Se abre al tocar el reproductor	Opent als je op de speler tikt
+Toca para elegir	Tik om te kiezen
+Se abre con el botón del mapa	Opent met de kaartknop
+Apps de cada función	App per functie
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	De app die Bluetooth-audio afspeelt (om het geluid om te schakelen)
+Revisar todos los botones	Alle knoppen bekijken
+Lista rápida de qué abre cada uno, como en el asistente	Snel overzicht van wat elke knop opent, zoals in de installatiewizard
+Restablecer	Herstellen
+Restablecer accesos	Snelkoppelingen herstellen
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	De balk gaat terug naar de standaard en de fabrieksapps worden opnieuw gezocht
+Accesos restablecidos	Snelkoppelingen hersteld
+Clima	Weer
+Mostrar el clima	Weer tonen
+Arriba, junto al saludo (necesita internet)	Bovenaan, naast de begroeting (internet nodig)
+Unidad	Eenheid
+Ciudad	Plaats
+Vacío = automática por GPS	Leeg = automatisch via gps
+{} (GPS)	{} (gps)
+Ciudad (vacío = automática por GPS)	Plaats (leeg = automatisch via gps)
+App de navegación preferida	Favoriete navigatieapp
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	Opent met de kaartknop (Waze, Maps, OsmAnd…)
+Mapa	Kaart
+Brillo del mapa	Helderheid van de kaart
+Solo en modo oscuro	Alleen in donkere modus
+Bajo	Laag
+Medio	Gemiddeld
+Alto	Hoog
+Fuentes probadas y errores	Geprobeerde bronnen en fouten
+Mapa no disponible	Kaart niet beschikbaar
+Fuente del mapa (avanzado)	Kaartbron (geavanceerd)
+URL propia con {z}/{x}/{y}	Eigen URL met {z}/{x}/{y}
+Personalizada	Eigen
+URL de teselas {z}/{x}/{y} (vacío = automático)	Tegel-URL {z}/{x}/{y} (leeg = automatisch)
+© colaboradores de OpenStreetMap	© bijdragers van OpenStreetMap
+App de música	Muziekapp
+App de música preferida	Favoriete muziekapp
+Se abre al tocar el reproductor del inicio	Opent als je op het startscherm op de speler tikt
+Pista en reproducción	Nu aan het afspelen
+Carátula de Android Auto	Hoesafbeelding van Android Auto
+Lee la notificación de Open Headunit (accesibilidad)	Leest de melding van Open Headunit (toegankelijkheid)
+Activada	Aan
+Desactivada	Uit
+Activado	Aan
+Desactivado	Uit
+Música de cualquier app	Muziek uit elke app
+Android 5+: acceso a notificaciones	Android 5+: toegang tot meldingen
+No se pudo abrir el ajuste	Kan de instelling niet openen
+Fuente activa, lector de notificaciones y Bluetooth	Actieve bron, meldingenlezer en Bluetooth
+Audio Bluetooth	Bluetooth-audio
+Volver al Bluetooth al desconectar Android Auto	Terug naar Bluetooth als Android Auto verbreekt
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	Als de kabel eruit gaat, opent even de Bluetooth-muziekapp zodat het geluid via Bluetooth blijft spelen
+Escuchar el Bluetooth	Luisteren via Bluetooth
+En esta pantalla, toca ▶ en el inicio: CarLinkrOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	Tik op dit scherm op ▶ op het startscherm: CarLinkrOS zet het geluid op Bluetooth (bijvoorbeeld als je van de radio komt)
+Pasar a Bluetooth al dar play en el celular (en prueba)	Naar Bluetooth als je op de telefoon op afspelen drukt (bèta)
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	Opent even “Bluetooth-audio” en komt terug. Sommige schermen merken niet dat je op de telefoon op afspelen drukt
+Probar ahora	Nu proberen
+Abre «Audio Bluetooth» un instante y vuelve al inicio	Opent even “Bluetooth-audio” en gaat terug naar start
+Abrir la app de música Bluetooth al conectar el celular	Bluetooth-muziekapp openen als de telefoon verbindt
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	Voor schermen die Bluetooth alleen afspelen als hun app open is: opent hem even en gaat terug naar start
+App de música Bluetooth	Bluetooth-muziekapp
+La que hace sonar el Bluetooth en esta pantalla	De app die op dit scherm Bluetooth afspeelt
+Tiempo antes de volver al inicio	Tijd voor terug naar start
+Súbelo si el audio se corta al volver	Verhoog dit als het geluid wegvalt bij het teruggaan
+Abre la app de música Bluetooth y vuelve al inicio	Opent de Bluetooth-muziekapp en gaat terug naar start
+Avanzado	Geavanceerd
+Avisos extra de música	Extra muziekberichten
+Nombres de avisos (broadcast) de otros equipos	Namen van broadcasts van andere headunits
+Configurados	Instellen
+Acciones de aviso extra (separadas por coma)	Extra broadcast-acties (gescheiden door komma's)
+Ajustes del equipo	Instellingen van de headunit
+Los ajustes de la pantalla (los de la marca si los tiene)	De instellingen van het scherm (die van het merk zelf, als die er zijn)
+Asistente de configuración inicial	Installatiewizard
+Nombre, vehículo, color y foto	Naam, voertuig, kleur en foto
+Compatibilidad	Compatibiliteit
+Qué funciona en esta pantalla	Wat werkt op dit scherm
+Cada función, desde qué Android sirve y su estado aquí	Elke functie, welke Android-versie die nodig heeft en hoe die hier werkt
+Soporte	Ondersteuning
+Exportar diagnóstico	Diagnose exporteren
+Guarda información de las apps de audio en la memoria interna	Slaat informatie over de audio-apps op in het interne geheugen
+Esta pantalla:	Dit scherm:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	Let op: het scherm zegt Android {}, maar eigenlijk draait er {}.
+Requiere:	Vereist:
+Aquí:	Hier:
+Inicio, mapa, clima, velocímetro	Start, kaart, weer, snelheidsmeter
+Pista y carátula por Bluetooth	Nummer en hoesafbeelding via Bluetooth
+app Bluetooth de fábrica detectada	Bluetooth-app van de fabriek gevonden
+depende de la marca	hangt af van het merk
+Botón ▶ del inicio pasa el sonido a Bluetooth	Knop ▶ op het startscherm zet het geluid op Bluetooth
+Pantallas Clinkway / Autochips	Schermen van Clinkway / Autochips
+funciona aunque vengas de la radio	werkt ook als je van de radio komt
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	bij andere merken: “Bluetooth-muziekapp openen als de telefoon verbindt”
+activado	aan
+activada	aan
+desactivado; en algunas pantallas no detecta el play del celular	uit; sommige schermen merken niet dat je op de telefoon op afspelen drukt
+Carátula de Android Auto (Open Headunit)	Hoesafbeelding van Android Auto (Open Headunit)
+Android 4.1+ · accesibilidad	Android 4.1+ · toegankelijkheid
+falta activar la accesibilidad	toegankelijkheid nog niet aangezet
+Música de cualquier app (Spotify, YouTube…)	Muziek uit elke app (Spotify, YouTube…)
+falta dar acceso a notificaciones	toegang tot meldingen nog niet gegeven
+no disponible en {}	niet beschikbaar op {}
+Android Auto con Open Headunit	Android Auto met Open Headunit
+Android 4.1+ · cable USB	Android 4.1+ · USB-kabel
+Open Headunit instalado	Open Headunit geïnstalleerd
+falta instalar Open Headunit	Open Headunit nog niet geïnstalleerd
+Android Auto / CarPlay de la pantalla	Eigen Android Auto / CarPlay van het scherm
+Si la pantalla lo trae	Als het scherm het heeft
+no detectado	niet gevonden
+Pantalla con CarPlay o adaptador USB	Scherm met CarPlay of USB-adapter
+Mapa con internet seguro (TLS 1.2)	Kaart met beveiligd internet (TLS 1.2)
+Android 4.1+ (CarLinkrOS lo activa)	Android 4.1+ (CarLinkrOS zet het aan)
+en Android 4.x solo algunos servidores de mapas responden	op Android 4.x reageren maar enkele kaartservers
+Instalar actualizaciones desde la app	Updates installeren vanuit de app
+pide permiso «Instalar apps desconocidas»	vraagt toestemming voor “Onbekende apps installeren”
+No hay fallos registrados	Geen crashes vastgelegd
+Registro de fallos	Crashlogboek
+Borrar	Wissen
+Registro borrado	Logboek gewist
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	Gratis en open source. Een nieuw leven voor Android-autoschermen.
+Versión	Versie
+Android de la pantalla	Android van het scherm
+Real: {} · ver qué funciona aquí	Werkelijk: {} · bekijk wat hier werkt
+Cierres inesperados o bloqueos de CarLinkrOS en esta pantalla	Onverwachte crashes of vastlopers van CarLinkrOS op dit scherm
+Sin fallos	Geen crashes
+Ver	Bekijken
+Actualizaciones	Updates
+Instalado desde {}	Geïnstalleerd via {}
+Las actualizaciones llegan por esa app	Updates komen via die app
+Avisar también de versiones en GitHub	Ook melden bij versies op GitHub
+Comprobar actualizaciones automáticamente	Automatisch op updates controleren
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	Optioneel: downloads van GitHub worden niet door de winkel gecontroleerd
+Al abrir CarLinkrOS con internet, una vez al día	Als CarLinkrOS opent met internet, één keer per dag
+Actualizaciones desde GitHub	Updates van GitHub
+Instalaste CarLinkrOS desde {}. Si activas esto, CarLinkrOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	Je hebt CarLinkrOS geïnstalleerd via {}. Als je dit aanzet, controleert CarLinkrOS één keer per dag de versies op github.com/{} en biedt aan ze daar te downloaden.\n\nDie downloads worden niet door de winkel gecontroleerd. Op GitHub kan een versie iets eerder staan dan in de winkel.
+Activar	Aanzetten
+Canal de actualizaciones	Updatekanaal
+Buscar actualizaciones	Op updates controleren
+Aún no se ha comprobado	Nog niet gecontroleerd
+Última comprobación: {}	Laatst gecontroleerd: {}
+Comunidad	Community
+Dar una estrella en GitHub	Geef een ster op GitHub
+Ayuda a que más personas encuentren CarLinkrOS	Helpt meer mensen CarLinkrOS te vinden
+Dar una estrella ⭐	Geef een ster ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	Open de repository en tik op “Star”. Bedankt!
+Donar	Doneren
+Si CarLinkrOS revivió tu pantalla, invítame un café	Heeft CarLinkrOS je scherm nieuw leven ingeblazen? Trakteer me op een koffie
+Apoya el proyecto ☕	Steun het project ☕
+CarLinkrOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	CarLinkrOS is gratis. Donaties helpen om het te onderhouden en op meer schermen te testen.
+Reportar un problema o sugerir algo	Een probleem melden of iets voorstellen
+Crea un «issue» en GitHub (adjunta el diagnóstico)	Maak een issue aan op GitHub (voeg de diagnose toe)
+Reportar un problema	Een probleem melden
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta CarLinkrDiag (Sistema → Exportar diagnóstico).	Vermeld het model van je scherm en de Android-versie. Je kunt de map CarLinkrDiag toevoegen (Systeem → Diagnose exporteren).
+Código fuente	Broncode
+Licencia GPL-3.0	GPL-3.0-licentie
+Créditos y licencias	Credits en licenties
+Licencia	Licentie
+Mapas	Kaarten
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© bijdragers van OpenStreetMap, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto is een handelsmerk van Google
+Códigos QR	QR-codes
+Íconos	Pictogrammen
+Certificados raíz	Rootcertificaten
+Buscando actualizaciones…	Zoeken naar updates…
+No se pudo comprobar	Controleren mislukt
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	Dit scherm kon geen verbinding maken met GitHub ({}). Je kunt de versies op je telefoon bekijken:
+Tienes la última versión ({})	Je hebt de nieuwste versie ({})
+Fuentes consultadas:\n{}	Gecontroleerde bronnen:\n{}
+cifrado no compatible	niet-ondersteunde versleuteling
+sin internet	geen internet
+sin internet / DNS	geen internet / DNS
+tiempo agotado	time-out
+error de red	netwerkfout
+tu tienda de apps	je appwinkel
+Tienes la {} · nueva: {}	Je hebt {} · nieuw: {}
+Mejoras y correcciones.	Verbeteringen en oplossingen.
+Nueva versión de CarLinkrOS	Nieuwe versie van CarLinkrOS
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	Je hebt {} · op GitHub: {}\nWerk bij via {} zodra hij daar staat. Een download van GitHub wordt niet door de winkel gecontroleerd.
+Ver en GitHub	Bekijken op GitHub
+Descarga desde GitHub:	Downloaden van GitHub:
+Descargar e instalar	Downloaden en installeren
+Descarga la nueva versión desde:	Download de nieuwe versie via:
+Omitir esta versión	Deze versie overslaan
+Más tarde	Later
+Descargando CarLinkrOS {}…	CarLinkrOS {} downloaden…
+Descárgala desde tu celular	Download hem op je telefoon
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	Dit scherm kon het bestand niet downloaden. Scan de code, download de APK en zet hem via USB over.
+¿Disfrutando CarLinkrOS?	Bevalt CarLinkrOS?
+Si te gusta usar CarLinkrOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	Gebruik je CarLinkrOS graag? Geef het een ster op GitHub. En heeft het je scherm nieuw leven ingeblazen, trakteer me dan eens op een koffie ☕
+Dar una estrella	Geef een ster
+CarLinkrOS es gratis. Las donaciones ayudan a mantenerlo.	CarLinkrOS is gratis. Donaties helpen om het te onderhouden.
+Escanéalo con la cámara de tu celular o entra a:	Scan hem met de camera van je telefoon of ga naar:
+Abrir aquí	Hier openen
+No hay navegador disponible	Geen browser beschikbaar
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	Tik om te installeren
+Pantalla o adaptador	Scherm of adapter
+Elige la app de ajustes de tu pantalla	Kies de instellingen-app van je scherm
+No se pudieron abrir los ajustes	Kan de instellingen niet openen
+No encontré la app de {}. Elígela de la lista.	De app {} is niet gevonden. Kies hem uit de lijst.
+↺  Automático (por defecto)	↺  Automatisch (standaard)
+¿Qué app abre «{}»?	Welke app opent “{}”?
+Restablecido	Herstellen
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	Dit scherm heeft geen ingebouwde Android Auto.\n\nInstalleer de gratis app “Open Headunit” (github.com/andreknieriem/headunit-revived): zet de APK op de USB-stick of in Download en tik nog een keer op de knop. Verbind daarna de telefoon met een USB-kabel.
+Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto via USB-kabel (de Android Auto-app moet op de telefoon staan)
+Espejo de pantalla (necesita la app CarbitLink en el celular)	Scherm spiegelen (de app CarbitLink moet op de telefoon staan)
+Android Auto / CarPlay integrados en la pantalla	Android Auto / CarPlay ingebouwd in het scherm
+Otra app…	Andere app…
+¿Cómo quieres conectar tu celular?	Hoe wil je je telefoon verbinden?
+Conexión: {}. Cámbiala dejando presionado el botón.	Verbinding: {}. Wijzig dit door de knop ingedrukt te houden.
+el navegador	de browser
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	“{}” heeft een nieuwere Android-versie nodig dan dit scherm heeft. De fabrieksbrowser wordt geopend.
+No encontré un navegador. Déjalo presionado para elegir uno.	Geen browser gevonden. Houd de knop ingedrukt om er een te kiezen.
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	Sta “Onbekende apps installeren” toe voor CarLinkrOS en tik nog een keer.
+Activa «Orígenes desconocidos» y vuelve a tocar.	Zet “Onbekende bronnen” aan en tik nog een keer.
+No se pudo preparar {}	Kan {} niet voorbereiden
+No se pudo abrir el instalador para {}	Kan het installatieprogramma voor {} niet openen
+Aplicaciones  ·  Android {} (API {})	Apps  ·  Android {} (API {})
+Despejado	Helder
+Parcialmente nublado	Half bewolkt
+Nublado	Bewolkt
+Niebla	Mist
+Llovizna	Motregen
+Lluvia	Regen
+Nieve	Sneeuw
+Tormenta	Onweer
+Mapa en vivo apagado	Live kaart uit
+Rendimiento	Prestaties
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Zet dit uit als het scherm traag is: er blijft een decoratieve kaart staan en de snelheidsmeter blijft werken
+CarLinkrOS aún no es tu pantalla de inicio	CarLinkrOS is nog niet je startscherm
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige CarLinkrOS y luego «Siempre».	Daarom zie je het fabrieksmenu als je de auto start of op Start tikt.\n\nTik op “Nu instellen”, kies CarLinkrOS en daarna “Altijd”.
+Fijar ahora	Nu instellen
+Ahora no	Niet nu
+No volver a preguntar	Niet meer vragen
+Elige CarLinkrOS y toca «Siempre»	Kies CarLinkrOS en tik op “Altijd”
+Listo: CarLinkrOS es tu pantalla de inicio	Klaar: CarLinkrOS is je startscherm
+Fijar CarLinkrOS a mano	CarLinkrOS handmatig instellen
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige CarLinkrOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige CarLinkrOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir CarLinkrOS al encender» en Ajustes → Sistema.	Sommige schermen tonen geen lijst om uit te kiezen. Probeer dan dit:\n\n1. Tik op de Start-knop van het scherm (het huisje). Vraagt hij welke app je wilt gebruiken, kies dan CarLinkrOS → Altijd.\n2. Vraagt hij niets? Zoek in de instellingen van het scherm naar Apps → Standaard-apps → Startscherm-app en kies CarLinkrOS.\n3. Kies hem op Android 10 of nieuwer niet via de fabrieksmodus van het scherm (“Launcher”, “Interface” of “UI”): bij sommige merken kunnen andere apps dan niet meer openen. Op Android 4 tot en met 9 kun je die optie wel gebruiken.\n\nGaat je scherm bij het opstarten altijd terug naar het fabrieksmenu? Zet dan “CarLinkrOS openen bij opstarten” aan in Instellingen → Systeem.
+Pantalla de inicio	Startscherm
+La que aparece al encender y al tocar Inicio	Het scherm dat je ziet bij het opstarten en als je op Start tikt
+CarLinkrOS ✓	CarLinkrOS ✓
+Otra · toca para cambiar	Een ander · tik om te wijzigen
+Abrir CarLinkrOS al encender	CarLinkrOS openen bij opstarten
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Voor schermen die altijd in hun fabrieksmenu opstarten (Android 4 tot en met 9)
+¿La música Bluetooth se corta o no aparece?	Valt Bluetooth-muziek weg of zie je hem niet?
+Qué hacer en cada caso	Wat je in elk geval kunt doen
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a CarLinkrOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Valt het weg als je de Bluetooth-app verlaat? Ga weg met de Start-knop (het huisje), niet met Terug. Terug sluit de fabrieksapp, en daarmee ook de muziek.\n\n• Speelt het pas als je de Bluetooth-app opent? Zet “Bluetooth-muziekapp openen als de telefoon verbindt” aan (hier). De app opent dan even en gaat terug naar start.\n\n• Zie je het nummer niet op het startscherm (Android 5 of nieuwer)? Zet hierboven “Muziek uit elke app” aan en geef CarLinkrOS toegang tot meldingen.\n\n• Controleer in Instellingen → Snelkoppelingen en apps of bij “Bluetooth-muziek” de Bluetooth-app van je scherm staat.
+Sin permiso	Geen toestemming
+GPS apagado	Gps uit
+Unidades	Eenheden
+Automático: mph en EE. UU. y Reino Unido	Automatisch: mph in de VS en het VK
+Permisos → Ubicación → Permitir	Rechten → Locatie → Toestaan
+Activa la ubicación para CarLinkrOS en los ajustes de la pantalla	Zet locatie aan voor CarLinkrOS in de instellingen van het scherm
+Activa la ubicación (GPS)	Zet locatie (gps) aan
+Activa la ubicación (GPS) en los ajustes de la pantalla	Zet locatie (gps) aan in de instellingen van het scherm
+Sin permiso de ubicación · toca aquí	Geen locatietoestemming · tik hier
+Ubicación apagada · toca aquí	Locatie uit · tik hier
+Sin señal GPS · toca aquí	Geen gps-signaal · tik hier
+Versión de prueba	Testversie
+Simular pantalla	Scherm simuleren
+Para probar otros tamaños en una tablet o celular	Om op een tablet of telefoon andere formaten te proberen
+Real	Echt
+Aceite	Olie
+Configurar	Instellen
+¡Cambiar!	Verversen!
+Kilometraje estimado	Geschatte kilometerstand
+Próximo cambio	Volgende beurt
+Faltan {}	Nog {}
+¡Ya toca!	Het is tijd!
+Cambio de aceite	Olie verversen
+Ya hice el cambio de aceite	Ik heb de olie ververst
+Corregir el kilometraje actual	Huidige kilometerstand corrigeren
+Cambiar cada cuánto se hace	Interval wijzigen
+Desactivar el recordatorio	Herinnering uitzetten
+Recordatorio de cambio de aceite	Herinnering olie verversen
+CarLinkrOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y CarLinkrOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	CarLinkrOS kan de kilometerstand van het dashboard niet uitlezen. Vul hem één keer in, dan telt CarLinkrOS er met gps de afstand bij op die je rijdt en herinnert je eraan als het tijd is om te verversen.\n\nAf en toe kun je hem corrigeren met de echte stand op het dashboard.
+¿A cuántos {} fue el último cambio de aceite?	Kilometerstand bij de laatste olieverversing ({})
+Kilometraje actual del tablero	Huidige kilometerstand op het dashboard
+¿Cada cuántos {} cambias el aceite?	Hoeveel {} tussen twee olieverversingen?
+Escribe un número válido	Vul een geldig getal in
+Kilometraje del tablero al hacer el cambio	Kilometerstand op het dashboard bij het verversen
+Es hora del cambio de aceite	Tijd om de olie te verversen
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	De geschatte kilometerstand is ≈ {} en de olie moet ververst worden (elke {}).
+¿Ya lo hiciste?	Heb je het gedaan?
+Ya lo hice	Gedaan
+Aún no	Nog niet
+Se muestra al lado de la velocidad y avisa cuando toca	Staat naast de snelheid; waarschuwt je als het tijd is
+Kilometraje actual	Huidige kilometerstand
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	Geschat met gps. Corrigeer hem wanneer je wilt met de stand op het dashboard
+Cada cuánto	Interval
+Orientación del mapa	Richting van de kaart
+El mapa apunta	De kaart wijst
+Según tu dirección: gira con el carro mientras te mueves	Rijrichting: draait mee met de auto terwijl je rijdt
+Norte arriba	Noorden boven
+Según tu dirección	Rijrichting
+Último cambio	Laatste beurt
+Corregir el último cambio	Laatste beurt corrigeren
+¿Tu tablero marca kilómetros o millas?	Toont je dashboard kilometers of mijlen?
+Kilómetros (km)	Kilometers (km)
+Millas (mi)	Mijlen (mi)
+Revisa el último cambio	Laatste beurt controleren
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	De laatste beurt ({}) is hoger dan de huidige kilometerstand ({}). Heb je die in een andere eenheid ingevuld?
+Corregir	Corrigeren
+Guardar igual	Toch opslaan
+Kilometraje del tablero cuando se hizo	Kilometerstand op het dashboard toen het gedaan werd
+Ocultas: {}	Verborgen: {}
+Ocultar del cajón	Verbergen in de app-lade
+Información de la app	App-info
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	Verborgen. Weer tonen: Instellingen → Snelkoppelingen en apps → Verborgen apps
+Cajón de apps	App-lade
+Apps ocultas	Verborgen apps
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	Staan niet in de app-lade, maar zijn nog geïnstalleerd en beschikbaar voor de knoppen
+Buscar app	Apps zoeken
+Apps ocultas en el cajón	Apps verborgen in de app-lade
+Se muestran todas las apps	Alle apps worden getoond
+Apps ocultas: {}	Verborgen apps: {}
+Desinstalar	Verwijderen
+Salir de CarLinkrOS	CarLinkrOS verlaten
+Abrir el launcher de fábrica	De fabriekslauncher openen
+Sale de CarLinkrOS sin desinstalarlo	Verlaat CarLinkrOS zonder het te verwijderen
+Desactivar CarLinkrOS	CarLinkrOS uitschakelen
+Si la pantalla quedó atrapada en CarLinkrOS: se apaga solo, sin ventanas de Android	Zit het scherm vast in CarLinkrOS? Het schakelt zichzelf uit, zonder Android-meldingen
+Desinstalar CarLinkrOS	CarLinkrOS verwijderen
+Android pide confirmar	Android vraagt om bevestiging
+No encontré otra pantalla de inicio en este equipo	Er is geen ander startscherm gevonden op dit apparaat
+¿Cuál es el launcher de fábrica?	Welke is de fabriekslauncher?
+No se pudo abrir	Kan hem niet openen
+No encontré otra pantalla de inicio: CarLinkrOS no se puede desactivar en este equipo	Er is geen ander startscherm gevonden: CarLinkrOS kan op dit apparaat niet uitgeschakeld worden
+¿Desactivar CarLinkrOS?	CarLinkrOS uitschakelen?
+CarLinkrOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	CarLinkrOS is dan niet langer het startscherm, opent niet meer bij het opstarten en de fabriekslauncher komt terug. Android vraagt niets ter bevestiging, dus het werkt ook als het scherm vastzit.\n\nWil je het later weer gebruiken? Verwijder het via de instellingen van het scherm en installeer het opnieuw.
+Desactivar	Uitschakelen
+Diseño del inicio	Indeling van het startscherm
+Reproductor de música	Muziekspeler
+Ponlo del lado del conductor para tenerlo a la mano	Zet hem aan de kant van de bestuurder, dan is hij binnen handbereik
+Derecha	Rechts
+Izquierda	Links
+Tarjeta del vehículo	Voertuigkaart
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	Verberg je hem, dan gaat de snelheid naar boven en krijgen de kaart en de speler meer ruimte
+Barra de botones	Knoppenbalk
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	Zijkant: de knoppen gaan opzij en alles wordt groter op lage schermen zoals 1280×480
+Normal	Normaal
+Compacta	Compact
+Lateral	Zijkant
+Aceite: configurar	Olie: instellen
+¡Cambiar aceite!	Olie verversen!
+Aceite: {}	Olie: {}
+Mapa sin conexión	Offline kaart
+Archivo del mapa	Kaartbestand
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	Een .map-bestand (bijv. netherlands.map) in het geheugen van het scherm of op een USB-stick: de kaart werkt zonder internet
+Error	Fout
+No se pudo abrir: {}	Kan niet openen: {}
+Toca para dejar de usarlo	Tik om niet meer te gebruiken
+Mapa sin conexión quitado	Offline kaart verwijderd
+¿Dónde consigo el mapa?	Waar haal ik de kaart vandaan?
+Mapas gratis de OpenStreetMap por país	Gratis OpenStreetMap-kaarten per land
+Buscando mapas…	Kaarten zoeken…
+No se encontró ningún mapa	Geen kaart gevonden
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	Er staan geen .map-bestanden in het geheugen van het scherm of op aangesloten USB-sticks. Tik op “Zo kom je eraan” om te zien waar je er een downloadt.
+Cómo conseguirlo	Zo kom je eraan
+Elige el mapa	Kies de kaart
+No se pudo usar este archivo	Dit bestand is niet bruikbaar
+Debe ser un mapa de mapsforge (.map) copiado completo.	Het moet een mapsforge-kaart (.map) zijn die volledig is gekopieerd.
+Mapa sin conexión listo: {}	Offline kaart klaar: {}
+Sin permiso de almacenamiento no se pueden buscar mapas	Zonder toestemming voor opslag kunnen er geen kaarten gezocht worden
+Última posición · mapa sin conexión	Laatste positie · offline kaart
+no se encuentra el archivo	bestand niet gevonden
+sin permiso para leer el archivo	geen toestemming om het bestand te lezen
+no es un mapa de mapsforge (.map)	geen mapsforge-kaart (.map)
+el archivo está incompleto (¿se copió entero?)	het bestand is onvolledig (is het helemaal gekopieerd?)
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. Download op een computer of telefoon de kaart van je land (mapsforge-formaat, gratis):\ndownload.mapsforge.org/maps/v5\n\nNederland:\ndownload.mapsforge.org/maps/v5/europe/netherlands.map\n\n2. Zet hem op een USB-stick of in de map Download van het scherm.\n\n3. Tik in Instellingen → Kaart en weer → Offline kaart op “Kaartbestand” en kies hem.\n\nDe kaart wordt op het startscherm gebruikt, ook als er internet is. Bijwerken? Download een nieuwe en vervang het bestand.
+Toca para dejar de usarlo o borrarlo	Tik om niet meer te gebruiken of te verwijderen
+Descargar un mapa	Kaart downloaden
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	Kies je land: de kaart wordt gratis gedownload van OpenStreetMap (mapsforge) en werkt zonder internet
+Cargando la lista de mapas…	Lijst met kaarten laden…
+No se pudo cargar la lista de mapas	Kan de lijst met kaarten niet laden
+Revisa la conexión a internet e inténtalo de nuevo.	Controleer je internetverbinding en probeer het opnieuw.
+por regiones	per regio
+Elige el continente	Kies het werelddeel
+Tamaño	Grootte
+Se guarda en	Opgeslagen in
+Espacio libre	Vrije ruimte
+memoria	opslag
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	Kost data: het beste via wifi of met een ruim databundel. Je kunt het scherm gewoon blijven gebruiken; valt het signaal weg of zet je het uit, dan gaat de download later verder.
+No hay espacio suficiente en la memoria.	Er is niet genoeg vrije opslagruimte.
+Descargar	Downloaden
+Descargando el mapa… puedes seguir usando la pantalla	Kaart downloaden… je kunt het scherm gewoon blijven gebruiken
+Descarga en curso	Bezig met downloaden
+Descarga en pausa	Download gepauzeerd
+Pausar	Pauzeren
+Continuar	Hervatten
+Cancelar descarga	Download annuleren
+Descarga cancelada	Download geannuleerd
+Este mapa lo descargó CarLinkrOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	CarLinkrOS heeft deze kaart gedownload. Je kunt hem niet meer gebruiken of verwijderen om ruimte vrij te maken.
+Puedes dejar de usar este mapa (el archivo no se borra).	Je kunt deze kaart niet meer gebruiken (het bestand wordt niet verwijderd).
+Dejar de usarlo	Niet meer gebruiken
+Borrar el archivo	Bestand verwijderen
+Mapa borrado	Kaart verwijderd
+Mapa descargado y listo: {}	Kaart gedownload en klaar: {}
+Descargando	Downloaden
+África	Afrika
+Australia y Oceanía	Australië en Oceanië
+Centroamérica y el Caribe	Midden-Amerika en Caraïben
+Europa	Europa
+Norteamérica	Noord-Amerika
+Rusia	Rusland
+Sudamérica	Zuid-Amerika
+sin conexión, reintentando…	geen verbinding, opnieuw proberen…
+el archivo quedó incompleto	het bestand is onvolledig
+no se pudo guardar el archivo	kan het bestand niet opslaan
+no hay espacio suficiente	niet genoeg ruimte
+se cortó la descarga	de download is onderbroken
+Sin señal GPS · mapa sin conexión	Geen gps-signaal · offline kaart
+Sin señal GPS ni internet	Geen gps-signaal of internet
+Sin señal GPS · última posición	Geen gps-signaal · laatste positie
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	Auto: volgens schema. Systeem: volgt de donkere modus van het scherm (bij sommige schermen gaat die aan met de koplampen)
+Oscuro desde	Donker vanaf
+Claro desde	Licht vanaf
+Íconos de Wi-Fi y Bluetooth	Pictogrammen voor wifi en Bluetooth
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	Bovenaan, naast het weer. Tik om aan of uit te zetten; houd ingedrukt om de instellingen te openen
+¿Apagar el Wi-Fi?	Wifi uitzetten?
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	Het scherm verliest dan internet (live kaart, weer en updates).
+Apagar	Uitzetten
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	Dit scherm laat andere apps de wifi niet wijzigen: de instellingen worden geopend
+Encendiendo el Wi-Fi…	Wifi aanzetten…
+Wi-Fi apagado	Wifi uit
+¿Apagar el Bluetooth?	Bluetooth uitzetten?
+Se desconecta el celular (música y llamadas).	Je telefoon wordt dan losgekoppeld (muziek en bellen).
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	Dit scherm laat andere apps Bluetooth niet wijzigen: de instellingen worden geopend
+Encendiendo el Bluetooth…	Bluetooth aanzetten…
+Bluetooth apagado	Bluetooth uit
+Lado de la barra lateral	Positie van de zijbalk
+Automático: del lado del reproductor	Automatisch: aan de kant van de speler
+Nombres de los botones	Namen van de knoppen
+Debajo de cada ícono de la barra	Onder elk pictogram in de balk
+Permiso de ubicación: {}	Locatietoestemming: {}
+NO (toca el letrero del mapa)	NEE (tik op het label van de kaart)
+sí	ja
+GPS del equipo: {} · ubicación por red: {}	Gps van de headunit: {} · netwerklocatie: {}
+no encontrado	niet gevonden
+encendido	aan
+apagado	uit
+encendida	aan
+apagada	uit
+Última señal: {}	Laatste signaal: {}
+ninguna desde que abrió CarLinkrOS	geen sinds CarLinkrOS geopend is
+hace {} s	{} s geleden
+hace {} min	{} min geleden
+Buscando desde hace {} min	Al {} min aan het zoeken
+Posición: {}	Positie: {}
+sin GPS	geen gps
+Zoom: {}	Zoom: {}
+Mapa sin conexión: {}	Offline kaart: {}
+ninguno	geen
+error: {}	fout: {}
+{} · en uso	{} · in gebruik
+{} · fuera del área del archivo	{} · buiten het gebied van het bestand
+Teselas dibujadas desde el archivo: {} · {} ms cada una	Tegels getekend uit het bestand: {} · {} ms per stuk
+Proveedor: {}	Aanbieder: {}
+{} · ninguna fuente respondió ({} vueltas)	{} · geen enkele bron reageerde ({} rondes)
+Teselas descargadas: {} · en caché: {}	Tegels gedownload: {} · in cache: {}
+Errores seguidos: {}	Fouten op rij: {}
+Último error: {}	Laatste fout: {}
+Fuentes probadas:	Geprobeerde bronnen:
+• {}: {}	• {}: {}
+sin probar	niet geprobeerd
+certificado	certificaat
+OSM Alemania	OSM Duitsland
+OSM Francia	OSM Frankrijk
+OSM Humanitario	OSM Humanitarian
+Esri gris oscuro	Esri donkergrijs
+sin iniciar	niet gestart
+TLS listo ({}), {} raíces	TLS klaar ({}), {} rootcertificaten
+TLS listo ({}), {} raíces, {} omitidas	TLS klaar ({}), {} rootcertificaten, {} overgeslagen
+TLS no disponible: {}	TLS niet beschikbaar: {}
+Íconos de Wi-Fi y Bluetooth arriba	Pictogrammen voor wifi en Bluetooth bovenaan
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth: telefoonstatus uit de fabrieksapp; tik om hem te openen
+Tema según el modo oscuro del sistema	Thema dat de donkere modus van het systeem volgt
+Pantallas que lo cambian (p. ej. con las luces)	Schermen die hem omschakelen (bijv. met de koplampen)
+el sistema está en modo oscuro	het systeem staat in donkere modus
+el sistema está en modo claro	het systeem staat in lichte modus
+Cargando…	Laden…
+Esperando la ubicación…	Wachten op locatie…
+Máx {} · Mín {}	Max {} · Min {}
+Sensación {}	Voelt als {}
+Humedad {}	Luchtvochtigheid {}
+Viento {}	Wind {}
+PRÓXIMAS HORAS	KOMENDE UREN
+PRÓXIMOS DÍAS	KOMENDE DAGEN
+Ahora	Nu
+Hoy	Vandaag
+El clima está apagado en Ajustes → Mapa y clima	Het weer staat uit in Instellingen → Kaart en weer
+Esperando la ubicación para el clima…	Wachten op locatie voor het weer…
+Cargando el clima…	Weer laden…
+Velocidad y servicio	Snelheid en onderhoud
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	Op de voertuigkaart (of bovenaan als je die verbergt). Zet dit uit als je auto of scherm geen gps heeft: de foto neemt die ruimte in
+Aceite en el inicio	Olie op het startscherm
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	Naast de snelheid. Ook als je dit verbergt, krijg je nog steeds de melding om de olie te verversen
+Tarjeta del reproductor	Spelerkaart
+Si la ocultas, el mapa gana espacio	Verberg je hem, dan krijgt de kaart meer ruimte
+Botones de conexión	Verbindingsknoppen
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	Met één of geen knop vult het weer de vrije ruimte op de kaart
+Android Auto y CarPlay	Android Auto en CarPlay
+Solo Android Auto	Alleen Android Auto
+Solo CarPlay	Alleen CarPlay
+Botón del navegador	Navigatieknop
+El botón redondo del mapa que abre tu app de navegación	De ronde kaartknop die je navigatieapp opent
+Grande	Groot
+Muy grande	Extra groot
+Oculto	Verborgen
+Lado del botón del navegador	Kant van de navigatieknop
+Automático: del lado del reproductor (el del conductor)	Automatisch: aan de kant van de speler (de kant van de bestuurder)
+Usar la foto original, sin recortar ni quitar el fondo	Originele foto gebruiken, zonder bijsnijden of achtergrond weghalen
+Se le quita el fondo automáticamente, o la puedes usar tal cual	De achtergrond wordt automatisch weggehaald, of je gebruikt de foto zoals hij is
+Lluvia {}	Regen {}
+Abriendo la foto…	Foto openen…
+Vista previa	Voorbeeld
+Sin fondo · nivel {} de 4	Achtergrond weggehaald · niveau {} van 4
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	Achtergrond weggehaald · niveau {} van 4 (haalt ook de weerspiegeling op de vloer weg)
+Usar la foto original, con fondo	Originele foto gebruiken, met achtergrond
+Quitar el fondo	Achtergrond weghalen
+No se detectó un fondo liso: se usa la foto tal cual	Geen effen achtergrond gevonden: de foto wordt gebruikt zoals hij is
+Se usa tal cual; si quieres, le puedes quitar el fondo	Gebruikt zoals hij is; je kunt de achtergrond weghalen als je wilt
+Cantidad de botones	Aantal knoppen
+«Apps» siempre queda al final	“Apps” staat altijd als laatste
+Tamaño de los íconos	Grootte van de pictogrammen
+Pequeño	Klein
+Pequeña	Klein
+Íconos de la barra	Pictogrammen in de balk
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	Apps: het pictogram van de app die elke knop opent (radio, camera…)
+Pack de íconos	Pictogrammenpakket
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	Installeer er een (pakketten voor Nova of ADW werken) en kies het hier
+Cambia los íconos de la barra y del cajón de apps	Wijzigt de pictogrammen van de balk en de app-lade
+Ninguno (íconos de siempre)	Geen (standaardpictogrammen)
+No hay packs de íconos instalados	Geen pictogrammenpakketten geïnstalleerd
+Ese pack no trae la lista de íconos (appfilter)	Dat pakket heeft geen pictogrammenlijst (appfilter)
+Pack listo: {} íconos	Pakket klaar: {} pictogrammen
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	Zijkant: de knoppen gaan opzij en alles wordt groter op lage schermen zoals 1280×480. Verborgen: de knop Apps staat bovenaan
+Oculta	Verborgen
+Tamaño de la letra	Tekstgrootte
+Para leer mejor de lejos o que quepa más	Om beter op afstand te lezen of om meer kwijt te kunnen
+Velocímetro	Snelheidsmeter
+En la tarjeta del vehículo. Toma el color de acento	Op de voertuigkaart. Gebruikt de accentkleur
+Digital	Digitaal
+Analógico	Analoog
+Mixto	Gemengd
+Velocímetro sobre el mapa	Snelheidsmeter op de kaart
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	Rond, in een hoek van de kaart (in plaats van de snelheid bovenaan)
+Mantenimiento	Onderhoud
+Otros mantenimientos	Ander onderhoud
+Agregar mantenimiento	Onderhoud toevoegen
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	Filters, bougies, remmen, distributieriem, verzekering… Herinnert je op afstand, op tijd of wat het eerst komt
+Filtro de aire	Luchtfilter
+Bujías	Bougies
+Pastillas de freno	Remblokken
+Líquido de frenos	Remvloeistof
+Refrigerante	Koelvloeistof
+Correa de distribución	Distributieriem
+Rotación de llantas	Banden wisselen
+Alineación y balanceo	Uitlijnen en balanceren
+Revisión de la batería	Accu controleren
+Seguro obligatorio (SOAT)	Autoverzekering
+Revisión técnico-mecánica	APK
+Otro (escribe el nombre)	Anders (typ de naam)
+Nombre del mantenimiento	Naam van het onderhoud
+Por kilómetros	Op afstand
+Por tiempo	Op tijd
+Lo que llegue primero	Wat het eerst komt
+¿Cada cuántos meses?	Om de hoeveel maanden?
+¿Cada cuántos {}?	Om de hoeveel {}?
+¿A cuántos {} fue la última vez?	Bij hoeveel {} was de laatste keer?
+¿Cuándo fue la última vez?	Wanneer was de laatste keer?
+Kilometraje del tablero	Kilometerstand op het dashboard
+CarLinkrOS no puede leer el kilometraje del carro. Escríbelo una vez y CarLinkrOS le suma lo que recorras con el GPS.	CarLinkrOS kan de kilometerstand van de auto niet uitlezen. Vul hem één keer in, dan telt CarLinkrOS er met gps bij op wat je rijdt.
+Escribirlo	Invullen
+Última vez	Laatste keer
+Cambiar cada cuánto	Interval wijzigen
+Corregir la última vez	Laatste keer corrigeren
+¿Borrar «{}»?	“{}” verwijderen?
+Kilometraje del tablero al hacerlo	Kilometerstand op het dashboard toen het gedaan werd
+Es hora de: {}	Tijd voor: {}
+¡Toca: {}!	Nu nodig: {}!
+Cada {}	Elke {}
+cada {} mes	elke {} maand
+cada {} meses	elke {} maanden
+¿Cada cuánto tiempo?	Hoe vaak?
+Días	Dagen
+Semanas	Weken
+Meses	Maanden
+cada día	elke dag
+cada semana	elke week
+cada mes	elke maand
+cada {} días	elke {} dagen
+cada {} semanas	elke {} weken
+(lo primero)	(wat het eerst komt)
+{} meses	{} maanden
+{} día	{} dag
+{} días	{} dagen
+Mantenimientos	Onderhoud
+Barra de apps	App-balk
+Tarjetas	Kaarten
+Barra de arriba	Bovenbalk
+Diseño de la barra	Indeling van de balk
+Botones (déjalos presionados en el inicio para cambiarlos)	Knoppen (houd ze op het startscherm ingedrukt om ze te wijzigen)
+Texto	Tekst
+Kilometraje	Kilometerstand
+Escríbelo una vez y CarLinkrOS le suma lo que recorras con el GPS	Vul hem één keer in, dan telt CarLinkrOS er met gps bij op wat je rijdt
+Avisa cuando toca el cambio	Herinnert je eraan als het tijd is om te verversen
+En el inicio	Op het startscherm
+Mantenimiento en el inicio	Onderhoud op het startscherm
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	Naast de snelheid zie je het eerstvolgende (olie of iets anders). Meldingen krijg je ook als je dit verbergt
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	Staat naast de snelheid: zet “Snelheid en onderhoud” aan bij Startscherm
+Aceite, filtros, SOAT y más	Olie, filters, verzekering en meer
+Ahora están en su propia sección	Hebben nu een eigen onderdeel
+Al encender	Bij opstarten
+Launcher predeterminado	Standaardlauncher
+Esquina del velocímetro	Hoek van de snelheidsmeter
+Automático: arriba, en el lado contrario al botón del navegador	Automatisch: bovenaan, tegenover de navigatieknop
+Arriba a la izquierda	Linksboven
+Arriba a la derecha	Rechtsboven
+Abajo a la izquierda	Linksonder
+Abajo a la derecha	Rechtsonder
+Tamaño del velocímetro	Grootte van de snelheidsmeter
+En pantallas bajas se limita para no tapar el mapa	Op lage schermen is hij beperkt zodat hij de kaart niet bedekt
+Elige un ícono	Kies een pictogram
+Cambiar el ícono	Pictogram wijzigen
+Filtro de combustible	Brandstoffilter
+Aire acondicionado	Airco
+Lavado	Autowassen
+Fuente: {}	Bron: {}
+Pista: {}	Nummer: {}
+Carátula: {}	Hoesafbeelding: {}
+Lector de notificaciones (accesibilidad): {}	Meldingenlezer (toegankelijkheid): {}
+ACTIVO	ACTIEF
+Última notificación de Open Headunit: {}	Laatste melding van Open Headunit: {}
+ninguna	geen
+{} s, carátula {}, textos {}	{} s, hoesafbeelding {}, teksten {}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit actief: {} · telefoon via USB in Android Auto-modus: {}
+no se sabe	onbekend
+Android Auto conectado (para CarLinkrOS): {}	Android Auto verbonden (voor CarLinkrOS): {}
+App Bluetooth conectada: {}	Bluetooth-app verbonden: {}
+Audio Bluetooth automático: {}	Automatische Bluetooth-audio: {}
+desactivado	uit
+no aplica (otra marca)	niet van toepassing (ander merk)
+App de música Bluetooth: {} · abrir al conectar: {}	Bluetooth-muziekapp: {} · openen bij verbinden: {}
+no encontrada	niet gevonden
+Sonido en Bluetooth (estimado): {} · app al frente: {}	Geluid via Bluetooth (geschat): {} · app op de voorgrond: {}
+Activaciones: {}	Activeringen: {}
+Eventos Bluetooth:	Bluetooth-gebeurtenissen:
+(sin eventos)	(geen gebeurtenissen)
+no	nee
+conectado a la app Bluetooth	verbonden met de Bluetooth-app
+la app Bluetooth se cerró	de Bluetooth-app is gesloten
+se reinicia muy seguido: pausa de 15 min	start te vaak opnieuw: 15 min gepauzeerd
+activar audio: el celular no está conectado por Bluetooth	audio inschakelen: de telefoon is niet via Bluetooth verbonden
+activar audio: el celular está en pausa	audio inschakelen: de telefoon staat op pauze
+modo de audio Bluetooth solicitado	Bluetooth-audiomodus aangevraagd
+activar audio falló: {}	audio inschakelen mislukt: {}
+el celular empezó a sonar	de telefoon is begonnen met afspelen
+revisión falló: {}	controle mislukt: {}
+otra fuente al frente: {}	andere bron op de voorgrond: {}
+no se cambió: CarLinkrOS acaba de arrancar	niet omgeschakeld: CarLinkrOS is net gestart
+no se cambió: llamada en curso	niet omgeschakeld: gesprek bezig
+no se cambió: Android Auto tiene el sonido	niet omgeschakeld: Android Auto heeft het geluid
+el sonido ya es Bluetooth	het geluid staat al op Bluetooth
+celular conectado por Bluetooth	telefoon verbonden via Bluetooth
+no se abrió la app BT: cámara de reversa al frente	BT-app niet geopend: achteruitrijcamera op de voorgrond
+no se abrió la app BT: no sé qué app está al frente	BT-app niet geopend: onbekend welke app op de voorgrond staat
+no se abrió la app BT: ajustes abiertos	BT-app niet geopend: instellingen zijn open
+abierta {} para tomar el sonido (luego vuelve a {})	{} geopend om het geluid over te nemen (daarna terug naar {})
+abierta {} para tomar el sonido	{} geopend om het geluid over te nemen
+no se volvió: el usuario abrió {}	niet teruggegaan: de gebruiker heeft {} geopend
+Android Auto se desconectó	Android Auto verbroken
+Registro técnico para enviar al desarrollador (se guarda en español).	Technisch logboek voor de ontwikkelaar (blijft in het Spaans).
+Preparando {}…	{} voorbereiden…
+Copia de seguridad	Back-up
+Guardar una copia	Back-up maken
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	Instellingen, onderhoud, kilometerstand en de foto van het voertuig in één bestand, op het scherm of op een USB-stick. Er wordt niets naar internet geüpload
+Restaurar una copia	Back-up terugzetten
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	Haal alles terug na het resetten van het scherm, of zet het over naar een ander scherm
+Copia automática	Automatische back-up
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	Elke keer dat je iets wijzigt, wordt er een back-up bijgewerkt op het scherm en op de aangesloten USB-stick
+Memoria de la pantalla	Geheugen van het scherm
+Memoria USB	USB-stick
+Elegir otra carpeta…	Andere map kiezen…
+¿Dónde guardar la copia?	Waar moet de back-up worden opgeslagen?
+No se pudo abrir el selector de archivos	Kan de bestandskiezer niet openen
+No se pudo guardar la copia	Kan de back-up niet opslaan
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	Die opslag liet niet toe het bestand te schrijven. Probeer een andere of “Andere map kiezen…”.
+Copia guardada	Back-up opgeslagen
+Se guardó en:	Opgeslagen in:
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	Een fabrieksreset van het scherm kan ook het geheugen wissen: bewaar voor de zekerheid nog een back-up op een USB-stick.
+No se pudo leer el archivo	Kan het bestand niet lezen
+Buscando copias…	Back-ups zoeken…
+No se encontró ninguna copia	Geen back-up gevonden
+No hay copias de CarLinkrOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «CarLinkrOS-backup» y termina en .json.	Er staan geen back-ups van CarLinkrOS in het geheugen van het scherm of op aangesloten USB-sticks. Het bestand heet “CarLinkrOS-backup” en eindigt op .json.
+automática	automatisch
+Buscar el archivo…	Bestand zoeken…
+Elige la copia	Kies de back-up
+No se pudo restaurar	Terugzetten mislukt
+Este archivo no es una copia de seguridad de CarLinkrOS	Dit bestand is geen back-up van CarLinkrOS
+Copia del	Back-up van
+Pantalla:	Scherm:
+Ajustes guardados:	Opgeslagen instellingen:
+con la foto del vehículo	met de foto van het voertuig
+Se reemplaza toda la configuración actual de CarLinkrOS por la de la copia.	Alle huidige instellingen van CarLinkrOS worden vervangen door die uit de back-up.
+¿Restaurar esta copia?	Deze back-up terugzetten?
+Restaurar	Terugzetten
+Copia restaurada	Back-up teruggezet
+Esta copia se hizo con una versión más nueva de CarLinkrOS. Actualiza CarLinkrOS y vuelve a intentarlo	Deze back-up is gemaakt met een nieuwere versie van CarLinkrOS. Werk CarLinkrOS bij en probeer het opnieuw
+No se pudo guardar la configuración	Kan de instellingen niet opslaan
+La copia está dañada o incompleta	De back-up is beschadigd of onvolledig
+Abrir una app al encender	Een app openen bij opstarten
+CarLinkrOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	CarLinkrOS opent hem even bij het opstarten (bijvoorbeeld de radio, zodat die begint te spelen) en gaat terug naar start
+Copia de seguridad en un archivo (pantalla o USB)	Back-up naar een bestand (scherm of USB)
+en Android 10+ la carpeta se elige con el selector de archivos	op Android 10+ kies je de map met de bestandskiezer
+Diseño vertical	Staande indeling
+Pantallas en vertical (tipo Tesla)	Staande schermen (zoals bij Tesla)
+en uso	in gebruik
+esta pantalla es horizontal	dit scherm is liggend
+Pantalla completa	Volledig scherm
+Ocultar la barra del sistema	Systeembalk verbergen
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	Verbergt ook de navigatiebalk van je scherm (onder of opzij). Veeg vanaf de rand om hem even te zien
+Corrección del velocímetro	Correctie snelheidsmeter
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	Telt iets op bij de gps-snelheid of trekt het eraf, zodat hij klopt met het dashboard van je auto
+Diseño	Indeling
+Diseño de la pantalla	Schermindeling
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	Automatisch: op basis van de vorm van het scherm. Kies Staand als je scherm staand is en alles klein in het midden staat
+Horizontal	Liggend
+Vertical	Staand
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	je kunt hem kiezen in Instellingen → Startscherm → Indeling
+Área útil de la pantalla:	Bruikbaar schermoppervlak:
+Horario	Schema
+Amanecer y atardecer: se calcula con el GPS, sin internet	Zonsopkomst en zonsondergang: berekend met gps, zonder internet
+Horas fijas	Vaste tijden
+Amanecer y atardecer	Zonsopkomst en zonsondergang
+Amanecer	Zonsopkomst
+Atardecer	Zonsondergang
+oscuro desde el atardecer hasta el amanecer	donker van zonsondergang tot zonsopkomst
+Esperando la ubicación del GPS	Wachten op gps-locatie
+Mientras tanto usa las horas fijas	Gebruikt tot die tijd de vaste tijden
+Orden	Volgorde
+Usadas recientemente	Laatst gebruikt
+Instaladas recientemente	Laatst geïnstalleerd
+A mano	Handmatig
+Orden de las apps	Volgorde van de apps
+Deja presionada una app y elige «Mover» para cambiarla de lugar	Houd een app ingedrukt en kies “Verplaatsen” om de plek te wijzigen
+Mover	Verplaatsen
+Toca el lugar donde quieres poner «{}»	Tik op de plek waar je “{}” wilt neerzetten
+Pantalla en reposo	Ruststand
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	Raak je het scherm een tijdje niet aan, dan wordt het zwart met de tijd, de datum en de snelheid. Eén tik en alles is terug
+1 minuto	1 minuut
+{} minutos	{} minuten
+Después de	Na
+Tiempo sin tocar la pantalla	Tijd zonder het scherm aan te raken
+Con el diseño de velocímetro que prefieras	Met de stijl van snelheidsmeter die je wilt
+Sin velocidad	Zonder snelheid
+Color de la letra	Tekstkleur
+Blanco	Wit
+Gris suave	Zachtgrijs
+Ámbar	Amber
+Ver ahora	Nu bekijken
+Toca la pantalla para volver	Tik op het scherm om terug te gaan
+Ir a…	Ga naar…
+Recalculando…	Nieuwe route berekenen…
+Llegaste a tu destino	Je bent op je bestemming aangekomen
+Activa el mapa en vivo en Ajustes → Mapa y clima	Zet Live kaart aan in Instellingen → Kaart en weer
+Escribe una dirección o lugar	Typ een adres of plaats
+RECIENTES	RECENT
+¿A dónde vamos?	Waar wil je heen?
+Buscar	Zoeken
+Detener	Stoppen
+Buscando…	Zoeken…
+No se pudo buscar	Zoeken mislukt
+No se encontraron resultados	Geen resultaten gevonden
+Resultados	Resultaten
+Esperando señal GPS para calcular la ruta	Wachten op gps-signaal om de route te berekenen
+Calculando ruta…	Route berekenen…
+No se pudo calcular la ruta	Kan de route niet berekenen
+Cambiar destino	Bestemming wijzigen
+Silenciar voz de guía	Gesproken instructies uit
+Activar voz de guía	Gesproken instructies aan
+Vista Norte arriba	Noorden boven
+Vista en dirección de marcha	Rijrichting
+Abrir en otra app	Openen in een andere app
+Detener navegación	Navigatie stoppen
+Navegación en el mapa	Navigatie op de kaart
+Voz activada	Stem aan
+Voz silenciada	Stem uit
+En el mapa de CarLinkrOS	Op de kaart van CarLinkrOS
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	Opent met de kaartknop (Waze, Maps, OsmAnd… of ingebouwd op de kaart)
+Voz de navegación	Navigatiestem
+Indicaciones paso a paso habladas durante el recorrido	Gesproken aanwijzingen per afslag tijdens de rit
+★  En el mapa de CarLinkrOS (integrada)	★  Op de kaart van CarLinkrOS (ingebouwd)
+Guardado: Navegación en el mapa	Opgeslagen: Navigatie op de kaart
+Coordenadas	Coördinaten
+No se encontró ruta	Geen route gevonden
+Ruta recalculada	Route opnieuw berekend
+Sal por {}	Begin op {}
+Inicia el recorrido	Rijd weg
+En la rotonda, salida {} hacia {}	Neem op de rotonde afslag {} naar {}
+En la rotonda, toma la salida {}	Neem op de rotonde afslag {}
+En la rotonda, sigue hacia {}	Ga op de rotonde verder naar {}
+En la rotonda, toma la salida	Neem de afslag op de rotonde
+Haz un giro en U en {}	Keer om naar {}
+Haz un giro en U	Keer om
+Gira levemente a la derecha en {}	Houd rechts aan naar {}
+Gira levemente a la derecha	Houd rechts aan
+Gira a la derecha en {}	Sla rechtsaf naar {}
+Gira a la derecha	Sla rechtsaf
+Gira fuerte a la derecha en {}	Sla scherp rechtsaf naar {}
+Gira fuerte a la derecha	Sla scherp rechtsaf
+Gira levemente a la izquierda en {}	Houd links aan naar {}
+Gira levemente a la izquierda	Houd links aan
+Gira a la izquierda en {}	Sla linksaf naar {}
+Gira a la izquierda	Sla linksaf
+Gira fuerte a la izquierda en {}	Sla scherp linksaf naar {}
+Gira fuerte a la izquierda	Sla scherp linksaf
+Incorpórate a {}	Voeg in op {}
+Toma el desvío	Neem de oprit
+Continúa por {}	Ga verder op {}
+Sigue recto	Ga rechtdoor
+En 500 metros	Over 500 meter
+En 150 metros	Over 150 meter
+En 500 pies	Over 500 voet
+En un cuarto de milla	Over een kwart mijl
+En {}	Over {}
+Sin conexión · vuelve a la ruta	Offline · terug naar de route
+Casa	Thuis
+Trabajo	Werk
+Toca para guardar GPS	Tik om de huidige gps-positie op te slaan
+Ir ahora	Nu gaan
+Actualizar con GPS actual	Bijwerken met huidige gps-positie
+Eliminado	Verwijderd
+Esperando señal GPS para guardar ubicación	Wachten op gps-signaal om de locatie op te slaan
+Guardado en Casa	Opgeslagen als Thuis
+Guardado en Trabajo	Opgeslagen als Werk
+Gasolina	Tanken
+Salud	Zorg
+Parqueo	Parkeren
+Comida	Eten
+FAVORITOS	FAVORIETEN
+Quitar de favoritos	Verwijderen uit favorieten
+Añadir a favoritos	Toevoegen aan favorieten
+Guardar como Casa	Opslaan als Thuis
+Guardar como Trabajo	Opslaan als Werk
+Añadido a favoritos	Toegevoegd aan favorieten
+Quitado de favoritos	Verwijderd uit favorieten
+Ruta aproximada (mapa local sin conexión)	Geschatte route (lokale offline kaart)
+Ruta guardada (sin conexión)	Opgeslagen route (offline)
+Recalcular ruta	Route opnieuw berekenen
+ruta guardada	opgeslagen route
+sin conexión · aproximada	offline · geschat
+aproximada	geschat
+Para rutas largas o sin mapa local hace falta internet	Voor lange routes of zonder lokale kaart is internet nodig
+Mapa local	Lokale kaart
+Pueblo	Plaats
+Barrio	Wijk
+Calle	Straat
+Estación de servicio	Tankstation
+Hospital	Ziekenhuis
+Clínica	Kliniek
+Farmacia	Apotheek
+Parqueadero	Parkeerplaats
+Restaurante	Restaurant
+Cafetería	Café
+Supermercado	Supermarkt
+Hotel	Hotel
+Aeropuerto	Vliegveld
+Estación	Station
+Lugar	Locatie
+con tráfico	met verkeer
+Tráfico en vivo activado	Live verkeer ingeschakeld
+Tráfico en vivo	Live verkeer
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	Toont files op de kaart en vermijdt opstoppingen (gebruikt een gratis TomTom-sleutel)
+Clave gratis de TomTom	Gratis TomTom-sleutel
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	Voor live verkeerslagen en routes die rekening houden met het verkeer (gratis aanmelden op developer.tomtom.com)
+Clave API gratis de TomTom	Gratis TomTom API-sleutel
+Capa de tráfico propia (avanzado)	Eigen verkeerslaag (geavanceerd)
+URL transparente de tráfico con {z}/{x}/{y}	URL van transparante verkeerstegels met {z}/{x}/{y}
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	URL van de verkeerslaag {z}/{x}/{y} (leeg = automatisch)
+Servidor de rutas OSRM (avanzado)	OSRM-routeserver (geavanceerd)
+URL propia compatible con OSRM (vacío = automático)	Eigen OSRM-compatibele URL (leeg = automatisch)
+URL servidor OSRM (vacío = automático)	URL van de OSRM-server (leeg = automatisch)
+Compatibilidad TLS en rutas	TLS-compatibiliteit voor routes
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	Voor oudere headunits waarop route berekenen of zoeken via HTTPS mislukt
+Mostrando hora de llegada	Aankomsttijd wordt getoond
+Mostrando tiempo restante	Resterende tijd wordt getoond
+Radar	Flitser
+Ir a Casa	Navigeer naar Thuis
+Ir a Trabajo	Navigeer naar Werk
+Configura «{}» primero en Navegación	Stel eerst “{}” in bij Navigatie
+PARADAS	TUSSENSTOPS
+Limpiar	Wissen
++ Añadir parada intermedia	+ Tussenstop langs de route toevoegen
+Modo parada activo: elige una parada	Tussenstopmodus actief: kies een tussenstop
+Buscar parada intermedia	Tussenstop langs de route zoeken
+Añadir parada en ruta	Tussenstop langs de route toevoegen
+Elegir destino final	Eindbestemming kiezen
+Añadir como parada	Toevoegen als tussenstop
+Parada añadida	Tussenstop toegevoegd
+Elegir parada	Kies een tussenstop
+Elegir ruta	Kies een route
+Ruta	Route
+Más rápida	Snelste
+incidente	melding
+incidentes	meldingen
+incidente en la ruta	melding op de route
+incidentes en la ruta	meldingen op de route
+Incidentes en la ruta	Meldingen op de route
+Mostrar tiempo restante	Resterende tijd tonen
+Mostrar hora de llegada	Aankomsttijd tonen
+Evitar peajes	Tol vermijden
+Intenta evitar vías de peaje al calcular la ruta	Probeert tolwegen te vermijden bij het berekenen van de route
+Evitar autopistas	Snelwegen vermijden
+Intenta evitar autopistas o vías rápidas	Probeert snelwegen en autowegen te vermijden
+Rutas alternativas	Alternatieve routes
+Muestra 2 o 3 opciones de ruta antes de iniciar	Toont 2 of 3 routes om uit te kiezen voor je vertrekt
+Muestra la hora estimada en lugar del tiempo restante	Toont de verwachte aankomsttijd in plaats van de resterende reistijd
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	Controleert bij het berekenen van de route één keer op afsluitingen of ongelukken (TomTom)
+Límite y alerta de velocidad	Maximumsnelheid en waarschuwing
+Muestra la señal de límite en el mapa y avisa al excederlo	Toont het bord met de maximumsnelheid op de kaart en waarschuwt als je te hard rijdt
+Tolerancia de exceso	Drempel voor te hard rijden
+Margen sobre el límite antes de activar alerta	Marge boven de maximumsnelheid voordat je een waarschuwing krijgt
+Sonido al exceder límite	Geluid bij te hard rijden
+Pitido de alerta cuando superas la tolerancia	Speelt een piep als je boven de drempel komt
+Alertas de radares sin conexión	Offline flitserwaarschuwingen
+Avisa al acercarse a radares del mapa local .map	Waarschuwt als je flitsers nadert die in het lokale .map-bestand staan
+Vía cerrada	Weg afgesloten
+Carril cerrado	Rijstrook afgesloten
+Accidente	Ongeluk
+Obras en la vía	Wegwerkzaamheden
+Tráfico detenido	Stilstaand verkeer
+Incidente en la vía	Verkeersmelding
+Radar de velocidad adelante	Flitser in aantocht
+Personalización	Personalisatie
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Verander met één tik hoe het startscherm eruitziet. In de andere onderdelen kun je elk detail nog verder aanpassen.
+Temas gratis	Gratis thema's
+Temas premium	Premium thema's
+Próximamente	Binnenkort
+Temas exclusivos para quienes apoyan CarLinkrOS con una donación. Todas las funciones siguen siendo gratis.	Exclusieve thema's voor wie CarLinkrOS met een donatie steunt. Alle functies blijven gratis.
+En uso	In gebruik
+Tema aplicado:	Thema toegepast:
+Clásico	Classic
+Música a la izquierda	Muziek links
+Mapa amplio	Brede kaart
+Minimalista	Minimaal
+Vehículo a la izquierda, mapa en el centro y música a la derecha	Voertuig links, kaart in het midden en muziek rechts
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	Kaart bovenaan; daaronder voertuig links en muziek rechts
+Música a la izquierda, mapa en el centro y vehículo a la derecha	Muziek links, kaart in het midden en voertuig rechts
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	Kaart bovenaan; daaronder muziek links en voertuig rechts
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	Zonder voertuigkaart: bredere kaart, snelheidsmeter linksonder en muziek rechts
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	Zonder voertuigkaart: hogere kaart met de snelheidsmeter linksonder en muziek over de volle breedte
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Muziek links, snelheidsmeter rechtsonder, verbindingspaneel ingeklapt en compacte balk
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Bijna volledige kaart: snelheidsmeter rechtsonder, verbindingspaneel ingeklapt, muziek over de volle breedte en compacte balk
+Cada tema se adapta solo a la orientación de la pantalla.	Elk thema past zich vanzelf aan de stand van het scherm aan.
+Tema premium	Premium thema
+Aurora en uso	Aurora in gebruik
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Het thema bepaalt de indeling van het startscherm. De kaarten, de balk en de snelheidsmeter hier worden weer gebruikt als je het thema weghaalt bij Personalisatie.
+Tema premium quitado	Premium thema verwijderd
+Premium	Premium
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Achtergrond met een zachte, korrelige kleurboog, doorschijnende kaarten, een grote klok met muziek, voertuig en weer bovenaan, een kaart over de volle breedte en een balk in pilvorm. De knop «Alleen kaart» maakt de kaart groter.
+Sigue el modo claro u oscuro de Apariencia.	Volgt de lichte of donkere modus van Weergave.
+Quitar el tema premium	Premium thema weghalen
+Aplicar	Toepassen
+Versión de prueba: se puede aplicar sin código.	Testversie: kan zonder code worden toegepast.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Binnenkort met een donatie. Alle functies blijven gratis.
+Cobalto	Cobalto
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Nachtblauw in drie kolommen: de kaart loopt over in de speler met een ronde hoes, en bij je voertuig staat bovenaan de snelheidsmeter, in het midden de foto en onderaan het onderhoud. De temperatuur staat boven de kaart.
+Gratis	Gratis
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Gratis voor iedereen. Nieuwe premium thema's worden ontgrendeld met een donatie.
+Brillo de la pantalla	Helderheid van het scherm
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	Zonsopkomst en zonsondergang: berekend met gps, zonder internet. Helderheid: voor schermen die dimmen als je de verlichting aanzet
+Brillo actual	Huidige helderheid
+Prende y apaga las luces del carro para ver cuánto cambia	Zet de verlichting van de auto aan en uit om te zien hoeveel het verandert
+Oscuro con brillo menor a	Donker als de helderheid lager is dan
+Elige un nivel entre el brillo de día y el de noche	Kies een niveau tussen je helderheid overdag en 's nachts
+Esta pantalla no informa su brillo	Dit scherm geeft zijn helderheid niet door
+Países del Golfo	Golfstaten
+Irlanda del Norte	Noord-Ierland
+Islas Canarias	Canarische Eilanden
+Tiempo en CarLinkrOS: {}	Tijd in CarLinkrOS: {}
+Último tiempo por Bluetooth: {}	Laatste tijd via Bluetooth: {}
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Antracieten achtergrond (parelwit in lichte modus) met een schuine lichtbundel. Links de snelheidsmeter en een auto van bovenaf die 's nachts zijn koplampen aanzet; in het midden de kaart die opgaat in de achtergrond; rechts het weer per uur en je eerstvolgende onderhoud, met de speler en de app-balk eronder.
+Color del carro	Kleur van de auto
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	De auto in het thema Faro, van bovenaf gezien. Je kunt de kleur ook wijzigen door de auto ingedrukt te houden.
+Intensidad del mapa	Intensiteit van de kaart
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Hoe goed de kaart zichtbaar is boven de achtergrond. Auto maakt hem sterker op de eenvoudige schermen van autoradio's en zachter op betere schermen. Zet hem hoger als hij in de zon slecht te zien is.
+Baja	Laag
+Media	Gemiddeld
+Alta	Hoog
+Negro	Zwart
+Sin mantenimientos programados	Geen onderhoud gepland
+Toca para agregar uno	Tik om er een toe te voegen
+Navegar	Navigeren
+Música sonando	Er speelt muziek
+Toca para ver la canción	Tik om het nummer te zien
+Ver la canción de tus apps	Zie het nummer uit je apps
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, CarLinkrOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Om het nummer, de artiest en de hoes van Spotify, YouTube Music en andere apps te tonen, heeft CarLinkrOS “Toegang tot meldingen” nodig. Dat wordt alleen gebruikt om te lezen wat er speelt: er wordt niets opgeslagen of verstuurd.
+No volver a mostrar	Niet meer tonen
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	Dit scherm heeft de instelling “Toegang tot meldingen” niet. Je kunt hem één keer aanzetten vanaf een computer met ADB:
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Spotify, YouTube Music en andere apps op het scherm (toegang tot meldingen)
+Encendidas	Aan
+Apagadas	Uit
+Espera para pasar a oscuro	Wachttijd voor overschakelen naar donker
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	Hoe lang de verandering (verlichting aan, lage helderheid…) moet duren voordat het donker wordt
+Espera para pasar a claro	Wachttijd voor overschakelen naar licht
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	Handig als 's nachts bij het uitzetten van de auto de verlichting uitgaat en het scherm ineens licht wordt
+Sin espera	Geen wachttijd
+Marca de la pantalla	Merk van de headunit
+Genérica	Algemeen
+Detectada:	Gevonden:
+No se detectó una marca con funciones propias	Geen merk met eigen functies gevonden
+Datos del carro	Autogegevens
+Lectura actual	Huidige waarde
+Servicio com.syu.ms:	Dienst com.syu.ms:
+sin caja CAN	geen CAN-box
+Esperando datos	Wachten op gegevens
+Luces del carro	Verlichting van de auto
+Sin datos	Geen gegevens
+sin conectar	niet verbonden
+conectando	verbinden
+conectado	verbonden
+desconectado	verbroken
+no se encontró com.syu.ms	com.syu.ms niet gevonden
+com.syu.ms no respondió	com.syu.ms reageerde niet
+com.syu.ms se reinició	com.syu.ms opnieuw gestart
+Tema según las luces, batería y temperatura exterior	Thema op basis van verlichting, accu en buitentemperatuur
+Pantallas FYT (com.syu.ms)	FYT-headunits (com.syu.ms)
+luces detectadas	verlichting gevonden
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	Auto: volgens schema. Systeem: volgt de verlichting van de auto (FYT-headunit)
+Espera para cambiar de tema	Themawissel vertragen
+Evita cambios de golpe, p. ej. al apagar el carro de noche	Voorkomt plotselinge wissels, bijv. als je de auto 's nachts uitzet
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	Wil je die volgen? Kies dan Weergave → Thema → Modus → Systeem
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Kies welke autogegevens bovenaan staan, naast wifi
+Tensión de la batería	Accuspanning
+Medida por la pantalla; no necesita la caja CAN	Gemeten door de headunit; heeft geen CAN-box nodig
+Temperatura exterior	Buitentemperatuur
+Del sensor del carro; necesita la caja CAN	Van de sensor van de auto; heeft een CAN-box nodig
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	FYT-scherm gevonden: kies het bij Je voertuig → Headunit
+esta pantalla no informa las luces	dit scherm geeft de verlichting niet door
+Vehículo	Voertuig
+Monitor del vehículo	Voertuigmonitor
+Batería	Accu
+Carga del motor	Motorbelasting
+Acelerador	Gaspedaal
+Aire de admisión	Inlaatlucht
+Combustible	Brandstof
+Mezcla corta	Brandstofcorrectie kort
+Mezcla larga	Brandstofcorrectie lang
+Flujo de aire	Luchtstroom
+Presión del múltiple	Inlaatspruitstukdruk
+Consumo del motor	Brandstofverbruik motor
+Consumo por hora	Brandstofverbruik
+Aceite del motor	Motorolie
+Panel de datos	Gegevenspaneel
+Datos del panel	Gegevens in het paneel
+Datos del motor	Motorgegevens
+Cilindrada del motor	Cilinderinhoud
+Cilindrada del motor (litros)	Cilinderinhoud (liter)
+Protocolo	Protocol
+CAN 11 bits · 500 kbps	CAN 11-bit · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29-bit · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11-bit · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29-bit · 250 kbps
+Escribe un número entre 0,5 y 8	Vul een getal in tussen 0,5 en 8
+Máximo 6 datos	Maximaal 6 waarden
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	Tot 6 waarden van de scanner, bijvoorbeeld toerental, snelheid, koelvloeistof en brandstofverbruik
+Conectando con el escáner…	Verbinden met de scanner…
+Conectado	Verbonden
+Esperando al auto (¿contacto apagado?)	Wachten op de auto (contact uit?)
+Escáner conectado. Vigilando el motor.	Scanner verbonden. De motor wordt in de gaten gehouden.
+Se perdió la conexión con el escáner.	Verbinding met de scanner verbroken.
+Códigos borrados.	Codes gewist.
+El auto no aceptó borrar los códigos.	De auto accepteerde het wissen van de codes niet.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	De scanner kan niet met de auto communiceren. Staat het contact aan?
+El escáner no responde	De scanner reageert niet
+El escáner cerró la conexión	De scanner heeft de verbinding verbroken
+El Bluetooth está apagado	Bluetooth staat uit
+Este equipo no tiene Bluetooth	Dit apparaat heeft geen Bluetooth
+No se pudo conectar	Verbinden mislukt
+Motor sobrecalentado: {}	Motor oververhit: {}
+Refrigerante alto: {}	Koelvloeistof hoog: {}
+El refrigerante sube rápido: {}	Koelvloeistof stijgt snel: {}
+Voltaje alto: {}	Spanning hoog: {}
+Voltaje bajo: {}	Spanning laag: {}
+RPM muy altas: {}	Toerental erg hoog: {}
+Motor muy exigido: {}	Motor werkt erg zwaar: {}
+Aire de admisión muy caliente: {}	Inlaatlucht erg heet: {}
+Poco combustible: {}	Weinig brandstof: {}
+Mezcla pobre ({}): {}	Arm mengsel ({}): {}
+Mezcla rica ({}): {}	Rijk mengsel ({}): {}
+Aceite del motor muy caliente: {}	Motorolie erg heet: {}
+Código de falla {}	Storingscode {}
+Código pendiente {}	Code in afwachting {}
+revisa el detalle en la pantalla	bekijk de details op het scherm
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	Stop op een veilige plek en zet de motor uit. Open de radiateurdop niet als de motor heet is. Laat hem afkoelen en controleer dan het koelvloeistofpeil, de koelventilator en de riem.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Rustig aan: schakel terug, zet de airco uit en zet, als hij blijft stijgen, de verwarming op maximaal en zoek een plek om te stoppen.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Rustig aan: schakel terug, zet de airco uit en controleer of de koelventilator aanslaat.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	De dynamo laadt te veel en kan de accu beschadigen. Laat het snel nakijken.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	De dynamo laadt niet goed: zet uit wat je niet nodig hebt (airco, extra verlichting) en rijd naar een garage voordat de accu leeg is. Controleer de riem.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Rijd langzamer of schakel op. Rem bij afdalingen op de motor zonder in het rode gebied te komen.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	De motor draait al een tijd op volle belasting. Schakel op lange hellingen terug en laat de motor en de versnellingsbak op adem komen.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	De lucht die de motor binnenkomt is erg heet, waardoor hij vermogen verliest. Sta je stil? Ga ergens staan waar de lucht kan doorstromen.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Tank bij het volgende tankstation. Op sommige trajecten komt er een hele tijd geen meer.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	De motor krijgt minder brandstof dan nodig: dat kan een vacuümlek zijn, het brandstoffilter of de luchtmassameter. Hij kan vermogen verliezen op hellingen.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	De motor krijgt meer brandstof dan nodig: controleer het luchtfilter, de luchtmassameter of een lekkende injector.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Rustig aan en controleer het oliepeil zodra je kunt stoppen.
+código	code
+códigos	codes
+Carrocería (airbag, cinturones, luces, cierre…)	Carrosserie (airbag, gordels, verlichting, sloten…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	Onderstel (ABS, stuurinrichting, vering, 4x4)
+Comunicación entre computadores del auto	Communicatie tussen de computers van de auto
+Motor: mezcla de aire y combustible	Motor: lucht-brandstofmengsel
+Motor: encendido y fallas de encendido	Motor: ontsteking en overslaan
+Control de emisiones	Emissieregeling
+Velocidad, ralentí y entradas auxiliares	Snelheid, stationair toerental en hulpingangen
+Computador del motor y sus salidas	Motorcomputer en zijn uitgangen
+Caja de cambios	Versnellingsbak
+Motor o caja (sistema híbrido u otro)	Motor of versnellingsbak (hybride of anders)
+código propio de la marca	fabrikantspecifieke code
+La API key no es válida	De API-sleutel is niet geldig
+La IA está ocupada o sin saldo. Intenta más tarde.	De AI is bezet of het tegoed is op. Probeer het later opnieuw.
+La IA no quiso responder	De AI weigerde te antwoorden
+La IA respondió vacío	De AI gaf een leeg antwoord
+Luz del motor	Motorstoring
+Conectar	Verbinden
+Auto simulado	Gesimuleerde auto
+Apagado	Uit
+En vivo	Live
+Conecta tu escáner OBD-II	Verbind je OBD-II-scanner
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nCarLinkrOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. Steek de ELM327-scanner in de OBD-poort (onder het stuur) en zet het contact aan.\n2. Is het een Bluetooth-scanner? Koppel hem dan eerst in de Bluetooth-instellingen van de headunit (pincode 1234 of 0000).\n3. Tik op ⚙ om hem te kiezen en daarna op Verbinden.\n\nCarLinkrOS houdt temperatuur, spanning, brandstofmengsel en storingscodes in de gaten en waarschuwt je met gesproken meldingen, ook als je een andere app gebruikt.
+Elegir escáner	Scanner kiezen
+Probar con un auto simulado	Proberen met een gesimuleerde auto
+Alertas	Waarschuwingen
+Todo normal por ahora.	Alles normaal op dit moment.
+Sin monitor activo.	Monitor staat niet aan.
+Códigos de falla	Storingscodes
+El auto no tiene códigos guardados.	De auto heeft geen opgeslagen codes.
+Se revisan al conectar y cada 30 segundos.	Gecontroleerd bij het verbinden en elke 30 seconden.
+Pendiente	In afwachting
+Grave	Ernstig
+Leve	Licht
+Revisar	Controleren
+Toca para ver qué hacer	Tik om te zien wat je moet doen
+Borrar códigos	Codes wissen
+Hace {} min	{} min geleden
+Qué hacer	Wat te doen
+Explicación de la IA	Uitleg van de AI
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	Deze code staat niet in de offline tabel: meestal is het een fabrikantspecifieke code. De AI kan hem uitleggen.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	Let op: codes van airbag, ABS en carrosserie zijn met algemene OBD-II meestal niet uit te lezen; staat er hier een, dan meldt de auto hem aan de motorcomputer.
+Volver a preguntar a la IA	De AI opnieuw vragen
+Explicar con IA	Uitleggen met AI
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Wil je dat een AI de codes uitlegt? Voeg je API-sleutel toe (Claude, Groq, Gemini of een andere) bij ⚙ → Kunstmatige intelligentie. Uitleg wordt op het apparaat bewaard en werkt daarna ook offline.
+Preguntando a la IA…	De AI vragen…
+No se pudo consultar la IA	Kan de AI niet bereiken
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	Zet de motor uit en laat alleen het contact aan om de codes te wissen.
+¿Borrar los códigos de falla?	Storingscodes wissen?
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Het motorstoringslampje gaat uit en de gegevens die de garage voor de diagnose gebruikt worden gewist. Blijft de storing bestaan, dan komt de code terug. Schrijf de codes eerst op.
+Escáner	Scanner
+Mi vehículo (para la IA)	Mijn voertuig (voor de AI)
+Inteligencia artificial	Kunstmatige intelligentie
+Sin configurar	Niet ingesteld
+Avisos por voz	Gesproken waarschuwingen
+Sí	Ja
+Encender el monitor al iniciar CarLinkrOS	Monitor starten als CarLinkrOS start
+Registro de la conexión	Verbindingslogboek
+Ajustes del vehículo	Voertuiginstellingen
+Tu vehículo: marca, modelo, año, motor y caja	Je voertuig: merk, model, bouwjaar, motor en versnellingsbak
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	Bijv.: Kia Sorento 2010 2.4 benzine 4x4 automaat
+Escáner Wi-Fi (escribir IP y puerto)	Wifi-scanner (IP en poort invullen)
+Auto simulado (para probar)	Gesimuleerde auto (om te testen)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	Geen gekoppelde Bluetooth-scanners: koppel hem in de instellingen van de headunit
+Elige tu escáner	Kies je scanner
+IP y puerto del escáner Wi-Fi	IP en poort van de wifi-scanner
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	Vul IP:poort in, bijvoorbeeld 192.168.0.10:35000
+Proveedor	Aanbieder
+Modelo	Model
+Dirección de la API	API-adres
+Borrar la API key	API-sleutel verwijderen
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	De AI krijgt alleen de code, het voertuig dat je hebt ingevuld en de motorgegevens; nooit je locatie. Elke vraag wordt door je aanbieder op je API-sleutel in rekening gebracht.
+Aviso sobre	Waarschuwing boven
+alerta sobre	waarschuwing boven
+Aviso bajo	Waarschuwing onder
+alerta bajo	waarschuwing onder
+Aviso sobre ±	Waarschuwing boven ±
+alerta sobre ±	waarschuwing boven ±
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	Met draaiende motor hoort het 13,5 tot 14,8 V te zijn. Met de motor uit is 12,4 tot 12,8 V normaal.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	Normaal tijdens het rijden: 85 tot 98 °C. Waarschuwt ook als hij boven 95 °C meer dan 4 °C per minuut stijgt.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Hoeveel de computer het mengsel corrigeert. Positief = te weinig brandstof (luchtlek); negatief = te veel brandstof.
+Solo informativo: este dato no genera alertas.	Alleen ter informatie: deze waarde geeft geen waarschuwingen.
+Otra compatible con OpenAI	Andere OpenAI-compatibele
+elegir…	kiezen…
+Probar la IA	De AI testen
+Primero escribe la API key	Vul eerst de API-sleutel in
+Buscando los modelos del proveedor…	Modellen van de aanbieder ophalen…
+recomendado	aanbevolen
+Escribir otro…	Andere typen…
+Preguntando por el código de ejemplo P0711…	Vragen naar voorbeeldcode P0711…
+La IA funciona · P0711 de ejemplo	De AI werkt · voorbeeld P0711
+Volver	Terug
+Elige el modelo de la IA en los ajustes	Kies het AI-model in de instellingen
+Escribe la dirección de la API en los ajustes	Vul het API-adres in bij de instellingen
+Escaneando	Scannen
+Escaneo terminado.	Scan klaar.
+El escaneo se cortó	De scan is onderbroken
+Escanear todo lo que entrega el auto	Alles scannen wat de auto aanbiedt
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	Verbind de scanner met het contact aan (liefst met draaiende motor) en probeer het opnieuw.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	Vraagt de auto om alle standaardwaarden en om de eigen motor- en versnellingsbakgegevens van de fabrikant. Dit duurt tot 2 minuten en de waarschuwingen staan zolang op pauze, dus doe het als je stilstaat. Er wordt alleen gelezen; er verandert niets aan de auto.
+Escanear	Scannen
+Guardado en	Opgeslagen in
+Lo que entrega tu auto	Wat je auto aanbiedt
+Consumo	Brandstofverbruik
+calculado	berekend
+Panel	Dashboard
+Todos los datos	Alle gegevens
+Datos en vivo	Live gegevens
+Monitores de emisiones	Emissiemonitors
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ klaar · ✗ test nog niet afgerond (normaal na het wissen van codes of het loskoppelen van de accu).
+Fallas de encendido	Overslaan
+Sistema de combustible	Brandstofsysteem
+Componentes	Onderdelen
+Catalizador	Katalysator
+Catalizador calefaccionado	Verwarmde katalysator
+Vapores de combustible (EVAP)	Brandstofdamp (EVAP)
+Aire secundario	Secundaire lucht
+Sensores de oxígeno	Lambdasondes
+Calefactor de sensores de oxígeno	Verwarming lambdasonde
+Recirculación de gases (EGR)	Uitlaatgasrecirculatie (EGR)
+Preguntar a la IA	De AI vragen
+Ajustar esta alerta	Deze waarschuwing aanpassen
+Alertas a vigilar	Waarschuwingen om in de gaten te houden
+Subida rápida del refrigerante	Snelle stijging koelvloeistof
+Códigos de falla nuevos (aviso por voz)	Nieuwe storingscodes (gesproken waarschuwing)
+aviso	waarschuwing
+alerta	alarm
+bajo	laag
+Vigilar	In de gaten houden
+Valores de fábrica	Fabriekswaarden
+Escribe un número	Vul een getal in
+Datos del motor cuando se registró la falla	Motorgegevens op het moment dat de storing werd vastgelegd
+Buscar escáneres Bluetooth cercanos	Bluetooth-scanners in de buurt zoeken
+Emparejado	Gekoppeld
+emparejado	gekoppeld
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	Koppelen mislukt. Probeer pincode 1234 of 0000.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	Zonder locatietoestemming laat Android niet zoeken naar Bluetooth-apparaten
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	Geen apparaten gevonden. Zit de scanner erin en staat het contact aan?
+Buscando… (enchufa el escáner y pon el contacto)	Zoeken… (steek de scanner erin en zet het contact aan)
+Emparejando… si pide clave, escribe 1234 o 0000	Koppelen… vraagt hij om een pincode, vul dan 1234 of 0000 in
+Emparéjalo en los ajustes de Bluetooth del equipo	Koppel hem in de Bluetooth-instellingen van de headunit
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	Scanners heten meestal OBDII, OBD2, V-LINK of Vgate.
+Buscar de nuevo	Opnieuw zoeken
+Gráficos en vivo	Live grafieken
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Schuif met je vinger over een grafiek om de waarde op elk moment te zien. Tik op de items hierboven om er tot 3 te vergelijken.
+mín	min
+máx	max
+prom	gem
+ahora	nu
+hace	geleden
+Esperando datos…	Wachten op gegevens…
+Monitor apagado · toca para conectar	Monitor uit · tik om te verbinden
+monitor apagado	monitor uit
+VEHÍCULO	VOERTUIG
+Qué muestra cada tarjeta	Wat elke kaart toont
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	Muziek, de voertuigmonitor (temperatuur, spanning, toerental en waarschuwingen) of een live grafiek
+Gráfico en vivo	Live grafiek
+Gráfico del reproductor	Grafiek op de spelerkaart
+Dato del escáner que se grafica (últimos 5 minutos)	Scannerwaarde in de grafiek (laatste 5 minuten)
+Tarjeta del centro	Middelste kaart
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	De kaart, de voertuigmonitor of een live grafiek. Zonder de kaart open je Android Auto en CarPlay via de knoppenbalk
+Gráfico del centro	Grafiek op de middelste kaart
+Velocidad (GPS)	Snelheid (gps)
+Recuadro de la velocidad	Snelheidsvak
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	Gps-snelheid of, in grote letters, een andere scannerwaarde (bijvoorbeeld de temperatuur van de koelvloeistof)
+Esta tarjeta	Deze kaart
+Cambiar esta tarjeta…	Deze kaart wijzigen…
+¿Qué dato graficar?	Welke waarde in de grafiek?
+Monitor apagado	Monitor uit
+Cambiar qué muestra…	Wijzigen wat hij toont…
+◀  Mover a la izquierda	◀  Naar links
+Mover a la derecha  ▶	Naar rechts  ▶
+Ancho de la tarjeta…	Breedte van de kaart…
+Ancho de la tarjeta	Breedte van de kaart
+Volver al orden y tamaño de siempre	Terug naar de standaardvolgorde en -grootte
+Ya está a la izquierda	Hij staat al links
+Ya está a la derecha	Hij staat al rechts
+Ancha	Breed
+Muy ancha	Extra breed
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  Aanpassen met aanraken (verplaatsen en grootte wijzigen)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	Sleep de greep tussen twee kaarten om de grootte te wijzigen · sleep een kaart om hem te verplaatsen
+Listo	Klaar
+límite	limiet
+se ajusta solo	past zich aan
+ancho	breedte
+VIAJE	RIT
+ALTITUD	HOOGTE
+APPS	APPS
+pendiente —	helling —
+normal	normaal
+Mantén presionado para reiniciar el viaje o cambiar los widgets	Houd ingedrukt om de rit te resetten of de widgets te wijzigen
+Quitar este acceso	Deze snelkoppeling weghalen
+Acceso directo {}	Snelkoppeling {}
+Altitud, pendiente y rumbo	Hoogte, helling en richting
+Viaje (km, tiempo, consumo)	Rit (km, tijd, verbruik)
+Dato del vehículo…	Voertuigwaarde…
+Accesos directos (3 apps)	Snelkoppelingen (3 apps)
+Dato del vehículo	Voertuigwaarde
+Widget	Widget
+Reiniciar el viaje	Rit resetten
+Quitar la franja	De strook weghalen
+Franja de widgets	Widgetstrook
+¿Qué dato mostrar?	Welke waarde tonen?
+Viaje reiniciado	Rit gereset
+Quitar la franja de widgets de abajo	De widgetstrook onderaan weghalen
+Franja de widgets debajo (altitud, viaje, apps…)	Widgetstrook onderaan (hoogte, rit, apps…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	Sleep de grepen om de grootte te wijzigen · sleep een kaart om hem te verplaatsen · tik op een widget om hem te wijzigen
+Agregar franja de widgets	Widgetstrook toevoegen
+Agregar un widget	Een widget toevoegen
+Ajustar tamaños con el dedo	Groottes aanpassen met aanraken
+Quitar este widget	Deze widget weghalen
+Accesos directos (apps)	Snelkoppelingen (apps)
+MÚSICA	MUZIEK
+Música (canción y controles)	Muziek (nummer en bediening)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	Sleep de grepen om de grootte te wijzigen · sleep een kaart om hem te verplaatsen · tik op een widget om hem te wijzigen · ✕ verbergt een kaart
+Ocultar la tarjeta del vehículo	De voertuigkaart verbergen
+Ocultar la tarjeta de música	De muziekkaart verbergen
+Mostrar la tarjeta del vehículo	De voertuigkaart tonen
+Mostrar la tarjeta de música	De muziekkaart tonen
+Avance del encendido	Ontstekingstijdstip
+Sonda O2 banco 1	Lambdasonde bank 1
+Sonda O2 banco 1 sensor 2	Lambdasonde bank 1 sensor 2
+Tiempo de marcha	Looptijd
+Distancia con la luz del motor	Afstand met motorstoringslampje
+EGR comandada	Gevraagde EGR
+Arranques desde borrar códigos	Opwarmingen sinds wissen codes
+Distancia desde borrar códigos	Afstand sinds wissen codes
+Presión barométrica	Luchtdruk
+Catalizador banco 1	Katalysator bank 1
+Catalizador banco 1 sensor 2	Katalysator bank 1 sensor 2
+Carga absoluta	Absolute belasting
+Mezcla comandada	Gevraagde lambdaverhouding
+Acelerador relativo	Relatieve gasklep
+Acelerador B	Gasklep B
+Pedal D	Pedaal D
+Pedal E	Pedaal E
+Acelerador comandado	Gevraagde gasklep
+Tiempo con la luz del motor	Tijd met motorstoringslampje
+Tiempo desde borrar códigos	Tijd sinds wissen codes
+Mezcla O2 banco 1	Lambdacorrectie bank 1
+Mezcla O2 banco 1 sensor 2	Lambdacorrectie bank 1 sensor 2
+API key	API-sleutel
+Enviar el VIN a la IA	Het VIN naar de AI sturen
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	De AI krijgt alleen de code, het voertuig dat je hebt ingevuld en de motorgegevens; nooit je locatie. Het VIN wordt alleen verstuurd als je dat hier aanzet. Elke vraag wordt door je aanbieder op je API-sleutel in rekening gebracht.
+RPM	Toerental
+Escáner OBD-II	OBD-II-scanner
+Enciende el monitor del motor en «Escáner OBD-II»	Zet de motormonitor aan bij “OBD-II-scanner”
+Conectando…	Verbinden…
+Monitor del motor	Motormonitor
+Está apagado: enciéndelo para conectar el escáner	Staat uit: zet hem aan om de scanner te verbinden
+Estado	Status
+Abrir el panel del vehículo	Voertuigpaneel openen
+Medidores, alertas y códigos encima del tema que tengas	Meters, waarschuwingen en codes boven op je thema
+Diagnóstico	Diagnose
+Qué vigila CarLinkrOS y cuándo avisa por voz	Wat CarLinkrOS in de gaten houdt en wanneer het iets zegt
+Todo normal	Alles normaal
+Qué significan y qué hacer; borrarlos con el motor apagado	Wat ze betekenen en wat je moet doen; wis ze met de motor uit
+Cada dato que entrega tu auto, con gráficos	Elke waarde die je auto aanbiedt, met grafieken
+Más	Meer
+Opcional: explica los códigos para tu auto en particular	Optioneel: legt codes uit voor jouw auto
+Motor, protocolo, panel y escaneo completo	Motor, protocol, paneel en volledige scan
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Gekoppelde Bluetooth, wifi (IP en poort) of een gesimuleerde auto om te testen
+Empareja el escáner sin salir de CarLinkrOS (clave 1234 o 0000)	Koppel de scanner zonder CarLinkrOS te verlaten (pincode 1234 of 0000)
+Reconectar	Opnieuw verbinden
+Conectar al iniciar CarLinkrOS	Verbinden als CarLinkrOS start
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	Waarschuwingen werken ook als je in een andere app zit (met een vaste melding)
+Cómo conectar el escáner	Zo verbind je de scanner
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Steek de ELM327-scanner in de OBD-poort (onder het stuur) en zet het contact aan.\n2. Bluetooth: koppel hem met pincode 1234 of 0000. Wifi: verbind de headunit met het netwerk van de scanner en vul het IP en de poort in (bijna altijd 192.168.0.10:35000).\n3. Kies hem hierboven bij “Scanner”.
+Lo que respondió el escáner (para reportar un problema)	Wat de scanner antwoordde (om een probleem te melden)
+Todo normal por ahora	Alles normaal op dit moment
+Alerta	Alarm
+Aviso	Waarschuwing
+Avisos	Meldingen
+Habla aunque estés en Waze o con música	Spreekt ook als je in Waze zit of muziek luistert
+Abrir el panel con una alerta grave	Paneel openen bij een ernstige waarschuwing
+Por ejemplo, el motor muy caliente o la batería que no carga	Bijvoorbeeld een erg hete motor of een accu die niet laadt
+Más de 4 °C por minuto con el motor caliente	Meer dan 4 °C per minuut met een warme motor
+Cuándo avisa cada dato	Wanneer elke waarde waarschuwt
+Códigos guardados en el auto	Codes opgeslagen in de auto
+El auto no tiene códigos guardados	De auto heeft geen opgeslagen codes
+Se revisan al conectar y cada 30 segundos	Gecontroleerd bij het verbinden en elke 30 seconden
+Luz del motor encendida	Motorstoringslampje aan
+El computador del motor confirmó una falla	De motorcomputer heeft een storing bevestigd
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	Met de motor uit en het contact aan. Schrijf de codes eerst op: het kan niet ongedaan worden gemaakt
+Conecta el escáner para ver los datos	Verbind de scanner om de gegevens te zien
+Gráficos	Grafieken
+Hasta 3 datos a la vez, de 1 a 30 minutos	Tot 3 waarden tegelijk, van 1 tot 30 minuten
+La tuya: cada consulta la cobra tu proveedor	Je eigen sleutel: elke vraag wordt door je aanbieder in rekening gebracht
+Privacidad	Privacy
+Qué se envía	Wat er wordt verstuurd
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	Alleen de code, het voertuig dat je invult en de motorgegevens op dat moment; nooit je locatie. Antwoorden worden op de headunit bewaard
+Tu vehículo (para la IA)	Je voertuig (voor de AI)
+Marca, modelo, año, motor y caja	Merk, model, bouwjaar, motor en versnellingsbak
+Identifica tu auto de forma única. Apagado por defecto	Identificeert jouw auto uniek. Standaard uit
+Probar	Testen
+Pregunta por un código de ejemplo	Vraagt naar een voorbeeldcode
+Motor	Motor
+Para calcular el consumo en motores sin sensor MAF	Om het brandstofverbruik te berekenen bij motoren zonder luchtmassameter
+Automático casi siempre; fuerza uno si el escáner no lo detecta	Bijna altijd automatisch; forceer er een als de scanner hem niet herkent
+Panel del vehículo	Voertuigpaneel
+Lado del panel	Kant van het paneel
+Pestaña en el borde	Tab aan de rand
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	Tik of veeg op de tab om het paneel te openen. Zonder tab open je het met een knop in de balk
+Informe de cada dato estándar y los propios de la marca. Solo lee	Rapport van alle standaardwaarden en die van de fabrikant. Alleen lezen
+Ver el último informe	Laatste rapport bekijken
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	Met een ELM327-scanner via wifi of Bluetooth: temperatuur, accu, gesproken waarschuwingen en storingscodes
+También con la pestaña del borde o con un botón de la barra	Ook met de tab aan de rand of een knop in de balk
+Vehículo (OBD-II)	Voertuig (OBD-II)
+Sin elegir	Niet gekozen
+Apagada	Uit
+Alerta sobre	Waarschuwing boven
+Alerta bajo	Waarschuwing onder
+Alerta sobre ±	Waarschuwing boven ±
+No	Nee
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Wil je dat een AI de codes uitlegt? Vul je API-sleutel in (Claude, Groq, Gemini of een andere) bij Instellingen → Je voertuig → OBD-II-scanner → Kunstmatige intelligentie. Uitleg wordt op het apparaat bewaard en werkt daarna ook offline.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Het motorstoringslampje gaat uit en de gegevens die de garage voor de diagnose gebruikt worden gewist; ook de emissiemonitors worden gereset. Dit kan niet ongedaan worden gemaakt en als de storing blijft, komt de code terug. Schrijf de codes eerst op.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	Bijv.: Kia Picanto 2019 1.2 benzine handgeschakeld
+Sin poner	Niet ingesteld
+Escaneando… el avance se ve en el estado del escáner	Scannen… de voortgang zie je bij de status van de scanner
+Todavía no hay un informe	Er is nog geen rapport
+Sin monitor activo	Geen actieve monitor
+Sin códigos guardados	Geen opgeslagen codes
+Se revisan al conectar	Gecontroleerd bij het verbinden
+Ver todo	Alles bekijken
+1 activa	1 actief
+{} activas	{} actief
+Parada intermedia	Tussenstop
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	Inlaatnokkenas verder vervroegd dan verwacht (CVVT-nokkenasversteller).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	Controleer het oliepeil en de staat van de olie: de versteller werkt op oliedruk. Is de olie in orde, controleer dan de OCV-magneetklep.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	Inlaatnokkenas verder verlaat dan verwacht (CVVT-nokkenasversteller).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	Controleer het oliepeil en de staat van de olie. Blijft het, controleer dan de OCV-klep en de distributieketting.
+Árbol de levas de escape adelantado más de lo esperado.	Uitlaatnokkenas verder vervroegd dan verwacht.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	Controleer het oliepeil en de staat van de olie. Blijft het, controleer dan de OCV-klep van de uitlaat.
+La posición del cigüeñal y del árbol de levas no coinciden.	Standen van krukas en nokkenas komen niet overeen.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	De distributieketting kan uitgerekt zijn of een tand zijn overgesprongen. Vraag niet te veel van de motor en breng hem snel naar een garage.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	De luchtmassameter (MAF) geeft een waarde buiten bereik.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	Controleer het luchtfilter en kijk of er slangen los zitten na de sensor. Reinig de luchtmassameter met een speciale reiniger.
+Señal baja del sensor de flujo de aire (MAF).	Signaal luchtmassameter (MAF) laag.
+Revisa el conector y el cableado del MAF.	Controleer de stekker en bedrading van de luchtmassameter.
+Señal alta del sensor de flujo de aire (MAF).	Signaal luchtmassameter (MAF) hoog.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	De inlaatspruitstukdruksensor (MAP) geeft een waarde buiten bereik.
+Revisa mangueras de vacío y el conector del sensor MAP.	Controleer de vacuümslangen en de stekker van de MAP-sensor.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	De temperatuursensor van de inlaatlucht geeft een waarde buiten bereik.
+Revisa el conector del sensor. No suele dejarte botado.	Controleer de stekker van de sensor. Je strandt er zelden door.
+Señal baja del sensor de temperatura del aire de admisión.	Signaal temperatuursensor inlaatlucht laag.
+Revisa el conector y el cableado del sensor.	Controleer de stekker en bedrading van de sensor.
+Señal alta del sensor de temperatura del aire de admisión.	Signaal temperatuursensor inlaatlucht hoog.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	De temperatuursensor van de koelvloeistof geeft een waarde buiten bereik.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	Vertrouw de temperatuurmeter niet totdat dit is nagekeken. Controleer of de koelventilator aanslaat.
+Señal baja del sensor de temperatura del refrigerante.	Signaal temperatuursensor koelvloeistof laag.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	Zonder deze meting kan de motor zonder waarschuwing oververhit raken. Controleer het koelvloeistofpeil en de stekker van de sensor.
+Señal alta del sensor de temperatura del refrigerante.	Signaal temperatuursensor koelvloeistof hoog.
+El sensor de posición del acelerador marca fuera de lo esperado.	De gasklepstandsensor geeft een waarde buiten bereik.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	De motor kan in de noodloop gaan (weinig vermogen). Controleer het gasklephuis en de stekker.
+Señal baja del sensor de posición del acelerador.	Signaal gasklepstandsensor laag.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	Hij kan in de noodloop gaan. Controleer de stekker van het gasklephuis.
+Señal alta del sensor de posición del acelerador.	Signaal gasklepstandsensor hoog.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	De motor doet te lang over het opwarmen voor de brandstofregeling.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	Meestal een thermostaat die open blijft hangen of de temperatuursensor. Laat het nakijken bij een garage.
+El refrigerante no llega a la temperatura del termostato.	De koelvloeistof haalt de temperatuur van de thermostaat niet.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	Bijna altijd een thermostaat die open blijft hangen. De auto verbruikt meer en verwarmt het interieur slecht; vervang hem als het uitkomt.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	Storing in het circuit van de voorste lambdasonde (bank 1).
+Revisa el conector del sensor. Gastarás algo más de combustible.	Controleer de stekker van de sensor. Het verbruik ligt iets hoger.
+El sensor de oxígeno delantero responde lento.	De voorste lambdasonde reageert traag.
+El sensor está viejo. Cámbialo cuando puedas.	De sensor is versleten. Vervang hem als het uitkomt.
+Falla en el calentador del sensor de oxígeno delantero.	Storing in de verwarming van de voorste lambdasonde.
+Revisa el fusible y el conector del sensor. Se puede seguir.	Controleer de zekering en de stekker van de sensor. Je kunt gewoon doorrijden.
+Falla en el calentador del sensor de oxígeno trasero.	Storing in de verwarming van de achterste lambdasonde.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	Arm mengsel: er komt meer lucht binnen of minder brandstof aan dan zou moeten.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	Zoek naar vacuümlekken (slangen, pakking van het inlaatspruitstuk), controleer de luchtmassameter, de brandstofdruk en het filter. Hij kan vermogen verliezen op lange hellingen.
+Mezcla rica: llega más combustible del que debería.	Rijk mengsel: er komt meer brandstof aan dan zou moeten.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	Controleer het luchtfilter, de luchtmassameter, lekkende injectoren en de drukregelaar.
+Temperatura del motor excesiva.	Motortemperatuur te hoog.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	Stop op een veilige plek en zet de motor uit. Open de radiateurdop niet als de motor heet is. Controleer de koelvloeistof, de ventilator en de riem.
+Falla en el circuito del relé de la bomba de combustible.	Storing in het circuit van het brandstofpomprelais.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	De motor kan zonder waarschuwing afslaan. Controleer het relais en de zekering van de pomp.
+Falla en el inyector del cilindro {}.	Storing in injector cilinder {}.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	Cilinder {} kan overslaan. Controleer de stekker van de injector.
+Fallas de encendido en varios cilindros.	Overslaan in meerdere cilinders.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	Knippert het motorlampje? Rijd dan rustiger en vraag niet te veel van de motor: de katalysator kan beschadigd raken. Controleer bougies, bobines, brandstof en vacuümlekken.
+Falla de encendido en el cilindro {}.	Overslaan in cilinder {}.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	Knippert het lampje? Vraag dan niet te veel van de motor. Wissel de bobine van cilinder {} met een andere om te zien of het overslaan meeverhuist; controleer de bougie.
+Falla en el circuito del sensor de detonación.	Storing in het circuit van de klopsensor.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	De motor beschermt zichzelf door de ontsteking te verlaten: hij heeft minder vermogen. Tank de aanbevolen brandstof en controleer de stekker van de sensor.
+Falla en el sensor de posición del cigüeñal.	Storing krukassensor.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	De motor kan afslaan of niet meer starten. Vermijd afgelegen plekken en controleer de sensor en de stekker.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	De krukassensor geeft een waarde buiten bereik.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	De motor kan afslaan of niet meer starten. Controleer de sensor en de stekker.
+Falla en el sensor de posición del árbol de levas.	Storing nokkenassensor.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	Hij kan slecht starten of afslaan. Controleer de sensor en de stekker.
+El sensor del árbol de levas marca fuera de lo esperado.	De nokkenassensor geeft een waarde buiten bereik.
+Revisa el sensor, su conector y la distribución.	Controleer de sensor, de stekker en de distributie.
+Falla en el circuito de la bobina del cilindro {}.	Storing in het circuit van de bobine van cilinder {}.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	Cilinder {} kan overslaan. Controleer de bobine en de stekker.
+El catalizador (banco 1) ya no limpia los gases como debería.	De katalysator (bank 1) reinigt de uitlaatgassen niet meer zoals het hoort.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	Je kunt gewoon doorrijden. Sluit voor je hem vervangt eerst overslaan, uitlaatlekken en de lambdasondes uit.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	Onjuiste doorstroming in het brandstofdampsysteem (EVAP).
+No afecta cómo maneja. Revisa la válvula de purga.	Het heeft geen invloed op het rijgedrag. Controleer de spoelklep.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	Klein lek in het brandstofdampsysteem (EVAP).
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	Controleer of de tankdop goed sluit. Het heeft geen invloed op het rijgedrag.
+Fuga grande en el sistema de vapores de combustible (EVAP).	Groot lek in het brandstofdampsysteem (EVAP).
+Revisa que la tapa del estanque esté puesta y bien cerrada.	Controleer of de tankdop erop zit en goed dicht is.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	Zeer klein lek in het brandstofdampsysteem (EVAP).
+Revisa la tapa del estanque. No afecta cómo maneja.	Controleer de tankdop. Het heeft geen invloed op het rijgedrag.
+Falla en el sensor de velocidad del vehículo.	Storing snelheidssensor van het voertuig.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	De automaat kan slecht schakelen en de snelheidsmeter kan uitvallen. Controleer de sensor en de stekker.
+Falla en el control de ralentí.	Storing stationairregeling.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	De motor kan hoog stationair draaien of stationair afslaan. Reinig het gasklephuis.
+Ralentí más bajo de lo esperado.	Stationair toerental lager dan verwacht.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	Reinig het gasklephuis en controleer op vacuümlekken.
+Ralentí más alto de lo esperado.	Stationair toerental hoger dan verwacht.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	Meestal een vacuümlek of een vuil gasklephuis.
+Voltaje del sistema bajo.	Systeemspanning laag.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	De dynamo laadt mogelijk niet. Controleer de riem, de accupolen en de dynamo voor je een lange rit maakt.
+Voltaje del sistema alto.	Systeemspanning hoog.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	De spanningsregelaar van de dynamo kan defect zijn en de accu beschadigen. Laat het snel nakijken.
+Falla de comunicación interna del computador del motor.	Interne communicatiestoring van de motorcomputer.
+Revisa masas (tierras) y conectores del computador.	Controleer de massaverbindingen en stekkers van de computer.
+Falla de memoria del computador del motor.	Geheugenstoring van de motorcomputer.
+Llévalo al taller.	Breng hem naar een garage.
+La caja automática registró una falla (pide leer el computador de la caja).	De automaat heeft een storing vastgelegd (lees de computer van de versnellingsbak uit).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	Er staat nog een code in de computer van de versnellingsbak. Blijft hij in één versnelling hangen (noodloop), rijd dan rustig naar een garage.
+Falla en el sensor de posición de la palanca de cambios.	Storing standsensor van de keuzehendel.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	Hij start mogelijk niet in P of N of toont de verkeerde versnelling. Controleer de standschakelaar.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	Storing in het circuit van de temperatuursensor van de transmissieolie.
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	Hij kan hard schakelen. Controleer peil en kleur van de transmissieolie en de stekker van de sensor. Vermijd trekken van een aanhanger of lange steile hellingen die de versnellingsbak zwaar belasten.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	De temperatuursensor van de transmissieolie geeft een waarde buiten bereik.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	Hij kan hard schakelen of in de noodloop gaan. Controleer peil en kleur van de transmissieolie (donker of een brandlucht is een slecht teken) en de stekker van de sensor. Gebruik op lange hellingen een lage versnelling en laat de versnellingsbak op adem komen.
+Señal baja del sensor de temperatura del aceite de la caja automática.	Signaal temperatuursensor transmissieolie laag.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	Controleer de stekker en bedrading van de sensor. Hij kan hard schakelen.
+Señal alta del sensor de temperatura del aceite de la caja automática.	Signaal temperatuursensor transmissieolie hoog.
+Falla en el sensor de velocidad de entrada de la caja.	Storing ingaande toerentalsensor van de versnellingsbak.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	Hij kan hard schakelen of in de noodloop gaan. Controleer de sensor en de stekker.
+Falla en el sensor de velocidad de salida de la caja.	Storing uitgaande toerentalsensor van de versnellingsbak.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	Hij kan hard schakelen en de snelheidsmeter kan uitvallen. Controleer de sensor en de stekker.
+La relación de cambios no es la correcta (la caja patina).	Onjuiste overbrengingsverhouding (de versnellingsbak slipt).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	Controleer meteen het peil van de transmissieolie. Rijd rustig: meer vragen kan hem beschadigen.
+Relación incorrecta en 1ª: la caja patina en primera.	Onjuiste verhouding in de 1e versnelling: de bak slipt in de eerste.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	Controleer het peil van de transmissieolie. Rijd rustig naar een garage.
+Relación incorrecta en 2ª: la caja patina en segunda.	Onjuiste verhouding in de 2e versnelling: de bak slipt in de tweede.
+Relación incorrecta en 3ª: la caja patina en tercera.	Onjuiste verhouding in de 3e versnelling: de bak slipt in de derde.
+Relación incorrecta en 4ª: la caja patina en cuarta.	Onjuiste verhouding in de 4e versnelling: de bak slipt in de vierde.
+Falla en el circuito del embrague del convertidor de torque.	Storing in het circuit van de koppelomvormerkoppeling.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	Hij verbruikt meer en de versnellingsbak wordt warmer. Controleer de transmissieolie.
+El embrague del convertidor de torque no acopla o patina.	De koppelomvormerkoppeling grijpt niet aan of slipt.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	De versnellingsbak wordt warmer: vermijd lange zware hellingen en controleer de transmissieolie.
+Falla eléctrica en el embrague del convertidor de torque.	Elektrische storing koppelomvormerkoppeling.
+Revisa el conector de la caja. Gastará más combustible.	Controleer de stekker van de versnellingsbak. Hij verbruikt meer.
+Falla en el solenoide de cambio {}.	Storing schakelmagneet {}.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	De versnellingsbak kan in één versnelling blijven hangen. Rijd rustig naar een garage.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	De achterste lambdasonde ziet een arm mengsel na de katalysator.
+Revisa fugas de escape antes del sensor.	Controleer op uitlaatlekken vóór de sensor.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	De achterste lambdasonde ziet een rijk mengsel na de katalysator.
+Revisa sensores de oxígeno y el catalizador.	Controleer de lambdasondes en de katalysator.
+Mezcla pobre en ralentí.	Arm mengsel bij stationair toerental.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	Meestal een vacuümlek. Controleer de slangen en de PCV-klep.
+Mezcla rica en ralentí.	Rijk mengsel bij stationair toerental.
+Revisa inyectores y la válvula de purga del EVAP.	Controleer de injectoren en de EVAP-spoelklep.
+Escaneando: {}	Scannen: {}
+Datos estándar (modo 01)…	Standaardgegevens (modus 01)…
+Información del vehículo (modo 09)…	Voertuiginformatie (modus 09)…
+Modo 01 · PID {}	Modus 01 · PID {}
+Sin conexión	Niet verbonden
+Interrumpido	Onderbroken
+Dirección no válida: {}	Ongeldig adres: {}
+Apps	Apps
+Guía del escáner	Scannergids
+Guía	Gids
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Wat je moet kopen, hoe je hem verbindt en wat alles betekent · werkt offline
+Desbloquear	Ontgrendelen
+Se desbloquea con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Ontgrendelen met een donatie. Alle functies van CarLinkrOS blijven gratis.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Ontgrendeld op dit scherm. Bedankt voor je donatie!
+Prueba: volver a aplicar sin código	Test: weer zonder code toepassen
+Prueba: desbloquear como en la versión normal	Test: ontgrendelen zoals in de gewone versie
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Doneer 5 USD via Ko-fi: scan de code met je telefoon of ga naar {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Schrijf in het donatiebericht de ID van dit scherm:
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. We sturen je een code STRD-XXXX-XXXX, meestal dezelfde dag nog. Vul die in bij “Ik heb een code”.
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	Het thema blijft op dit scherm. Wissel je van headunit of reset je hem, stuur ons dan de nieuwe ID en je krijgt kosteloos een nieuwe code.
+Desbloquear {}	{} ontgrendelen
+Tengo un código	Ik heb een code
+Archivo por USB	Bestand via USB
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	ID van dit scherm: {}. Je hebt maar deze ene keer internet nodig.
+Escribe tu código	Vul je code in
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	De code heeft 8 letters of cijfers na STRD, bijvoorbeeld STRD-7KQ2-M9XA.
+Comprobando el código…	Code controleren…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	Geen internet. Maak even verbinding (bijvoorbeeld met je telefoon als hotspot) en probeer het opnieuw, of vraag het licentiebestand aan en zet het via USB over.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	We konden die code niet vinden voor dit scherm. Controleer of hij goed is getypt en of de ID die je hebt gestuurd {} is.
+No se pudo desbloquear	Ontgrendelen mislukt
+Intentar de nuevo	Opnieuw proberen
+Buscando la licencia en la pantalla y en las USB…	Licentie zoeken op het scherm en op USB-sticks…
+No encontramos la licencia	Licentie niet gevonden
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	Kopieer het bestand dat we je stuurden (stradaos-licencia.txt) naar de hoofdmap van een USB-stick, steek hem erin en probeer het opnieuw. Het moet voor de ID {} zijn.
+¡Listo!	Klaar!
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar CarLinkrOS.	{} is nu ontgrendeld op dit scherm. Bedankt dat je CarLinkrOS steunt.
+Aplicar ahora	Nu toepassen
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Doneer via Ko-fi, 5 USD voor één thema of 8 USD voor twee: scan de code met je telefoon of ga naar {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. Schrijf in het donatiebericht de ID van dit scherm en welke thema's je wilt:
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Ontgrendelen met een donatie van 5 USD, of 8 USD voor twee thema's. Alle functies van CarLinkrOS blijven gratis.
+Usar la velocidad del escáner	Snelheid van de scanner gebruiken
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	Met de scanner verbonden toont het startscherm de snelheid van de auto in plaats van de gps-snelheid: nauwkeuriger en zonder vertraging
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. Steek de ELM327-scanner in de OBD-poort (onder het stuur) en zet het contact aan.\n2. Bluetooth: koppel hem met pincode 1234 of 0000. Wifi: verbind de headunit met het netwerk van de scanner en vul het IP en de poort in (bijna altijd 192.168.0.10:35000). USB-kabel: sluit hem aan op het scherm en geef de toestemming die Android vraagt.\n3. Kies hem hierboven bij “Scanner”.
+Escáner por cable USB	Scanner met USB-kabel
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	ELM327 USB-kabel (chips CH340, FTDI, PL2303 of CP2102)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	Gekoppelde Bluetooth, wifi (IP en poort), USB-kabel of een gesimuleerde auto om te testen
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	Ik zie geen USB-scanner aangesloten. Sluit de ELM327 USB-kabel aan op het scherm (zo nodig met een OTG-adapter), steek hem in de OBD-poort met het contact aan en probeer het opnieuw. Kabels met een chip CH340, FTDI, PL2303 of CP2102 werken.
+No veo el cable USB del escáner: revisa que esté conectado	Ik zie de USB-kabel van de scanner niet: controleer of hij is aangesloten
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	Toestemming voor de USB-kabel ontbreekt: geef die op het scherm
+El cable USB no responde como un escáner ELM327	De USB-kabel reageert niet als een ELM327-scanner
+Este cable USB no parece un escáner	Deze USB-kabel lijkt geen scanner
+Android no dejó abrir el cable USB	Android liet het openen van de USB-kabel niet toe
+Este equipo no tiene USB para accesorios	Dit apparaat heeft geen USB voor accessoires
+No se pudo preparar el cable USB	Kan de USB-kabel niet instellen
+El cable USB no tiene canal de datos	De USB-kabel heeft geen datakanaal
+Otra app está usando el cable USB	Een andere app gebruikt de USB-kabel
+El cable USB no aceptó la velocidad	De USB-kabel accepteerde de snelheid niet
+Se desconectó el cable USB	De USB-kabel is losgekoppeld
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	Android Auto- / CarPlay-apps met een melding: {} · media: {}
+▶ sin nada sonando abre tu app de música: {}	▶ zonder dat er iets speelt opent je muziekapp: {}
+no (Android Auto / CarPlay conectado)	nee (Android Auto / CarPlay verbonden)
+Música de cualquier app (Android 5+): {}	Muziek uit elke app (Android 5+): {}
+no aplica en este Android	niet beschikbaar op deze Android-versie
+acceso a notificaciones {} · lector conectado {}	toegang tot meldingen {} · lezer verbonden {}
+SÍ	JA
+NO	NEE
+Sonido de música en el sistema: {}	Muziekaudio in het systeem: {}
+Sesiones multimedia: {}	Mediasessies: {}
+ninguna (ninguna app publica lo que suena)	geen (geen enkele app meldt wat er speelt)
+el lector no arrancó	de lezer is niet gestart
+sin acceso ({})	geen toegang ({})
+Pantalla HCN (servicio sourceinfo): {}	HCN-scherm (dienst sourceinfo): {}
+no aplica (esta pantalla no es HCN)	niet van toepassing (dit is geen HCN-scherm)
+no se probó	niet getest
+conectado, se consulta cada 2 s (sin avisos)	verbonden, elke 2 s opgevraagd (geen gebeurtenissen)
+conectado, con avisos del servicio	verbonden, met gebeurtenissen van de dienst
+Bluetooth del sistema (AVRCP): {}	Systeem-Bluetooth (AVRCP): {}
+ningún aviso	geen gebeurtenissen
+{} avisos, el último hace {} s: {}	{} gebeurtenissen, de laatste {} s geleden: {}
+Tráfico en vivo: {}	Live verkeer: {}
+activo	actief
+inactivo	inactief
+fuente del equipo: {}	bron van het apparaat: {}
+última lectura: {}	laatste meting: {}
+avisos recibidos: {}	ontvangen gebeurtenissen: {}
+etiquetas del archivo: {}	tags in het bestand: {}
+{} s, hace {} s	{} s, {} s geleden
+simulado (gancho de prueba)	gesimuleerd (testhook)
+leída: «{}» — {} · {}/{} s · {}	gelezen: «{}» — {} · {}/{} s · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} s
+sonando	speelt
+en pausa	gepauzeerd
+estado ?	status ?
+Gris magnético	Magnetisch grijs
+Blanco perla	Parelwit
+Negro profundo	Diepzwart
+Gris platino	Platinagrijs
+Grafito	Grafiet
+Rojo carrera	Racerood
+Azul ártico	Arctisch blauw
+Beige moderno	Modern beige
+Próximo mantenimiento	Volgende beurt
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	De auto in het thema Carbono, van bovenaf gezien. Je kunt de kleur ook wijzigen door de auto ingedrukt te houden.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Strakke kaarten op een achtergrond van carbonstructuur met een zacht licht van onderen (of parelgrijs in lichte modus). Je voertuig groot in beeld met de snelheidsmeter en de twee eerstvolgende beurten, de kaart met de speler en het weer erboven zwevend, en een app-balk in pilvorm.
+Revoluciones junto al velocímetro	Toerenteller naast de snelheidsmeter
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Een kleine toerenteller ernaast, met het toerental van de OBD-scanner (alleen als die verbonden is)
+Odómetro	Kilometerstand
+Kilometraje del auto (escáner OBD)	Kilometerstand van de auto (OBD-scanner)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	De kilometerstand van de auto is {} en de olie moet ververst worden (elke {}).
+En la tarjeta del centro	In de middelste kaart
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	Kaart en video: veeg over de kaart om van de kaart naar de video's in het geheugen en op USB-sticks te gaan
+Mapa y video	Kaart en video
+Carpeta de videos	Videomap
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	Tik om te kiezen. Kies je niets, dan wordt het hele geheugen en de USB-sticks doorzocht
+Todas	Alles
+Video en movimiento	Video tijdens het rijden
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	Boven 5 km/u. Video kijken tijdens het rijden is wettelijk verboden
+Tapar siempre	Altijd afdekken
+Sin permiso de almacenamiento no se pueden buscar videos	Zonder toestemming voor opslag kunnen er geen video's gezocht worden
+Buscando videos…	Video's zoeken…
+videos	video's
+No se puede reproducir aquí	Kan hier niet afspelen
+ábrelo en pantalla completa	open hem op volledig scherm
+Buscando videos en la memoria y las USB…	Video's zoeken in het geheugen en op USB-sticks…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	Geen video's. Kopieer video's (MP4 of MKV) naar het geheugen of een USB-stick, of kies de map in Instellingen → Kaart en weer.
+Ver en pantalla completa	Op volledig scherm kijken
+No hay una app de video para la pantalla completa	Geen video-app voor volledig scherm
+¿Quieres seguir viendo el video?	Wil je de video blijven kijken?
+Imagen en pausa mientras manejas · el audio sigue	Beeld gepauzeerd tijdens het rijden · het geluid speelt door
+Solo se muestra con el carro detenido	Alleen te zien als de auto stilstaat
+Sin GPS ni escáner no se sabe si el carro va andando	Zonder gps of scanner is niet bekend of de auto rijdt
+Elegir video	Video kiezen
+Cuidado al manejar	Let op tijdens het rijden
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	Houd je ogen op de weg. Video kijken tijdens het rijden is gevaarlijk en in veel landen verboden. Ga je toch door, dan is dat op eigen risico.
+Seguir viendo	Blijven kijken
+Almacenamientos	Opslag
+No hay videos en esta carpeta	Geen video's in deze map
+Sin videos	Geen video's
+Reproduciendo	Speelt af
+Miniatura en curso: se abre igual	Miniatuur wordt gemaakt: toch openen
+Abrir	Openen
+reintento	opnieuw
+Preparado	Klaar
+Primer cuadro	Eerste beeld
+sin imagen	geen beeld
+La pantalla no puede mostrar la imagen de este video	Het scherm kan het beeld van deze video niet tonen
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	Houd de knop voor volledig scherm ingedrukt om hem in VLC of een andere app te openen
+Ningún video de la lista se pudo abrir	Geen van de video's in de lijst kon worden geopend
+sin video	geen video
+Diagnóstico del video	Videodiagnose
+Formato de cada video y lo que decodifica la pantalla	Formaat van elke video en wat het scherm kan decoderen
+Decodificadores de video	Videodecoders
+Últimos videos	Laatste video's
+Todavía no se ha abierto ningún video	Er is nog geen video geopend
+Se guarda en CarLinkrDiag/video.txt	Opgeslagen in CarLinkrDiag/video.txt
+se leen con el video detenido	gelezen met de video gestopt
+la pantalla no tiene decodificador	het scherm heeft geen decoder voor
+pide más de lo que decodifica la pantalla	vraagt meer dan het scherm kan decoderen
+No compatible con esta pantalla	Niet geschikt voor dit scherm
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	Zet hem om naar H.264 in 720p of 1080p liggend, 30 beelden per seconde
+Sin miniatura	Geen miniatuur
+Leer varios datos por consulta	Meerdere waarden per verzoek lezen
+Tu escáner no lo entiende: CarLinkrOS lee de a un dato. Actívalo para volver a probar	Je scanner ondersteunt het niet: CarLinkrOS leest één waarde tegelijk. Zet het aan om het opnieuw te proberen
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	Sneller. Zet het uit als je scanner steeds de verbinding verliest
+Miniatura tomada del video	Miniatuur uit de video gehaald
+Enorme	Enorm
+«Muy grande» y «Enorme» también agrandan los nombres	«Extra groot» en «Enorm» maken ook de namen groter
+Buscar carátulas en internet	Hoesafbeelding online zoeken
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	Komt een nummer binnen zonder hoesafbeelding (bijv. via Bluetooth), dan wordt die gezocht op MusicBrainz en Cover Art Archive en, als hij daar niet staat, op iTunes of Deezer. Alleen de titel en artiest worden verstuurd
+Borrar carátulas guardadas	Opgeslagen hoesafbeeldingen verwijderen
+Las que se bajaron de internet y se guardaron en el equipo	Hoesafbeeldingen die van internet zijn gedownload en op dit apparaat zijn opgeslagen
+Carátulas borradas	Hoesafbeeldingen verwijderd
+Probando…	Testen…
+Probar la búsqueda de carátulas	Zoeken naar hoesafbeeldingen testen
+Prueba cada servidor con la canción que suena y muestra el error exacto	Test elke server met het nummer dat nu speelt en toont de exacte fout
+Prueba de carátulas	Test hoesafbeeldingen
+Se guarda en CarLinkrDiag/caratulas.txt	Opgeslagen in CarLinkrDiag/caratulas.txt
+Navegar hasta aquí	Hierheen navigeren
+Posición del carro	Positie van de auto
+Centro	Midden
+Abajo	Onder
+Bienvenida al encender	Welkom bij opstarten
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	Er glijdt een licht achter het logo en de naam, alles licht op en je wordt begroet (ongeveer 7 seconden). Tik om over te slaan
+Saludo por voz	Gesproken begroeting
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	Gebruikt de stem van het scherm, geen internet nodig. Is er geen stem voor jouw taal, dan verschijnt alleen de tekst
+Ver la bienvenida	Welkom bekijken
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	Wil je met je naam begroet worden? Vul hem in bij Je voertuig → Je naam
+No se encontró una voz en esta pantalla	Er is geen stem gevonden op dit scherm
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	Er is geen stem voor deze taal op dit scherm: alleen de tekst wordt getoond
+Exportar la app de Bluetooth de fábrica	Fabrieksapp voor Bluetooth exporteren
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que CarLinkrOS aprenda a leerla. Sin ADB	Staat Bluetooth-muziek niet op het startscherm? Sla die app op als .zip-bestand (op het scherm of een USB-stick), zodat je hem kunt opsturen en CarLinkrOS hem leert uitlezen. Geen ADB nodig
+Exportar app Bluetooth	Bluetooth-app exporteren
+No se encontraron apps de Bluetooth de fábrica	Er zijn geen fabrieksapps voor Bluetooth gevonden
+Todas las de Bluetooth y música de fábrica (recomendado)	Alle fabrieksapps voor Bluetooth en muziek (aanbevolen)
+detectada	gevonden
+¿Qué app exportar?	Welke app moet geëxporteerd worden?
+¿Dónde guardar el archivo?	Waar moet het bestand worden opgeslagen?
+No se pudo exportar	Exporteren mislukt
+No se pudo guardar el archivo	Kan het bestand niet opslaan
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	Voeg dat .zip-bestand toe aan je melding op GitHub (of aan het bericht waarin erom gevraagd werd). Is het groter dan 25 MB, upload het dan naar Google Drive en deel de link.
+Exportación lista	Export klaar
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	Strakke kaarten in drie kolommen met je accentkleur: een hoge speler met een grote hoesafbeelding (die schuift opzij en de kaart wordt groter), de kaart met je stad, een grote klok, het weer voor de komende dagen en je eerstvolgende onderhoud met drie snelkoppelingen naar apps. De app-balk staat onderaan of opzij.
+Acceso directo	Snelkoppeling
+Cambiar la app	App wijzigen
+Quitar el acceso	Snelkoppeling weghalen
+No se pudo abrir la app. Déjala presionada para elegir otra.	Kan de app niet openen. Houd hem ingedrukt om een andere te kiezen.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	Verborgen via App-balk → Indeling van de balk. Aan de zijkanten lopen de kaarten helemaal door naar beneden.
+A los costados, las tarjetas llegan hasta abajo.	Aan de zijkanten lopen de kaarten helemaal door naar beneden.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	Een dashboard in pilvorm met je accentkleur: de sportieve snelheidsmeter en de kaart in cirkels met het logo in het midden, plus de tijd, het weer en de datum op het lipje. Veeg over de pil om de kaart groter te maken of een video te kijken. Daaronder de speler met een ronde hoesafbeelding en je eerstvolgende onderhoud (wissel ze van kant). De app-balk staat opzij of onderaan.
+Próximos mantenimientos	Eerstvolgend onderhoud
+Los mantenimientos van del otro lado.	Het onderhoud gaat naar de andere kant.
+A un costado o abajo de todo.	Aan één kant of onderaan.
+Está oculta en Barra de apps → Diseño de la barra.	Verborgen via App-balk → Indeling van de balk.
+Editar ícono	Pictogram bewerken
+El mismo en los dos temas	Hetzelfde voor beide thema's
+Uno para cada tema	Eén per thema
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Tik op een pictogram om het te wijzigen. Een vierkante PNG met transparante achtergrond werkt het best
+Ícono para los dos temas	Pictogram voor beide thema's
+Ícono para el tema claro	Pictogram voor het lichte thema
+Ícono para el tema oscuro	Pictogram voor het donkere thema
+Ícono original	Origineel pictogram
+Elige la imagen	Kies de afbeelding
+Buscando imágenes…	Afbeeldingen zoeken…
+Abriendo la imagen…	Afbeelding openen…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Geen afbeeldingen gevonden (.png/.jpg). Kopieer ze naar de USB-stick of naar Download.
+No se pudo guardar el ícono	Kan het pictogram niet opslaan
+Modo del mapa	Kaartmodus
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Los van het thema van de interface. Auto: volgens schema. Systeem: volgt de donkere modus van het scherm
+Igual que la interfaz	Hetzelfde als de interface
+Mapa oscuro desde	Donkere kaart vanaf
+Mapa claro desde	Lichte kaart vanaf
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	De eenheid van je dashboard, voor olie en onderhoud (bijv. een geïmporteerde auto die mijlen toont)
+Como la velocidad	Hetzelfde als de snelheid
+Reproducir al abrir	Afspelen bij openen
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Vraagt de app om te beginnen met afspelen. Bijna alle muziekapps doen dat; sommige fabrieksradio's niet
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Je hebt geen afbeelding gekozen: het pictogram blijft zoals het was. Tik op Licht of Donker om er een te kiezen
+Cuidado con las estafas	Pas op voor oplichting
+CarLinkrOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	CarLinkrOS is gratis en niet te koop. stradaos.com en vergelijkbare sites zijn niet van ons: betaal of download daar niets. De enige officiële bronnen zijn:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado CarLinkrOS.	Komt er ooit een nieuwe website, dan melden we dat hier en overal waar we CarLinkrOS altijd al hebben gepromoot.
+Descarga oficial	Officiële download
+CarLinkrOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	CarLinkrOS is gratis. Download het alleen via GitHub of onze website
+CarLinkrOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	CarLinkrOS is gratis en niet te koop. De enige officiële bronnen zijn GitHub (github.com/lordnordic-debug/StradaOS) en onze website:
+Con {} el reproductor va sobre el mapa	In {} ligt de speler op de kaart
+Con {} las tarjetas tienen un lugar fijo	In {} hebben de kaarten een vaste plek
+{} siempre muestra tu vehículo	{} toont altijd je voertuig
+{} no tiene tarjeta del vehículo	{} heeft geen voertuigkaart
+{} tiene su propio velocímetro	{} heeft een eigen snelheidsmeter
+Con {} se navega con «Ir a…» del mapa	In {} navigeer je met “Ga naar…” op de kaart
+La barra de {} no tiene espacio para los nombres	De balk van {} heeft geen ruimte voor namen
+{} tiene su propia tarjeta de mantenimientos	{} heeft een eigen onderhoudskaart
+Tema en uso: {}	Thema in gebruik: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Grijze opties veranderen niets bij dit thema. Ze werken weer als je van thema wisselt.
+Cambiar tema	Thema wijzigen
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Met een premium thema is de balk zichtbaar of verborgen. De kant staat hieronder als het thema dat toelaat
+Visible	Zichtbaar
+Lado de la barra	Positie van de balk
+Del lado del conductor (volante a la derecha: Derecha)	Aan de kant van de bestuurder (rechts gestuurd: Rechts)
+Con {}, Muy grande y Enorme se ven como Grande	In {} zien Extra groot en Enorm eruit als Groot
+Botones del mapa	Kaartknoppen
+Ajustes de {}	Instellingen van {}
+Pantalla	Weergave
+Tu carro	Je auto
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora en Cobalto zijn gratis. De andere worden ontgrendeld met een donatie van 5 USD, of 8 USD voor twee thema's. Alle functies van CarLinkrOS blijven gratis.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora en Cobalto zijn gratis. De andere worden ontgrendeld met een donatie. Alle functies van CarLinkrOS blijven gratis.
+Quitar	Weghalen
+Ver más	Meer
+Vista del mapa	Kaartweergave
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D: de kaart kantelt zodat je meer weg voor je ziet (het best met «Rijrichting»). Wordt het scherm traag, ga dan terug naar 2D
+Nombre de la calle	Straatnaam
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Onder de auto, zoals in Waze. Met de offline kaart komt hij uit het .map-bestand; anders wordt hij online opgezocht
+Mapa en 3D (inclinado) y nombre de la calle	3D-kaart (gekanteld) en straatnaam
+nombre de la calle desde el mapa sin conexión	straatnaam uit de offline kaart
+nombre de la calle por internet (Photon)	straatnaam online (Photon)
+Pantalla del celular	Telefoonscherm
+Ampliar	Vergroten
+Ajustes de la pantalla del celular	Instellingen telefoonscherm
+Apagada en Ajustes → Conexión	Uit in Instellingen → Verbinding
+Buscando celulares en la red…	Telefoons zoeken op het netwerk…
+Esta pantalla: %s	Dit scherm: %s
+Mira y usa tu celular aquí: mapas, música o la app que quieras	Zie en gebruik je telefoon hier: kaarten, muziek of elke app die je wilt
+Sin red: conecta la pantalla al Wi-Fi	Geen netwerk: verbind het scherm met wifi
+iPhone: por ahora no. Con iPhone usa CarPlay (adaptador); con Android también puedes usar Android Auto.	iPhone: voorlopig niet. Gebruik met een iPhone CarPlay (adapter); met Android kun je ook Android Auto gebruiken.
+Instala StradaOS Link	StradaOS Link installeren
+En tu celular Android (5 o más nuevo): escanea el código o entra a la página de CarLinkrOS.	Op je Android-telefoon (5 of nieuwer): scan de code of ga naar de website van CarLinkrOS.
+Conecta los dos a la misma red	Verbind beide met hetzelfde netwerk
+Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular.	Het makkelijkst: het scherm verbindt met de hotspot van de telefoon.
+Toca «Transmitir» en el celular	Tik op “Casten” op de telefoon
+Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro.	Android vraagt elke keer om toestemming. Het geluid blijft via de Bluetooth van de auto gaan.
+Versión de StradaOS Link distinta: actualiza las dos apps	Andere versie van StradaOS Link: werk beide apps bij
+Esa app no es StradaOS Link oficial	Die app is niet de officiële StradaOS Link
+Mira tu celular Android aquí con la app StradaOS Link, por Wi-Fi	Zie je Android-telefoon hier met de app StradaOS Link, via wifi
+Abrir el panel del celular	Telefoonpaneel openen
+También con la pestaña del borde o un botón «Celular» en la barra	Ook met de tab aan de rand of een knop “Telefoon” in de balk
+Del lado contrario al panel del vehículo	Aan de kant tegenover het voertuigpaneel
+Dirección de esta pantalla	Adres van dit scherm
+Por si el celular no la encuentra solo: escríbela en StradaOS Link	Voor als de telefoon het niet zelf vindt: typ het in StradaOS Link
+Sin red	Geen netwerk
+Descargar StradaOS Link	StradaOS Link downloaden
+La app gratis para el celular (Android 5 o más nuevo)	De gratis app voor je telefoon (Android 5 of nieuwer)
+Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	Installeer StradaOS Link op je Android-telefoon om het scherm ervan hier te zien.
+Celular conectado: ábrelo con la pestaña del borde	Telefoon verbonden: open hem met de tab aan de rand
+Enciende «Pantalla del celular» para usar StradaOS Link	Zet “Telefoonscherm” aan om StradaOS Link te gebruiken
+Tarjetas junto al celular	Kaarten naast de telefoon
+Clima, velocidad y accesos directos al lado del video	Weer, snelheid en snelkoppelingen naast de video
+Pasar el sonido al Bluetooth	Geluid naar Bluetooth schakelen
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Opent even “Bluetooth Audio” als de telefoon verbindt, zodat het geluid via de auto speelt
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Gebruik het telefoonscherm tijdens het rijden alleen voor kaarten, muziek en bellen. Kijk geen video's en speel geen spelletjes: dat is gevaarlijk en in veel landen verboden.
+Atrás	Terug
+Inicio	Start
+Recientes	Recent
+Actualiza StradaOS Link para tocar el celular desde aquí	Werk StradaOS Link bij om je telefoon hiervandaan te bedienen
+Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	Je telefoon heeft Android 7 of nieuwer nodig om hiervandaan bediend te worden
+Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Wil je je telefoon hiervandaan bedienen? Zet aanraakbediening aan in StradaOS Link
+Girar el celular	Telefoon draaien
+Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Wil je je telefoon hiervandaan draaien? Sta “Weergeven over andere apps” toe in StradaOS Link
+Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefoon liggend: apps die alleen staand werken kunnen er vreemd uitzien
+Celular como estaba	Telefoon weer normaal
+Sin celular	Geen telefoon
+Fondo de Mirage Glass	Achtergrond van Mirage Glass
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Te zien achter het glas. Kies er een van ons of je eigen afbeelding.
+Líquido	Liquid
+Boreal	Boreal
+Océano	Ocean
+Dunas	Dunes
+Neón	Neon
+Bosque	Forest
+Tu imagen	Je afbeelding
+Memoria o USB	Geheugen of USB
+Elegir imagen…	Afbeelding kiezen…
+Vidrio	Glas
+Suave	Zacht
+Fuerte	Sterk
+Oscurecer el fondo	Achtergrond donkerder maken
+Un poco	Een beetje
+Fondo	Achtergrond
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Achter het glas. Ook door een lege plek op het startscherm ingedrukt te houden
+Ventana del celular	Telefoonvenster
+Sin celular conectado muestra el mapa en vivo	Zonder verbonden telefoon toont het de live kaart
+Con {} la ventana muestra el mapa o tu celular	In {} toont het venster de kaart of je telefoon
+Máx	Hoog
+Mín	Laag
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glazen kaarten boven de achtergrond die je kiest (9 meegeleverd of je eigen afbeelding). De live kaart staat aan één kant. De tijd, het weer, de snelheidsmeter in drie stijlen en de speler met de hoesafbeelding achter het glas. Houd een lege plek op de achtergrond ingedrukt om hem te wijzigen.
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora en Cobalto zijn gratis. De andere zijn een eenmalige aankoop in Google Play. Alle functies van CarLinkrOS blijven gratis.
+CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS is gratis. Download het alleen via Google Play, GitHub of onze website
+Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	De enige officiële bronnen van CarLinkrOS zijn Google Play, GitHub (github.com/lordnordic-debug/StradaOS) en onze website. Dit is CarLinkrOS in Google Play:
+Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	Vind je CarLinkrOS fijn? Geef het een ster op GitHub.
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	Open “{}” met de bestandsbeheerder van het scherm om het te installeren.
+Agregar carpeta…	Map toevoegen…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Kies je videomap (in het geheugen of op een USB-stick) bij Instellingen → Kaart en weer → Videomap.
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Tik om je videomap te kiezen (in het geheugen of op een USB-stick)
+No se pudo abrir la carpeta	Kan de map niet openen
+Restaurar compras de Google Play	Aankopen in Google Play herstellen
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Je betaling is nog in behandeling. Zodra Google hem bevestigt, wordt het thema vanzelf ontgrendeld.
+Revisar ahora	Nu controleren
+Conectando con Google Play…	Verbinden met Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Koop {} eenmalig via Google Play. Het is voor altijd van jou, op elk scherm en elke telefoon met je Google-account.
+Todas las funciones de CarLinkrOS siguen siendo gratis.	Alle functies van CarLinkrOS blijven gratis.
+Comprar · {}	Kopen · {}
+Comprar	Kopen
+Restaurar compras	Aankopen herstellen
+Pago pendiente	Betaling in behandeling
+{} es tuyo. Gracias por apoyar CarLinkrOS.	{} is van jou. Bedankt dat je CarLinkrOS steunt.
+Buscando tus compras en Google Play…	Je aankopen zoeken in Google Play…
+No encontramos temas comprados con esta cuenta de Google.	We hebben geen thema's gevonden die met dit Google-account zijn gekocht.
+Listo: tienes 1 tema comprado.	Klaar: je hebt 1 thema gekocht.
+Listo: tienes {} temas comprados.	Klaar: je hebt {} thema's gekocht.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Dit thema is nog niet te koop in Google Play. Probeer het later opnieuw.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Geen verbinding met Google Play. Controleer je internet en probeer het opnieuw.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play is niet beschikbaar op dit apparaat of account. Open de Play Store, log in en probeer het opnieuw.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play kon de aankoop niet afronden. Probeer het opnieuw; er is niets afgeschreven.
+Detalle	Details
+En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Op je Android-telefoon (5 of nieuwer): scan de code of zoek hem op in Google Play.
+Quitar una carpeta…	Een map weghalen…
+CarLinkrOS dejará de ver los videos de esta carpeta. Los videos no se borran.	CarLinkrOS ziet de video's in deze map dan niet meer. De video's worden niet verwijderd.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Dit scherm heeft geen ingebouwde Android Auto.\n\nInstalleer de app “Open Headunit”: die staat in Google Play en is ook gratis op de GitHub-pagina. Verbind daarna je telefoon met een USB-kabel.
+Ver la página	Pagina bekijken
+Descárgala e instálala en esta pantalla.	Download hem en installeer hem op dit scherm.
+Guarda información de las apps de audio en la carpeta Download	Slaat informatie over de audio-apps op in de map Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/CarLinkrOS	Elke keer dat je iets wijzigt, wordt er een kopie bijgewerkt in de map Download/CarLinkrOS
+Estado de la luz del motor y monitores	Motorstoringslampje en status van de monitors
+Estado del sistema de combustible	Status brandstofsysteem
+Carga del motor (%)	Motorbelasting (%)
+Temperatura del refrigerante (°C)	Temperatuur koelvloeistof (°C)
+Corrección corta de mezcla, banco 1 (%)	Brandstofcorrectie kort, bank 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Brandstofcorrectie lang, bank 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Brandstofcorrectie kort, bank 2 (%)
+Corrección larga de mezcla, banco 2 (%)	Brandstofcorrectie lang, bank 2 (%)
+Presión de combustible (kPa)	Brandstofdruk (kPa)
+Presión del múltiple de admisión MAP (kPa)	Inlaatspruitstukdruk MAP (kPa)
+Velocidad (km/h)	Snelheid (km/u)
+Avance del encendido (°)	Ontstekingsvervroeging (°)
+Temperatura del aire de admisión (°C)	Temperatuur inlaatlucht (°C)
+Flujo de aire MAF (g/s)	Luchtstroom MAF (g/s)
+Posición del acelerador (%)	Gasklepstand (%)
+Sensores de oxígeno presentes	Aanwezige lambdasondes
+Sensor de oxígeno 1 (banco 1)	Lambdasonde 1 (bank 1)
+Sensor de oxígeno 2 (banco 1)	Lambdasonde 2 (bank 1)
+Sensor de oxígeno 3	Lambdasonde 3
+Sensor de oxígeno 4	Lambdasonde 4
+Norma OBD del vehículo	OBD-norm van het voertuig
+Tiempo desde el arranque (s)	Tijd sinds starten motor (s)
+Distancia con la luz del motor encendida (km)	Afstand met motorstoringslampje aan (km)
+Presión del riel de combustible (kPa)	Druk brandstofrail (kPa)
+Sensor de oxígeno de banda ancha 1	Breedband-lambdasonde 1
+EGR comandada (%)	Gevraagde EGR (%)
+Purga EVAP comandada (%)	Gevraagde EVAP-spoeling (%)
+Nivel de combustible (%)	Brandstofniveau (%)
+Arranques desde que se borraron los códigos	Opwarmingen sinds wissen codes
+Distancia desde que se borraron los códigos (km)	Afstand sinds wissen codes (km)
+Presión de vapor EVAP (Pa)	EVAP-dampdruk (Pa)
+Presión barométrica (kPa)	Luchtdruk (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	Breedband-lambdasonde 1 (stroom)
+Temperatura del catalizador, banco 1 (°C)	Temperatuur katalysator, bank 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Temperatuur katalysator, bank 1 sensor 2 (°C)
+Estado de los monitores en este ciclo	Status monitors deze rijcyclus
+Voltaje del computador (V)	Spanning regelmodule (V)
+Carga absoluta (%)	Absolute belasting (%)
+Relación aire/combustible comandada	Gevraagde lucht-brandstofverhouding
+Posición relativa del acelerador (%)	Relatieve gasklepstand (%)
+Temperatura exterior (°C)	Buitentemperatuur (°C)
+Posición absoluta del acelerador B (%)	Absolute gasklepstand B (%)
+Posición del pedal D (%)	Gaspedaalstand D (%)
+Posición del pedal E (%)	Gaspedaalstand E (%)
+Acelerador comandado (%)	Gevraagde gasklep (%)
+Tiempo con la luz del motor encendida (min)	Tijd met motorstoringslampje aan (min)
+Tiempo desde que se borraron los códigos (min)	Tijd sinds wissen codes (min)
+Tipo de combustible	Brandstoftype
+Porcentaje de etanol (%)	Ethanolpercentage (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Correctie secundaire lambdasonde kort, bank 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Correctie secundaire lambdasonde lang, bank 1 (%)
+Posición relativa del pedal (%)	Relatieve pedaalstand (%)
+Batería híbrida (%)	Hybride accu (%)
+Temperatura del aceite del motor (°C)	Temperatuur motorolie (°C)
+Avance de inyección (°)	Inspuittijdstip brandstof (°)
+Consumo de combustible (L/h)	Brandstofverbruik (L/u)
+Torque pedido (%)	Gevraagd koppel bestuurder (%)
+Torque real (%)	Werkelijk motorkoppel (%)
+Torque de referencia (Nm)	Referentiekoppel motor (Nm)
+Odómetro (km)	Kilometerstand (km)
+%d códigos	%d codes
+lazo abierto (motor frío)	open regelkring (koude motor)
+lazo cerrado (normal)	gesloten regelkring (normaal)
+lazo abierto (carga o freno motor)	open regelkring (belasting of motorremmen)
+lazo abierto por falla	open regelkring door een storing
+lazo cerrado con falla de sensor	gesloten regelkring met een sensorstoring
+OBD y OBD-II	OBD en OBD-II
+EOBD (Europa)	EOBD (Europa)
+EOBD y OBD-II	EOBD en OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD en OBD-II
+JOBD (Japón)	JOBD (Japan)
+tipo	type
+Informe OBD-II de CarLinkrOS	OBD-II-rapport van CarLinkrOS
+Voltaje en el conector	Spanning op de connector
+el auto no lo entrega	de auto geeft dit niet door
+Datos estándar que entrega el auto (modo 01)	Standaardgegevens die je auto aanbiedt (modus 01)
+sin respuesta	geen antwoord
+%d datos estándar.	%d standaardgegevens.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Emissiemonitors (✓ klaar, ✗ onvolledig)
+Información (modo 09)	Informatie (modus 09)
+PIDs disponibles	Beschikbare PID's
+Calibración	Kalibratie
+Nombre del computador	Naam van de ECU
+Datos propios de la marca (crudos)	Fabrikantspecifieke gegevens (ruw)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Zoek je een waarde (bijvoorbeeld de temperatuur van de transmissieolie)? Vergelijk deze bytes met wat Torque toont.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(De auto gebruikt geen CAN: deze waarden worden met dit protocol niet geprobeerd.)
+motor	motor
+caja automática	automatische versnellingsbak
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	De toestemming “Weergeven over andere apps” ontbreekt: tik om die te geven
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Voor schermen die altijd in hun fabrieksmenu opstarten. Op Android 10 of nieuwer vraagt dit om “Weergeven over andere apps”
+Para pantallas que siempre arrancan en su menú de fábrica	Voor schermen die altijd in hun fabrieksmenu opstarten
+Volver a CarLinkrOS al tocar Inicio	Terug naar CarLinkrOS bij Start
+Falta activar la Accesibilidad de CarLinkrOS: toca para abrirla	Toegankelijkheid van CarLinkrOS staat nog niet aan: tik om het te openen
+Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launcher. Usa la Accesibilidad de CarLinkrOS	Voor schermen die teruggaan naar hun fabrieksmenu, ook als CarLinkrOS de launcher is. Gebruikt Toegankelijkheid van CarLinkrOS
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	Sinds Android 10 mag een app alleen vanzelf openen bij het opstarten als hij de toestemming “Weergeven over andere apps” heeft. CarLinkrOS gebruikt die alleen daarvoor.\n\nZoek in het venster dat opent CarLinkrOS op en zet het aan.
+Abrir el ajuste	Instelling openen
+Esta pantalla no tiene ese ajuste	Dit scherm heeft die instelling niet
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Sommige schermen openen hun fabrieksmenu bij het opstarten of als je op Start tikt, ook als CarLinkrOS de launcher is. Hiermee komt CarLinkrOS vanzelf terug als dat menu verschijnt.\n\nOm het te zien vraagt Android je Toegankelijkheid van CarLinkrOS aan te zetten (“Hoesafbeelding Android Auto”). Het leest niet wat je typt en slaat niets op of verstuurt niets. Naar het fabrieksmenu: Instellingen → Systeem → Fabriekslauncher openen.
+Abrir Accesibilidad	Toegankelijkheid openen
+Pantalla TW (com.tw.bt): no aplica	TW-scherm (com.tw.bt): niet van toepassing
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW-scherm (com.tw.bt): verzoeken {} · berichten {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	TW-scherm (com.tw.bt): verzoeken {} · berichten {}, het laatste {} s geleden: {}
+botones por el servicio del equipo: {}	knoppen via de dienst van het apparaat: {}
+no disponible	niet beschikbaar
+sin permiso	geen toestemming
+TW: botón {} por el servicio del equipo	TW: knop {} via de dienst van het apparaat
+siguiente	volgende
+anterior	vorige
+play/pausa	afspelen/pauzeren
+Inicio: apareció {} y se volvió a CarLinkrOS	Start: {} verscheen en CarLinkrOS kwam terug
+luz encendida	verlichting aan
+luz apagada	verlichting uit
+1 código	1 code
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Onder: zie meer van de weg voor je, met of zonder route (met de kaart in rijrichting)
+Satélites: el GPS no ha informado ninguno	Satellieten: de gps heeft er geen gemeld
+Satélites: {} a la vista · {} en uso	Satellieten: {} in zicht · {} in gebruik
+Satélites: {} a la vista · {} en uso (hace {} s)	Satellieten: {} in zicht · {} in gebruik ({} s geleden)
+Alerta de velocidad	Snelheidswaarschuwing
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Rode waarschuwing op het scherm als je deze snelheid haalt, met of zonder route
+Sonido de la alerta	Waarschuwingsgeluid
+Un pitido al pasarla y cada 15 s mientras sigas por encima	Een piep als je eroverheen gaat en elke 15 s zolang je erboven blijft
+Más de {}	Boven {}
+Límites y alertas de vía	Maximumsnelheden en waarschuwingen onderweg
+Límite de velocidad de la vía	Maximumsnelheid van de weg
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	Het bord met de maximumsnelheid van de straat waar je rijdt, met of zonder route. De gegevens komen van OpenStreetMap en hebben internet nodig als je een weg voor het eerst rijdt; staat er voor die weg geen limiet in de kaart, dan verschijnt het niet
+Sonido al pasarte del límite	Geluid bij te hard rijden
+La señal se pone roja al pasarte	Het bord wordt rood als je te hard rijdt
+Sin sonido	Geen geluid
+Un pitido	Eén piep
+Un pitido y luego repetido	Eén piep, daarna herhaald
+Pitido repetido desde	Herhaalde piep vanaf
+Cada 5 s mientras vayas así de rápido por encima del límite	Elke 5 s zolang je zoveel te hard rijdt
+Alertas de vía	Waarschuwingen onderweg
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Een waarschuwing vóór flitsers, spoorwegovergangen en andere punten op de weg, met of zonder route (OpenStreetMap, internet nodig)
+Radares de velocidad	Flitsers
+Pasos a nivel (tren)	Spoorwegovergangen
+Reductores de velocidad	Verkeersdrempels
+Peajes	Tolwegen
+Túneles	Tunnels
+Solo cuando vas a más de 25 km/h	Alleen als je harder rijdt dan 25 km/u
+Solo cuando vas a más de 15 mph	Alleen als je harder rijdt dan 15 mph
+Cómo avisar	Hoe waarschuwen
+El aviso siempre sale en la pantalla	De waarschuwing staat altijd op het scherm
+Solo en la pantalla	Alleen op het scherm
+Con un pitido	Met een piep
+Con voz	Met een stem
+Cuándo avisar	Wanneer waarschuwen
+Según tu velocidad: unos segundos antes de llegar	Op basis van je snelheid: een paar seconden voordat je er bent
+Antes	Eerder
+Vías guardadas	Opgeslagen wegen
+Para usarlas sin internet. Toca para borrarlas	Om ze zonder internet te gebruiken. Tik om ze te verwijderen
+1 zona	1 gebied
+{} zonas	{} gebieden
+Radar de velocidad	Flitser
+Paso a nivel	Spoorwegovergang
+Reductor de velocidad	Verkeersdrempel
+Peaje	Tol
+Túnel	Tunnel
+Paso a nivel adelante	Spoorwegovergang in aantocht
+Reductor de velocidad adelante	Verkeersdrempel in aantocht
+Peaje adelante	Tol in aantocht
+Túnel adelante	Tunnel in aantocht
+Calles que cruzan	Zijstraten
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Labels met de namen van de straten die je zo gaat kruisen, zoals in Google Maps. Ze komen uit het .map-bestand of, zonder dat bestand, via internet van OpenStreetMap
+Usar el mapa de internet si hay conexión	Internetkaart gebruiken als er verbinding is
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Het .map-bestand blijft als reserve voor als er geen internet is. Uit: binnen het gebied van het bestand wordt altijd het bestand gebruikt
+Alejar con la velocidad	Uitzoomen bij snelheid
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	Automatisch: op kleine kaarten of in 3D zoomt hij een beetje uit en alleen op de snelweg. Altijd: zoals vroeger. Nooit: de kaart blijft dichtbij
+Siempre	Altijd
+Nunca	Nooit
+Música de la pantalla	Muziek van het scherm
+Cómo suenan los pitidos	Hoe piepjes klinken
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Zoals navigatie: zet de muziek of radio even zachter en daarna speelt alles door. Hoor je de piep niet of valt de radio stil, probeer dan de andere
+Como la navegación	Zoals navigatie
+Como notificación (antes)	Zoals een melding (vroeger)
+Probar el pitido	Piep testen
+Suena como al pasarte del límite	Klinkt zoals wanneer je te hard rijdt
+Estilo del mapa de día	Kaartstijl overdag
+Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados	Als de kaart licht is. Strak: bijna geen kleuren. Contrast: duidelijkere straten en namen
+Estilo del mapa de noche	Kaartstijl 's nachts
+Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados	Als de kaart donker is. Middernacht: bijna zwart, verblindt niet. Contrast: duidelijkere straten en namen
+Limpio	Strak
+Medianoche	Middernacht
+Contraste	Contrast
+Quitar la alerta	Waarschuwing verbergen
+Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez	Verdwijnt vanzelf (en stopt met piepen) als je er zo lang boven zit; komt terug als je afremt en er weer overheen gaat
+No, mientras sigas por encima	Nee, zolang je erboven blijft
+A los 30 s	Na 30 s
+Al minuto	Na 1 minuut
+Cobalto con tu color de acento	Cobalto met je accentkleur
+El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	De gloed, het glas van de kaarten en de balk krijgen deze kleur in plaats van blauw
+Sonido del saludo	Geluid van de begroeting
+Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Speelt de begroeting niet af? Probeer “Zoals navigatie” en tik op “Welkom bekijken”
+Última vez: {}	Laatste keer: {}
+empezó	gestart
+terminó	klaar
+error del motor de voz	fout in de spraakengine
+enviada al motor de voz, sin respuesta	naar de spraakengine gestuurd, geen antwoord
+Como la música	Zoals muziek
+Bluetooth con la misma canción de otra fuente: {}	Bluetooth met hetzelfde nummer als een andere bron: {}
+Nombres siempre al derecho	Namen altijd rechtop
+Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo	Straten, wijken en plaatsen blijven rechtop als de kaart draait of kantelt. Wordt het scherm traag, zet dit dan uit
+Nombres al derecho: {} ms por cuadro	Namen rechtop: {} ms per beeld
+Puedes probar un tema con el carro detenido.	Je kunt een thema uitproberen als de auto stilstaat.
+Probar {}	{} uitproberen
+Ya probaste {} hoy en esta pantalla. Puedes probar cada tema 1 vez al día.	Je hebt {} vandaag al uitgeprobeerd op dit scherm. Je kunt elk thema één keer per dag uitproberen.
+Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a CarLinkrOS sin pagar.	Bekijk een korte advertentie op je telefoon en probeer {} gratis uit, {1} minuten op dit scherm. Zo steun je CarLinkrOS zonder te betalen.
+Solo hay anuncio cuando tú lo pides: CarLinkrOS nunca muestra anuncios en la pantalla principal.	Er is alleen een advertentie als je erom vraagt: CarLinkrOS toont nooit advertenties op het startscherm.
+El anuncio lo pone Google en tu celular. CarLinkrOS no recibe tus datos.	De advertentie wordt door Google op je telefoon getoond. CarLinkrOS krijgt je gegevens niet.
+Puedes probar cada tema 1 vez al día. Los minutos solo cuentan con la pantalla encendida.	Je kunt elk thema één keer per dag uitproberen. De minuten tellen alleen als het scherm aan staat.
+Ver el anuncio en el celular	Advertentie bekijken op mijn telefoon
+1. Escanea el código con la cámara de tu celular.	1. Scan de code met de camera van je telefoon.
+2. Mira el anuncio en la página que se abre.	2. Bekijk de advertentie op de pagina die opent.
+3. {} se activa solo en esta pantalla si tiene internet. Si no tiene, toca «Escribir el código».	3. {} gaat vanzelf aan op dit scherm als het internet heeft. Zo niet, tik dan op «Code invullen».
+Esperando el anuncio…	Wachten op de advertentie…
+Escribir el código	Code invullen
+Esta pantalla no tiene internet: cuando el celular te dé el código, toca «Escribir el código».	Dit scherm heeft geen internet: tik op «Code invullen» zodra je telefoon je de code geeft.
+Es el código de 8 letras y números que te muestra el celular después del anuncio.	Het is de code van 8 tekens die je telefoon na de advertentie toont.
+Escribe el código de la prueba	Vul de proefcode in
+No se pudo activar	Activeren mislukt
+El código venció. Vuelve a tocar «Probar» para pedir uno nuevo.	De code is verlopen. Tik opnieuw op «Uitproberen» voor een nieuwe.
+Ese código no es el de esta prueba. Revisa que esté bien escrito y que sea el del último código QR.	Die code is niet voor deze proefperiode. Controleer of hij goed is getypt en of hij van de laatste QR-code is.
+Ver el código QR	QR-code tonen
+¡Listo! Prueba de {} por {1} minutos.	Klaar! {} op proef voor {1} minuten.
+Quedan 2 minutos de la prueba de {}.	Nog 2 minuten van de proefperiode van {}.
+La prueba de {} terminó. El tema cambia cuando el carro se detenga.	De proefperiode van {} is voorbij. Het thema wisselt als de auto stilstaat.
+Terminó la prueba de {}	De proefperiode van {} is voorbij
+Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla.	Bedankt voor het uitproberen. Vond je het mooi? Dan kun je het voor altijd houden op dit scherm.
+Prueba · {} min	Proef · {} min
+Probar {} min gratis	{} min gratis uitproberen
+Quedan {} min de prueba · Comprar	Nog {} min proef · Kopen
+Prueba: el código no coincide	Test: de code klopt niet
+Ver el anuncio en esta pantalla	Advertentie bekijken op dit scherm
+No se pudo abrir el navegador de esta pantalla.	Kan de browser van dit scherm niet openen.
+Consumo instantáneo	Huidig verbruik
+Consumo promedio	Gemiddeld verbruik
+Nivel de combustible	Brandstofniveau
+Encendida	Aan
+Datos del motor en la barra	Motorgegevens in de bovenbalk
+Datos del motor arriba	Motorgegevens bovenaan
+Datos del motor ocultos	Motorgegevens verborgen
+En pantalla	Op het scherm
+Hasta 4 datos del motor en vivo arriba, en cualquier tema	Tot 4 live motorwaarden bovenaan, in elk thema
+Para los datos del escáner, los gráficos y las alertas	Voor de scannergegevens, grafieken en waarschuwingen
+Automáticas	Automatisch
+Automáticas: como el resto de CarLinkrOS	Automatisch: zoals de rest van CarLinkrOS
+Métricas	Metrisch
+EE. UU.	VS
+Reino Unido	VK
+Esperando datos del escáner	Wachten op scannergegevens
+En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	In de bovenbalk van elk thema. Tik erop om het voertuigpaneel te openen
+Botón en la barra	Knop in de balk
+Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Naast wifi: tik om de gegevens te tonen of te verbergen; houd ingedrukt om hier te komen
+Datos (hasta 4)	Waarden (tot 4)
+Lugar {}	Positie {}
+Ya hay {}: quita uno para elegir este	Er zijn er al {}: haal er een weg om deze te kiezen
+Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Ze verschijnen in de volgorde waarin je ze kiest. Passen ze niet allemaal tegelijk op je scherm, dan wisselen ze elkaar om de paar seconden af
+Reiniciar el consumo promedio	Gemiddeld verbruik resetten
+También vuelve a cero solo al encender el auto si estuvo apagado más de 30 minutos	Begint ook vanzelf bij nul als je de auto start nadat hij langer dan 30 minuten uit stond
+Consumo promedio en cero	Gemiddeld verbruik gereset
+Reiniciar el escáner al conectar	Scanner resetten bij verbinden
+Tu escáner se desconectaba al reiniciarlo: CarLinkrOS se conecta sin reiniciarlo. Actívalo para volver a probar	Je scanner verloor de verbinding bij het resetten: CarLinkrOS verbindt zonder hem te resetten. Zet het aan om het opnieuw te proberen
+Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Het gebruikelijke. Zet het uit als je scanner steeds verbindt en de verbinding verliest
+Acercar	Inzoomen
+Alejar	Uitzoomen
+Centrar	Centreren
+Anterior	Vorige
+Mostrar el panel	Paneel tonen
+Ocultar el panel	Paneel verbergen
+Pasar el panel al otro lado	Paneel naar de andere kant
+También deslizándolo con el dedo hacia el otro lado	Je kunt het ook naar de andere kant vegen
+Vidrio en vivo	Live glas
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	De kaart wordt beeld voor beeld vervaagd achter het glas. Zet dit uit als je headunit traag aanvoelt
+Con {} el mapa llena toda la pantalla	Met {} vult de kaart het hele scherm
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	De kaart op volledig scherm met vloeibaar glas erboven. Een groot paneel met vijf tabbladen: de speler met een grote hoesafbeelding en een tijdlijn als golf, je onderhoud, het weer, twaalf snelkoppelingen naar je apps, en je snelheid met de motorgegevens. Veeg het naar de andere kant of verberg het en alles schikt zich opnieuw. Onderaan een snelheidsmeter met streepjes en de maximumsnelheid van de weg, en aan één kant de app-balk met de tijd. Op Android 9 of nieuwer kun je ook Waze, Google Maps of een andere app tonen in plaats van de kaart.
+Mapa del inicio	Kaart op het startscherm
+Mapa de CarLinkrOS	Kaart van CarLinkrOS
+Qué mapa se ve	Welke kaart wordt getoond
+El de CarLinkrOS o una app como Waze o Google Maps, que se abre sola al encender	De kaart van CarLinkrOS of een app zoals Waze of Google Maps, die vanzelf opent bij het opstarten
+Para poner otra app hace falta Android 9 o más nuevo	Een andere app hier tonen kan pas vanaf Android 9
+Falta encender las ventanas libres	Vrije vensters staan uit
+Toca para ver cómo	Tik om te zien hoe
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de CarLinkrOS.	Om een andere app in plaats van de kaart te tonen, moet Android vrije vensters toestaan. Dat zet je maar één keer aan:\n\n1. Tik in de instellingen van de headunit → Over 7 keer op “Buildnummer”.\n2. Ga terug en open “Opties voor ontwikkelaars”.\n3. Zet “Vrije vensters inschakelen” (of “Zwevende vensters”) aan.\n4. Start de headunit opnieuw op.\n\nSommige headunits hebben deze optie niet: daar blijft de kaart van CarLinkrOS staan.
+Opciones de desarrollador	Opties voor ontwikkelaars
+Probar de todas formas	Toch proberen
+Botón para cambiar de mapa	Knop om van kaart te wisselen
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tik om te wisselen tussen onze kaart en de app, sleep om hem te verplaatsen, houd ingedrukt om een andere app te kiezen
+Restablecer su lugar	Positie resetten
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	De app opende op volledig scherm. Sluit hem bij Recent en probeer het opnieuw vanuit CarLinkrOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Wil je hem kunnen verplaatsen en verbergen? Sluit de kaartapp bij Recent en open hem opnieuw vanuit CarLinkrOS
+Basado en StradaOS	Gebaseerd op StradaOS
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS is gebaseerd op StradaOS, vrije software onder de GPL-3.0-licentie.
+Bienvenida tras el reposo	Welkom na stand-by
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Ook als het scherm wakker wordt na meer dan 5 minuten slaap (contact uit). Zet dit uit als het welkom op jouw scherm op rare momenten verschijnt

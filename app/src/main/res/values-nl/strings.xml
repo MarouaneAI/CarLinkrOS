@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_desc">Hiermee kan CarLinkrOS de hoesafbeelding en het nummer van Android Auto tonen door de melding van Open Headunit te lezen. Verder leest het niets. Zet je «Terug naar CarLinkrOS bij Start» aan, dan ziet het ook welke app er opent, alleen om terug te gaan naar CarLinkrOS als het fabrieksmenu verschijnt. Het slaat niets op en verstuurt niets.</string>
+    <string name="acc_label">Hoesafbeelding Android Auto</string>
+    <string name="obd_label">Voertuig</string>
+</resources>
