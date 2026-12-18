@@ -2399,3 +2399,23 @@ Basado en StradaOS	Gebaseerd op StradaOS
 CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS is gebaseerd op StradaOS, vrije software onder de GPL-3.0-licentie.
 Bienvenida tras el reposo	Welkom na stand-by
 También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Ook als het scherm wakker wordt na meer dan 5 minuten slaap (contact uit). Zet dit uit als het welkom op jouw scherm op rare momenten verschijnt
+Ayuda por WhatsApp	Hulp via WhatsApp
+Escanea el código con tu celular y escríbenos	Scan de code met je telefoon en stuur ons een bericht
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Hallo CarLinkr, ik heb een vraag over mijn CarLinkrOS.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Scan de code met de camera van je telefoon: WhatsApp opent met een chat met CarLinkr.
+Teléfono	Telefoon
+Escanea el código para llamar a CarLinkr.	Scan de code om CarLinkr te bellen.
+Correo	E-mail
+Escanea el código para escribir un correo a CarLinkr.	Scan de code om CarLinkr te mailen.
+Sitio web	Website
+Garantía	Garantie
+Fíjala el día de la instalación. Después ya no se puede cambiar	Leg dit vast op de dag van de inbouw. Daarna kan het niet meer worden gewijzigd
+Sin fijar	Niet ingesteld
+Garantía de CarLinkr	CarLinkr-garantie
+Instalado el {}	Ingebouwd op {}
+Además de tus derechos legales	Bovenop je wettelijke rechten
+Hasta el {}	Tot {}
+Venció el {}	Verlopen op {}
+Fijar la garantía	Garantie vastleggen
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.	Vandaag, {}, vastleggen als inbouwdatum? De CarLinkr-garantie geldt 1 jaar. Daarna kan dit niet meer worden gewijzigd.
+Fijar	Vastleggen

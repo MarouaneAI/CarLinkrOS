@@ -38,8 +38,8 @@ android {
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
-        versionCode 101              // CarLinkr: telt door vanaf hier (moet altijd hoger dan 91 blijven)
-        versionName '1.0.1'
+        versionCode 110              // CarLinkr: telt door vanaf hier (moet altijd hoger dan 91 blijven)
+        versionName '1.1.0'
         manifestPlaceholders = [appLabel: 'CarLinkrOS']
     }
 

@@ -2440,3 +2440,23 @@ Basado en StradaOS	Based on StradaOS
 CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS is based on StradaOS, free software under the GPL-3.0 license.
 Bienvenida tras el reposo	Welcome after standby
 También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Also when the screen wakes up after sleeping for more than 5 minutes (ignition off). Turn it off if it shows up at odd moments on your screen
+Ayuda por WhatsApp	Help via WhatsApp
+Escanea el código con tu celular y escríbenos	Scan the code with your phone and send us a message
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Hi CarLinkr, I have a question about my CarLinkrOS.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Scan the code with your phone camera: WhatsApp opens a chat with CarLinkr.
+Teléfono	Phone
+Escanea el código para llamar a CarLinkr.	Scan the code to call CarLinkr.
+Correo	Email
+Escanea el código para escribir un correo a CarLinkr.	Scan the code to email CarLinkr.
+Sitio web	Website
+Garantía	Warranty
+Fíjala el día de la instalación. Después ya no se puede cambiar	Set this on the day of installation. It cannot be changed afterwards
+Sin fijar	Not set
+Garantía de CarLinkr	CarLinkr warranty
+Instalado el {}	Installed on {}
+Además de tus derechos legales	In addition to your statutory rights
+Hasta el {}	Until {}
+Venció el {}	Expired on {}
+Fijar la garantía	Set warranty
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.	Set today, {}, as the installation date? The CarLinkr warranty lasts 1 year. This cannot be changed afterwards.
+Fijar	Set

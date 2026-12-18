@@ -18030,6 +18030,8 @@ public class Main extends Activity {
         row(c, "Registro de fallos", "Cierres inesperados o bloqueos de CarLinkrOS en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
             new Runnable() { public void run() { showGuardLog(); } });
 
+        carlinkrSection(body);
+
         // CarLinkr: geen updates, donaties of GitHub-community; de enige vermelding van StradaOS staat hieronder
         LinearLayout l = section(body, "Créditos y licencias");
         row(l, "Basado en StradaOS", "github.com/lordnordic-debug/StradaOS", null,
@@ -18241,7 +18243,62 @@ public class Main extends Activity {
     }
 
     /** Enlace con código QR: en pantallas viejas el navegador no abre GitHub, pero el celular sí. */
-    private void linkDialog(String title, String msg, final String url) {
+    // ───────────────────────── CarLinkr: contact, WhatsApp-hulp en garantie ─────────────────────────
+
+    static final String CL_PHONE = "+31 6 82 66 22 53", CL_WA = "31682662253", CL_MAIL = "info@carlinkr.nl", CL_SITE = "carlinkr.nl";
+    static final int CL_WARRANTY_MONTHS = 12;
+
+    private void carlinkrSection(LinearLayout body) {
+        LinearLayout c = section(body, "CarLinkr.nl");
+        row(c, "Ayuda por WhatsApp", "Escanea el código con tu celular y escríbenos", CL_PHONE, new Runnable() { public void run() {
+            String msg = I18n.t("Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.");
+            String url = "https://wa.me/" + CL_WA + "?text=" + Uri.encode(msg);
+            linkDialog("Ayuda por WhatsApp", I18n.t("Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr."), url, CL_PHONE);
+        }});
+        row(c, "Teléfono", null, CL_PHONE, new Runnable() { public void run() {
+            linkDialog("Teléfono", I18n.t("Escanea el código para llamar a CarLinkr."), "tel:" + CL_PHONE.replace(" ", ""), CL_PHONE);
+        }});
+        row(c, "Correo", null, CL_MAIL, new Runnable() { public void run() {
+            linkDialog("Correo", I18n.t("Escanea el código para escribir un correo a CarLinkr."), "mailto:" + CL_MAIL, CL_MAIL);
+        }});
+        row(c, "Sitio web", null, CL_SITE, new Runnable() { public void run() {
+            linkDialog("Sitio web", "CarLinkr.nl", "https://" + CL_SITE + "/", CL_SITE);
+        }});
+
+        // garantie: één keer vastleggen bij de inbouw, daarna niet meer te wijzigen
+        final long inst = prefs.getLong("cl_installed", 0);
+        java.text.SimpleDateFormat df = I18n.sdf("d MMMM yyyy");
+        if (inst == 0) {
+            row(c, "Garantía", "Fíjala el día de la instalación. Después ya no se puede cambiar", I18n.t("Sin fijar"), new Runnable() { public void run() { warrantyConfirm(); } });
+        } else {
+            java.util.Calendar end = java.util.Calendar.getInstance();
+            end.setTimeInMillis(inst);
+            end.add(java.util.Calendar.MONTH, CL_WARRANTY_MONTHS);
+            boolean valid = System.currentTimeMillis() < end.getTimeInMillis();
+            String sub = I18n.t("Instalado el {}").replace("{}", df.format(new java.util.Date(inst))) + " · " + I18n.t("Además de tus derechos legales");
+            String val = I18n.t(valid ? "Hasta el {}" : "Venció el {}").replace("{}", df.format(end.getTime()));
+            row(c, "Garantía de CarLinkr", sub, val, null);
+        }
+    }
+
+    private void warrantyConfirm() {
+        String today = I18n.sdf("d MMMM yyyy").format(new java.util.Date());
+        new TB(this, dlg())
+            .setTitle("Fijar la garantía")
+            .setMessage(I18n.t("¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.").replace("{}", today))
+            .setPositiveButton("Fijar", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (prefs.getLong("cl_installed", 0) == 0) prefs.edit().putLong("cl_installed", System.currentTimeMillis()).apply();
+                    showSettings(settingsCat);
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void linkDialog(String title, String msg, final String url) { linkDialog(title, msg, url, url.replace("https://", "")); }
+
+    private void linkDialog(String title, String msg, final String url, String shown) {
         LinearLayout box = new LinearLayout(this);
         box.setGravity(Gravity.CENTER_VERTICAL);
         int pad = (int) (20 * s);
@@ -18259,7 +18316,7 @@ public class Main extends Activity {
         hint.setSingleLine(false);
         hint.setPadding(0, (int) (12 * s), 0, (int) (4 * s));
         col.addView(hint);
-        TextView link = tv(url.replace("https://", ""), 13, RED, true);
+        TextView link = tv(shown, 13, RED, true);
         link.setSingleLine(false);
         col.addView(link);
         box.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));

@@ -47,8 +47,13 @@ public class I18n {
     static String pref(SharedPreferences p) {
         String v = p.getString("lang", null);
         if (v == null) {
-            v = p.getBoolean("setup_done", false) ? "es" : "auto";
-            p.edit().putString("lang", v).apply();
+            // CarLinkr: een nieuwe installatie start in het Nederlands, met km/h en een 24-uursklok
+            // (veel headunits staan op Engels/VS, dan zou «auto» Engels en mph geven). Alles blijft aan te passen.
+            v = "nl";
+            SharedPreferences.Editor e = p.edit().putString("lang", v);
+            if (!p.contains("clock")) e.putString("clock", "24");
+            if (!p.contains("speed_unit")) e.putString("speed_unit", "kmh");
+            e.apply();
         }
         return v;
     }
