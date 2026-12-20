@@ -2417,10 +2417,10 @@ Además de tus derechos legales	Bovenop je wettelijke rechten
 Hasta el {}	Tot {}
 Venció el {}	Verlopen op {}
 Fijar la garantía	Garantie vastleggen
-¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.	Vandaag, {}, vastleggen als inbouwdatum? De CarLinkr-garantie geldt 1 jaar. Daarna kan dit niet meer worden gewijzigd.
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	Vandaag, {}, vastleggen als inbouwdatum? De CarLinkr-garantie geldt 2 jaar. Daarna kan dit niet meer worden gewijzigd.
 Fijar	Vastleggen
 Solo como recordatorio: cuenta la fecha real de instalación	Alleen ter herinnering: de werkelijke inbouwdatum is leidend
-¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?	De CarLinkr-garantie van 1 jaar vandaag, {}, laten ingaan?
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	De CarLinkr-garantie van 2 jaar vandaag, {}, laten ingaan?
 También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Je kunt dit ook later doen via Instellingen → Over. Eenmaal vastgelegd kan het niet meer worden gewijzigd.
 Empezar hoy	Vandaag starten
 Vencida	Verlopen
@@ -2432,7 +2432,7 @@ Tu APK venció el {}.	Je APK is verlopen op {}.
 Ya pasó la inspección	Keuring is gedaan
 Recordar más tarde	Later herinneren
 Lo rellena la RDW; lo puedes cambiar	Ingevuld via de RDW; je kunt het aanpassen
-¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 1 año empieza ese día.	Wanneer is dit scherm ingebouwd? De CarLinkr-garantie van 1 jaar gaat op die dag in.
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	Wanneer is dit scherm ingebouwd? De CarLinkr-garantie van 2 jaar gaat op die dag in.
 Elegir la fecha	Datum kiezen
 Fecha de instalación	Inbouwdatum
 Garantía de CarLinkr hasta el {}	CarLinkr-garantie tot {}

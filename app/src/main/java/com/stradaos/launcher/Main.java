@@ -19400,7 +19400,7 @@ public class Main extends Activity {
     // ───────────────────────── CarLinkr: contact, WhatsApp-hulp en garantie ─────────────────────────
 
     static final String CL_PHONE = "+31 6 82 66 22 53", CL_WA = "31682662253", CL_MAIL = "info@carlinkr.nl", CL_SITE = "carlinkr.nl";
-    static final int CL_WARRANTY_MONTHS = 12;
+    static final int CL_WARRANTY_MONTHS = 24;
 
     private void carlinkrSection(LinearLayout body) {
         LinearLayout c = section(body, "CarLinkr.nl");
@@ -19442,7 +19442,7 @@ public class Main extends Activity {
         if (prefs.getLong("cl_installed", 0) != 0) { next.run(); return; }
         new TB(this, dlg())
             .setTitle("Garantía de CarLinkr")
-            .setMessage(I18n.t("¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 1 año empieza ese día.") + "\n\n"
+            .setMessage(I18n.t("¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.") + "\n\n"
                 + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación") + "\n"
                 + I18n.t("También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar."))
             .setPositiveButton("Elegir la fecha", new DialogInterface.OnClickListener() {
