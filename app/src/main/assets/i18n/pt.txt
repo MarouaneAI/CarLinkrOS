@@ -2435,3 +2435,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Restaurar a posição
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	O app abriu em tela cheia. Feche-o em Recentes e tente de novo pelo CarLinkrOS
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Para poder movê-lo e escondê-lo, feche o app de mapa em Recentes e abra-o de novo pelo CarLinkrOS
+Columnas	Colunas
+Tamaño del cajón de apps	Tamanho da gaveta de apps
+Textos de sus notificaciones: {}	Textos das notificações delas: {}
+Avisos de Z-Link / NowaLink: {}	Avisos do Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Música do celular
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Atenção: Waze, Google Maps ou outro app abrem numa janela no espaço livre ao lado do painel, não em tela cheia por baixo do vidro como o mapa do CarLinkrOS. Precisa de Android 9 ou mais novo com janelas livres.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Manutenções · as mais próximas primeiro
+Vencido	Vencida
+Tu foto	Sua foto
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Um velocímetro grande em arco com a sua cor de destaque: ao acelerar deixa um rastro de luz e a cada 20 km/h solta um anel. Deslize-o para o lado e o mapa se abre em círculo; o velocímetro fica pequeno por cima, no canto e no tamanho que você quiser. Embaixo, suas manutenções (as mais próximas primeiro, com setas) e o player com a capa e a linha do tempo em onda. À direita, Android Auto e CarPlay, o volume e a foto do seu veículo. Uma única barra de apps em um dos lados.
+Con {} el reproductor va debajo del velocímetro	Com {} o player fica abaixo do velocímetro
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	O carro que aparece enquanto você não coloca a foto do seu veículo (botão «Sua foto» do cartão).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Volta ao tamanho original e ao canto inferior esquerdo. Sobre o mapa ele pode ser arrastado e aumentado ou diminuído pela alça

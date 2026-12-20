@@ -296,7 +296,7 @@ public class Obd {
 
     private static final List<Listener> listeners = new ArrayList<Listener>();
     private static final Handler ui = new Handler(Looper.getMainLooper());
-    private static Thread thread;
+    private static volatile Thread thread;
     private static volatile boolean running, clearRequested, scanRequested;
     /** Último informe de «Escanear todo» y dónde se guardó. */
     static volatile String report, reportPath;
@@ -339,6 +339,140 @@ public class Obd {
 
     static boolean running() { return running; }
 
+    // ── 2.54: reconectar solo ──
+    // Antes el monitor se encendía una sola vez, al abrir StradaOS. Si la pantalla dormía y despertaba, si la radio
+    // cerraba el servicio o si la conexión Bluetooth se quedaba colgada, había que entrar al menú y tocar «Reconectar».
+    // Main llama a nudge() al volver, al encenderse la pantalla, al encenderse el Bluetooth y cada minuto.
+
+    /** Número del ciclo actual: cada arranque usa uno nuevo y el ciclo anterior se apaga solo al ver que ya no es el suyo. */
+    private static volatile int gen;
+    /** Última señal de vida del ciclo (elapsedRealtime): cada consulta, cada vuelta y cada intento de conexión. */
+    private static volatile long beat;
+    /** La misma señal en uptimeMillis, que no corre con la pantalla en reposo: un reposo largo no parece un ciclo colgado. */
+    private static volatile long beatUp;
+    /** Sin señales de vida por este tiempo, el ciclo está colgado. Ningún paso normal pasa de 30 s sin darlas. */
+    static final long STUCK_MS = 45000;
+    /** Límite de un intento de conexión Bluetooth: BluetoothSocket.connect() no trae uno y a veces no vuelve nunca. */
+    static final long BT_LIMIT_MS = 20000;
+    private static final Object WAIT = new Object();
+    private static boolean waiting, woken;
+    private static long waitFrom, wokenAt;
+    /** Ciclos vivos, contando los colgados: con más de {@link #MAX_LOOPS} no se abren más (no se llena la memoria de hilos). */
+    private static final java.util.concurrent.atomic.AtomicInteger loops = new java.util.concurrent.atomic.AtomicInteger();
+    private static final int MAX_LOOPS = 4;
+    private static Handler aux;
+
+    private static boolean alive(int g) { return running && g == gen; }
+
+    /** El ciclo actual sigue trabajando (los colgados de antes no cuentan). */
+    static void beat() { if (Thread.currentThread() == thread) beatNow(); }
+
+    private static void beatNow() {
+        beat = android.os.SystemClock.elapsedRealtime();
+        beatUp = android.os.SystemClock.uptimeMillis();
+    }
+
+    /** Reloj de los límites de tiempo. Lo que pueda tardar va en {@link #aside}. */
+    static synchronized Handler aux() {
+        if (aux == null) {
+            android.os.HandlerThread t = new android.os.HandlerThread("StradaOBDAux");
+            t.setDaemon(true);
+            t.start();
+            aux = new Handler(t.getLooper());
+        }
+        return aux;
+    }
+
+    /** Algo que puede tardar o no volver nunca (cerrar un Bluetooth colgado), en su propio hilo. */
+    static void aside(Runnable r) {
+        Thread t = new Thread(null, r, "StradaOBDCierre", 256 * 1024);
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** Se cumple cuando la conexión anterior terminó de cerrarse: el ciclo nuevo la espera antes de conectar otra vez. */
+    private static volatile java.util.concurrent.CountDownLatch closing;
+
+    /** Cierra la conexión sin hacer esperar a la pantalla (cerrar un Bluetooth colgado la trababa). */
+    private static void closeLater(final Elm e) {
+        if (e == null) return;
+        final java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+        closing = l;
+        aside(new Runnable() { public void run() { try { e.close(); } finally { l.countDown(); } } });
+    }
+
+    /**
+     * Revisa que el monitor encendido siga vivo: si está colgado lo reinicia y, con «wake», si estaba esperando para
+     * volver a intentar, lo intenta ya. No hace nada si está leyendo bien o en medio de una conexión.
+     */
+    static synchronized void nudge(String why, boolean wake) {
+        if (!running) return;
+        long now = android.os.SystemClock.elapsedRealtime();
+        // con «wake» también cuenta el reposo: al despertar después de un rato la conexión vieja ya no sirve, y así no hay
+        // que esperar a que falle
+        if (android.os.SystemClock.uptimeMillis() - beatUp > STUCK_MS || (wake && now - beat > STUCK_MS)) {
+            if (loops.get() >= MAX_LOOPS) { log("conexión colgada (" + why + "): ya hay " + loops.get() + " intentos sin cerrar"); beatNow(); return; }
+            log("sin señales del escáner hace " + (now - beat) / 1000 + " s: se reinicia (" + why + ")");
+            Thread old = thread;
+            gen++;                   // primero deja de ser el ciclo actual: que no anuncie «se perdió la conexión» al cerrarlo
+            closeLater(elm);
+            launch();
+            if (old != null) old.interrupt();
+            return;
+        }
+        if (!wake) return;
+        synchronized (WAIT) {
+            // como mucho una vez cada 10 s: conectar con el escáner también produce el aviso «Bluetooth conectado»
+            if (!waiting || now - waitFrom < 1500 || (wokenAt > 0 && now - wokenAt < 10000)) return;
+            wokenAt = now;
+            woken = true;
+            WAIT.notifyAll();
+        }
+        log("se intenta ya (" + why + ")");
+    }
+
+    /**
+     * Se cuida solo mientras está encendido, aunque solo quede vivo el servicio (StradaOS cerrada): antes de esto una
+     * conexión colgada esperaba a la revisión de cada minuto de Main (hasta 105 s en total).
+     */
+    private static final Runnable watch = new Runnable() { public void run() {
+        if (!running) return;
+        nudge("vigilancia", false);
+        ui.postDelayed(this, 15000);
+    } };
+
+    /** Espera antes del siguiente intento; true si la cortó nudge(). */
+    private static boolean pause(long ms) {
+        synchronized (WAIT) {
+            waiting = true;
+            woken = false;
+            waitFrom = android.os.SystemClock.elapsedRealtime();
+            try {
+                long left;
+                while (!woken && (left = ms - (android.os.SystemClock.elapsedRealtime() - waitFrom)) > 0) WAIT.wait(left);
+            } catch (InterruptedException ignored) { }
+            waiting = false;
+            return woken;
+        }
+    }
+
+    /** Pone a andar un ciclo nuevo. Se llama con el candado de la clase. */
+    private static void launch() {
+        final int g = ++gen;
+        beatNow();
+        // 2.41: pila propia de 512 KB. En Android 4.x los hilos nacen con una pila muy chica y la regresión en 4.2 vio
+        // una vez «double-overflow of stack» en este hilo al volver a la demo (cierre de la app); no cambia nada más.
+        thread = new Thread(null, new Runnable() { public void run() {
+            loops.incrementAndGet();
+            try { loop(g); } finally { loops.decrementAndGet(); }
+        } }, "StradaOBD", 512 * 1024);
+        thread.start();
+    }
+
+    // Solo para la regresión (StradaOS Prueba): el próximo intento de conexión se queda colgado, como un Bluetooth trabado.
+    static volatile boolean testHang;
+    static void testBeat(long ms) { beatNow(); beat -= ms; beatUp -= ms; }
+
     static synchronized void start(Context c) {
         if (running) return;
         app = c.getApplicationContext();
@@ -351,19 +485,19 @@ public class Obd {
         reloadPrefs(app);
         tripLoad();
         initVoice();
-        // 2.41: pila propia de 512 KB. En Android 4.x los hilos nacen con una pila muy chica y la regresión en 4.2 vio
-        // una vez «double-overflow of stack» en este hilo al volver a la demo (cierre de la app); no cambia nada más.
-        thread = new Thread(null, new Runnable() { public void run() { loop(); } }, "StradaOBD", 512 * 1024);
-        thread.start();
+        wasLive = false;
+        launch();
+        ui.removeCallbacks(watch);
+        ui.postDelayed(watch, 15000);
     }
 
     static synchronized void stop() {
         running = false;
+        ui.removeCallbacks(watch);
         if (android.os.Build.VERSION.SDK_INT >= 21 && app != null) try { WifiNet.release(app); } catch (Throwable ignored) { }
         if (thread != null) thread.interrupt();
         thread = null;
-        Elm e = elm;
-        if (e != null) e.close();
+        closeLater(elm);
         status = OFF;
         statusMsg = "";
         changed();
@@ -432,22 +566,29 @@ public class Obd {
     /** Borrar los códigos guardados: lo hace el hilo en la siguiente vuelta. */
     static void requestClear() { clearRequested = true; }
 
-    private static void loop() {
+    /** Ya se avisó «Escáner conectado» (queda fuera del ciclo: un reinicio por conexión colgada no repite el aviso). */
+    private static volatile boolean wasLive;
+
+    private static void loop(int g) {
         String addr = prefs(app).getString("obd_addr", "demo");
         int fails = 0, resetFails = 0, quickDrops = 0;
-        boolean wasLive = false;
+        java.util.concurrent.CountDownLatch before = closing;
+        if (before != null) try { before.await(3, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
         long liveAt = 0;
         // 2.52 (#137): con un escáner Wi-Fi se le pide a Android que no suelte su red (no tiene internet)
         if (addr.startsWith("tcp:") && android.os.Build.VERSION.SDK_INT >= 21) try { WifiNet.hold(app); } catch (Throwable ignored) { }
-        while (running) {
+        while (alive(g)) {
+            beat();
             status = CONNECTING;
             statusMsg = "Conectando con el escáner…";
             changed();
-            elm = new Elm();
+            final Elm elm = new Elm();      // el de este ciclo: uno viejo no debe cerrar el del nuevo
+            Obd.elm = elm;
             elm.protocol(prefs(app).getString("obd_protocol", "auto"));
             elm.noReset = addr.equals(prefs(app).getString("obd_noreset", ""));
             try {
                 elm.open(addr);
+                if (!alive(g)) break;       // se conectó tarde: ya hay otro ciclo
                 adapterInfo = elm.version + " · " + elm.protocol;
                 log("conectado: " + adapterInfo);
                 addrNow = addr;
@@ -470,9 +611,9 @@ public class Obd {
                 liveAt = android.os.SystemClock.elapsedRealtime();
                 changed();
                 try { vin = elm.vin(); } catch (Throwable ignored) { }
-                poll();
+                poll(g);
             } catch (Throwable t) {
-                if (!running) break;
+                if (!alive(g)) break;
                 log("error: " + t.getMessage() + (elm.step.length() > 0 ? " (paso: " + elm.step + ")" : ""));
                 fails++;
                 // 2.52 (#137): escáneres que se cortan siempre en el mismo punto. Se recuerda para este escáner y la
@@ -502,14 +643,17 @@ public class Obd {
             } finally {
                 elm.close();
             }
-            sleep(fails > 6 ? 15000 : 5000);
+            if (!alive(g)) break;
+            beat();
+            if (pause(fails > 6 ? 15000 : 5000)) fails = Math.min(fails, 1);   // avisaron que algo cambió: otra vez cada 5 s
         }
     }
 
-    private static void poll() throws java.io.IOException {
+    private static void poll(int g) throws java.io.IOException {
         int round = 0, empty = 0;
         lastDtcCheck = 0;
-        while (running) {
+        while (alive(g)) {
+            beat();
             long t0 = System.currentTimeMillis();
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }

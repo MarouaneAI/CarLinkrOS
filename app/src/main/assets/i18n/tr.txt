@@ -2434,3 +2434,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Konumunu sıfırla
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	Uygulama tam ekran açıldı. Son Uygulamalar’dan kapatıp CarLinkrOS’tan yeniden dene
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Taşıyıp gizleyebilmek için harita uygulamasını Son Uygulamalar’dan kapatıp CarLinkrOS’tan yeniden aç
+Columnas	Sütunlar
+Tamaño del cajón de apps	Uygulama çekmecesi boyutu
+Textos de sus notificaciones: {}	Bildirimlerindeki metinler: {}
+Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink bildirimleri: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Telefondan müzik
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Not: Waze, Google Haritalar veya başka bir uygulama, CarLinkrOS haritası gibi camın altında tam ekran değil, panelin yanındaki boş alanda bir pencerede açılır. Serbest pencereli Android 9 veya daha yenisi gerekir.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Bakımlar · en yakını önce
+Vencido	Gecikmiş
+Tu foto	Fotoğrafın
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Vurgu renginde büyük bir yay hız göstergesi: hızlanırken ışık izi bırakır ve her 20 km/s'de bir halka yayar. Yana kaydırınca harita bir daire içinde açılır; gösterge üstte küçük kalır, istediğin köşede ve boyutta. Altta bakımların (en yakını önce, oklarla) ve kapak resmi ile dalgalı zaman çizgisine sahip oynatıcı. Sağda Android Auto ve CarPlay, ses düzeyi ve aracının fotoğrafı. Yan tarafta tek bir uygulama çubuğu.
+Con {} el reproductor va debajo del velocímetro	{} temasında oynatıcı hız göstergesinin altındadır
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Aracının fotoğrafını eklemediğin sürece görünen araba (karttaki «Fotoğrafın» düğmesi).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Boyutunu ve sol alt köşedeki yerini geri getirir. Harita üzerinde sürüklenebilir ve tutamağıyla büyütülüp küçültülebilir

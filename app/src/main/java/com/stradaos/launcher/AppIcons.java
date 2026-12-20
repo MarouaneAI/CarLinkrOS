@@ -61,7 +61,10 @@ public class AppIcons {
     }
 
     /** Después de guardar o de restaurar una copia: se vuelve a leer la carpeta. */
-    static synchronized void reload() { names = null; cache.clear(); }
+    static synchronized void reload() { names = null; cache.clear(); version++; }
+
+    /** Cambia cada vez que se guarda o se quita un ícono propio. */
+    static volatile int version;
 
     /** ¿La app tiene algún ícono propio? */
     static synchronized boolean has(Context c, String key) {

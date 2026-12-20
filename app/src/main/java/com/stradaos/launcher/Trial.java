@@ -98,7 +98,9 @@ final class Trial {
                     e.apply();
                     return;
                 } catch (Throwable e) {
-                    Guard.log("Prueba de temas: " + e);
+                    // 2.54: sin internet al encender (lo normal en un carro) no es una falla
+                    if (e instanceof java.io.IOException) Guard.note("Prueba de temas: " + e);
+                    else Guard.log("Prueba de temas: " + e);
                 }
             }
         }}).start();

@@ -2432,3 +2432,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Tetapkan semula kedudukan
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	Aplikasi dibuka dalam skrin penuh. Tutup di Terkini dan cuba lagi dari CarLinkrOS
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Supaya ia boleh dialihkan dan disembunyikan, tutup aplikasi peta di Terkini dan buka semula dari CarLinkrOS
+Columnas	Lajur
+Tamaño del cajón de apps	Saiz laci aplikasi
+Textos de sus notificaciones: {}	Teks dalam pemberitahuannya: {}
+Avisos de Z-Link / NowaLink: {}	Makluman Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Muzik dari telefon
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Nota: Waze, Google Maps atau aplikasi lain dibuka dalam tetingkap di ruang kosong di sebelah panel, bukan skrin penuh di bawah kaca seperti peta CarLinkrOS. Memerlukan Android 9 atau lebih baharu dengan tetingkap bebas.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Penyelenggaraan · yang terdekat dahulu
+Vencido	Lewat
+Tu foto	Foto anda
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Meter laju lengkung besar dalam warna aksen anda: semasa memecut ia meninggalkan jejak cahaya dan setiap 20 km/j ia melepaskan satu gelang. Leret ke tepi dan peta terbuka dalam bulatan; meter laju kekal kecil di atasnya, di sudut dan saiz yang anda mahu. Di bawah, penyelenggaraan anda (yang terdekat dahulu, dengan anak panah) dan pemain dengan kulit album serta garis masa beralun. Di kanan, Android Auto dan CarPlay, kelantangan dan foto kenderaan anda. Satu bar apl di sebelah sisi.
+Con {} el reproductor va debajo del velocímetro	Dengan {} pemain berada di bawah meter laju
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Kereta yang dipaparkan selagi anda belum meletakkan foto kenderaan anda (butang «Foto anda» pada kad).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Mengembalikan saiz dan sudut kiri bawahnya. Di atas peta ia boleh diseret dan dibesarkan atau dikecilkan dengan pemegangnya

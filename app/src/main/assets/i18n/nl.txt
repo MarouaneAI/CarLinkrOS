@@ -2462,3 +2462,18 @@ Aviso un mes antes del vencimiento	Melding een maand voor de vervaldatum
 Escribe la fecha y te avisamos un mes antes	Vul de datum in, dan krijg je een maand van tevoren een melding
 Omitir	Overslaan
 Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Bij een Belgisch kenteken worden geen gegevens opgehaald: het kenteken staat alleen onder de auto.
+# 2.54/2.55 (StradaOS)
+Columnas	Kolommen
+Tamaño del cajón de apps	Grootte van de app-lade
+Textos de sus notificaciones: {}	Teksten van hun meldingen: {}
+Avisos de Z-Link / NowaLink: {}	Meldingen van Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD-Bluetooth (com.bt): {}
+Música del celular	Muziek van de telefoon
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Let op: Waze, Google Maps of een andere app opent in een venster in de vrije ruimte naast het paneel, niet schermvullend onder het glas zoals de kaart van CarLinkrOS. Werkt vanaf Android 9 met vrije vensters.
+Mantenimientos · próximos primero	Onderhoud · eerstvolgende eerst
+Vencido	Verlopen
+Tu foto	Jouw foto
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Een grote boogvormige snelheidsmeter in je accentkleur: bij het optrekken trekt hij een lichtspoor en elke 20 km/u zendt hij een ring uit. Schuif hem opzij en de kaart opent in een cirkel; de snelheidsmeter blijft klein erboven, in de hoek en op het formaat dat je wilt. Daaronder je onderhoud (eerstvolgende eerst, met pijltjes) en de speler met de albumhoes en een golvende tijdlijn. Rechts Android Auto en CarPlay, het volume en de foto van je auto. Eén app-balk aan de zijkant.
+Con {} el reproductor va debajo del velocímetro	Met {} staat de speler onder de snelheidsmeter
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	De auto die je ziet zolang je geen foto van je eigen auto hebt toegevoegd (knop 'Jouw foto' op de kaart).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Terug naar het normale formaat en de hoek linksonder. Op de kaart kun je hem verslepen en met de hendel groter of kleiner maken

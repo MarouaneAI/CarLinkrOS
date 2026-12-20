@@ -2433,3 +2433,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Сбросить положение
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	Приложение открылось на весь экран. Закройте его в «Недавних» и попробуйте снова из CarLinkrOS
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Чтобы его можно было перемещать и скрывать, закройте приложение карт в «Недавних» и снова откройте его из CarLinkrOS
+Columnas	Столбцы
+Tamaño del cajón de apps	Размер списка приложений
+Textos de sus notificaciones: {}	Тексты их уведомлений: {}
+Avisos de Z-Link / NowaLink: {}	События Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Музыка с телефона
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Важно: Waze, Google Карты или другое приложение открываются в окне на свободном месте рядом с панелью, а не на весь экран под стеклом, как карта CarLinkrOS. Нужен Android 9 или новее со свободными окнами.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Обслуживание · сначала ближайшее
+Vencido	Просрочено
+Tu foto	Ваше фото
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Большой спидометр-дуга вашего акцентного цвета: при разгоне оставляет световой след, а каждые 20 км/ч выпускает кольцо. Сдвиньте его в сторону — и карта раскроется кругом; спидометр останется маленьким поверх, в любом углу и любого размера. Ниже — ваше обслуживание (ближайшее первым, со стрелками) и плеер с обложкой и волнистой шкалой времени. Справа — Android Auto и CarPlay, громкость и фото вашего автомобиля. Одна панель приложений сбоку.
+Con {} el reproductor va debajo del velocímetro	В теме {} плеер находится под спидометром
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Машина, которая показывается, пока вы не добавите фото своего автомобиля (кнопка «Ваше фото» на карточке).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Возвращает исходный размер и левый нижний угол. На карте его можно перетаскивать и менять размер за ручку

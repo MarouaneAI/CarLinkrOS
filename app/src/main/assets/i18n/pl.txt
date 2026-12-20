@@ -2411,3 +2411,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Przywróć położenie
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	Aplikacja otworzyła się na pełnym ekranie. Zamknij ją w Ostatnich i spróbuj ponownie ze CarLinkrOS
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Aby można ją było przesuwać i ukrywać, zamknij aplikację mapy w Ostatnich i otwórz ją ponownie ze CarLinkrOS
+Columnas	Kolumny
+Tamaño del cajón de apps	Rozmiar szuflady aplikacji
+Textos de sus notificaciones: {}	Teksty ich powiadomień: {}
+Avisos de Z-Link / NowaLink: {}	Sygnały Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Muzyka z telefonu
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Uwaga: Waze, Mapy Google lub inna aplikacja otwierają się w oknie w wolnym miejscu obok panelu, a nie na pełnym ekranie pod szkłem jak mapa CarLinkrOS. Wymaga Androida 9 lub nowszego z oknami swobodnymi.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Serwisy · najbliższe najpierw
+Vencido	Po terminie
+Tu foto	Twoje zdjęcie
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Duży prędkościomierz w kształcie łuku w twoim kolorze akcentu: przy przyspieszaniu zostawia smugę światła, a co 20 km/h wysyła pierścień. Przesuń go w bok, a mapa otworzy się w kole; prędkościomierz zostaje mały na wierzchu, w wybranym rogu i rozmiarze. Poniżej twoje serwisy (najbliższe najpierw, ze strzałkami) i odtwarzacz z okładką oraz falistą osią czasu. Po prawej Android Auto i CarPlay, głośność i zdjęcie twojego pojazdu. Jeden pasek aplikacji z boku.
+Con {} el reproductor va debajo del velocímetro	W motywie {} odtwarzacz jest pod prędkościomierzem
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Samochód widoczny, dopóki nie dodasz zdjęcia swojego pojazdu (przycisk „Twoje zdjęcie” na karcie).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Przywraca jego rozmiar i lewy dolny róg. Na mapie można go przeciągać oraz powiększać lub zmniejszać uchwytem

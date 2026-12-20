@@ -131,7 +131,7 @@ public class ObdBar extends View implements Obd.Listener {
         super(c);
         this.k = k;
         val.setTypeface(Typeface.DEFAULT_BOLD);
-        unit.setTypeface(Typeface.DEFAULT);
+        unit.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));   // #152: la unidad menos delgada (Android 5+; antes, la normal)
         line.setStrokeWidth(Math.max(1, k));
         setColors(Main.TEXT, Main.MUTED);
         setClickable(true);
@@ -314,7 +314,8 @@ public class ObdBar extends View implements Obd.Listener {
         laidW = W; laidH = H; laidKeys = kk;
         perPage = keys.size();
         page = 0;
-        float[] scales = {1f, 0.92f, 0.85f, 0.78f};
+        // #152 (2.55): más grande y legible donde hay espacio (hasta 1,4 veces); si no cabe, como antes
+        float[] scales = {1.4f, 1.3f, 1.2f, 1.1f, 1f, 0.92f, 0.85f, 0.78f};
         boolean canTwo = twoRows && H >= 44 * k && keys.size() > 1;
         for (int nr = 1; nr <= (canTwo ? 2 : 1); nr++) {
             rows = nr;

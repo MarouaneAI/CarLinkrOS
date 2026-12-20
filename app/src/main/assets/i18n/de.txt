@@ -2432,3 +2432,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Position zurücksetzen
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	Die App wurde im Vollbild geöffnet. Schließe sie unter „Zuletzt verwendet“ und versuche es von CarLinkrOS aus erneut
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Damit sie verschoben und ausgeblendet werden kann, schließe die Karten-App unter „Zuletzt verwendet“ und öffne sie erneut über CarLinkrOS
+Columnas	Spalten
+Tamaño del cajón de apps	Größe der App-Liste
+Textos de sus notificaciones: {}	Texte ihrer Benachrichtigungen: {}
+Avisos de Z-Link / NowaLink: {}	Meldungen von Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Musik vom Handy
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Hinweis: Waze, Google Maps oder eine andere App öffnen sich in einem Fenster im freien Bereich neben dem Panel, nicht im Vollbild unter dem Glas wie die CarLinkrOS-Karte. Erfordert Android 9 oder neuer mit freien Fenstern.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Wartungen · die nächsten zuerst
+Vencido	Überfällig
+Tu foto	Dein Foto
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Ein großer Bogentacho in deiner Akzentfarbe: Beim Beschleunigen zieht er eine Lichtspur und alle 20 km/h sendet er einen Ring aus. Schieb ihn zur Seite und die Karte öffnet sich als Kreis; der Tacho bleibt klein darüber, in der Ecke und in der Größe, die du willst. Darunter deine Wartungen (die nächsten zuerst, mit Pfeilen) und der Player mit dem Cover und einer Zeitleiste als Welle. Rechts Android Auto und CarPlay, die Lautstärke und das Foto deines Fahrzeugs. Eine einzige App-Leiste an einer Seite.
+Con {} el reproductor va debajo del velocímetro	Bei {} ist der Player unter dem Tacho
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Das Auto, das angezeigt wird, solange du kein Foto deines Fahrzeugs gesetzt hast (Schaltfläche „Dein Foto“ auf der Karte).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Setzt ihn auf seine Größe und in die untere linke Ecke zurück. Auf der Karte lässt er sich verschieben und mit seinem Griff vergrößern oder verkleinern

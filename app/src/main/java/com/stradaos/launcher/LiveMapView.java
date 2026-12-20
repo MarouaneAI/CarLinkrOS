@@ -1839,19 +1839,56 @@ public class LiveMapView extends View {
             area += x * quad[j * 2 + 1] - quad[j * 2] * y;
         }
         qSign = area >= 0 ? 1 : -1;
-    }
-
-    /** ¿El punto (x, y) cae dentro del trapecio, con margen m (px)? Sirve para no pedir ni dibujar teselas que no se ven. */
-    private boolean inQuad(float x, float y, float m) {
+        // cada borde como a·x + b·y + c (> 0 adentro, en px): así cada punto o tramo se mide sin raíces
         for (int i = 0; i < 4; i++) {
             int j = (i + 1) % 4;
             float ax = quad[i * 2], ay = quad[i * 2 + 1], ex = quad[j * 2] - ax, ey = quad[j * 2 + 1] - ay;
             float len = (float) Math.sqrt(ex * ex + ey * ey);
-            if (len < 1e-3f) continue;
-            float side = qSign * (ex * (y - ay) - ey * (x - ax)) / len;   // > 0 adentro
-            if (side < -m) return false;
+            float f = len < 1e-3f ? 0 : qSign / len;
+            qEdge[i * 3] = -ey * f; qEdge[i * 3 + 1] = ex * f; qEdge[i * 3 + 2] = (ey * ax - ex * ay) * f;
         }
+    }
+
+    private final float[] qEdge = new float[12], qClip = new float[4];
+
+    /** ¿El punto (x, y) cae dentro del trapecio, con margen m (px)? Sirve para no pedir ni dibujar teselas que no se ven. */
+    private boolean inQuad(float x, float y, float m) {
+        for (int e = 0; e < 12; e += 3) if (qEdge[e] * x + qEdge[e + 1] * y + qEdge[e + 2] < -m) return false;
         return true;
+    }
+
+    /**
+     * El tramo a→b recortado al trapecio, con margen m (queda en qClip). false = no se ve nada de él.
+     * Con la vista 3D, lo que queda detrás de la cámara (a unas 1,8 veces el alto de la vista detrás del carro) la
+     * perspectiva lo da vuelta y lo pone delante: si un punto así entra en la raya de la ruta, la raya sale por
+     * cualquier lado, parpadea o no se dibuja. Pasa al empezar una ruta y al recalcular, cuando la ruta (o parte de
+     * ella) queda detrás del carro.
+     */
+    private boolean clipQuad(float ax, float ay, float bx, float by, float m) {
+        float t0 = 0, t1 = 1;
+        for (int e = 0; e < 12; e += 3) {
+            float da = qEdge[e] * ax + qEdge[e + 1] * ay + qEdge[e + 2] + m;
+            float db = qEdge[e] * bx + qEdge[e + 1] * by + qEdge[e + 2] + m;
+            if (da < 0 && db < 0) return false;
+            if (da < 0) t0 = Math.max(t0, da / (da - db));
+            else if (db < 0) t1 = Math.min(t1, da / (da - db));
+        }
+        if (t0 > t1) return false;
+        float dx = bx - ax, dy = by - ay;
+        qClip[0] = ax + dx * t0; qClip[1] = ay + dy * t0; qClip[2] = ax + dx * t1; qClip[3] = ay + dy * t1;
+        return true;
+    }
+
+    private float penX, penY;
+    private boolean penOn;
+
+    /** Vista 3D: suma a routePath el tramo a→b recortado a lo que se ve (penOn = false para empezar otra raya). */
+    private void tiltSeg(float ax, float ay, float bx, float by, float m) {
+        if (!clipQuad(ax, ay, bx, by, m)) { penOn = false; return; }
+        if (!penOn || Math.abs(qClip[0] - penX) > 0.5f || Math.abs(qClip[1] - penY) > 0.5f) routePath.moveTo(qClip[0], qClip[1]);
+        penX = qClip[2]; penY = qClip[3];
+        routePath.lineTo(penX, penY);
+        penOn = true;
     }
 
     // ── 2.50: PR #107 de small2cats (a prueba, «Nombres siempre al derecho», apagado de fábrica) ──
@@ -2229,13 +2266,15 @@ public class LiveMapView extends View {
                 if (ar == null || ar == Nav.active || ar.pts == null || ar.pts.length < 4) continue;
                 int an = ar.pts.length / 2;
                 routePath.reset();
+                penOn = false;
                 float lx = mapX(ar.pts[1], fx, cx, ts, n), ly = mapY(ar.pts[0], fy, cy, ts, n);
-                routePath.moveTo(lx, ly);
+                if (!viewTilt) routePath.moveTo(lx, ly);
                 for (int i = 1; i < an; i++) {
                     float sx = mapX(ar.pts[i * 2 + 1], fx, cx, ts, n);
                     float sy = mapY(ar.pts[i * 2], fy, cy, ts, n);
                     if (i == an - 1 || Math.abs(sx - lx) >= 2f || Math.abs(sy - ly) >= 2f) {
-                        routePath.lineTo(sx, sy);
+                        if (viewTilt) tiltSeg(lx, ly, sx, sy, routeBack.getStrokeWidth());   // 3D: solo lo que se ve
+                        else routePath.lineTo(sx, sy);
                         lx = sx;
                         ly = sy;
                     }
@@ -2252,17 +2291,27 @@ public class LiveMapView extends View {
         // salía del centro de la vista y la raya seguía al dedo)
         float carX = cx, carY = cy;
         if ((exploring || backing) && !Double.isNaN(dLat)) { carX = mapX(dLon, fx, cx, ts, n); carY = mapY(dLat, fy, cy, ts, n); }
-        float startX = offRoute ? mapX(r.pts[start * 2 + 1], fx, cx, ts, n) : carX;
-        float startY = offRoute ? mapY(r.pts[start * 2], fy, cy, ts, n) : carY;
+        // con el carro fuera de la ruta (dobló donde no era, o la nueva aún no llega) la raya empieza en el punto de la ruta más
+        // cercano al carro: antes salía del carro y cruzaba en diagonal por encima de las manzanas hasta la ruta
+        float startX = carX, startY = carY;
+        if (offRoute || Nav.curCrossM > 25) {
+            int nx = Math.min(nPts - 1, start + 1);
+            double t = Math.max(0, Math.min(1, Nav.curSegT));
+            startX = mapX(r.pts[start * 2 + 1] + (r.pts[nx * 2 + 1] - r.pts[start * 2 + 1]) * t, fx, cx, ts, n);
+            startY = mapY(r.pts[start * 2] + (r.pts[nx * 2] - r.pts[start * 2]) * t, fy, cy, ts, n);
+        }
+        // vista 3D: cada tramo se recorta a lo que se ve (ver clipQuad), con el grosor de la raya de margen
+        float rm = routeOut.getStrokeWidth();
         if (offRoute) {
             routePath.reset();
-            routePath.moveTo(carX, carY);
-            routePath.lineTo(startX, startY);
+            if (viewTilt) { penOn = false; tiltSeg(carX, carY, startX, startY, rm); }
+            else { routePath.moveTo(carX, carY); routePath.lineTo(startX, startY); }
             routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
             c.drawPath(routePath, routeBack);
         }
         routePath.reset();
-        routePath.moveTo(startX, startY);
+        penOn = false;
+        if (!viewTilt) routePath.moveTo(startX, startY);
         float lastX = startX, lastY = startY;
         // Pantallas lentas (Picanto, Android 4.2): solo se dibuja lo que cae cerca de la vista, y se saltan puntos a menos
         // de 3 px. Antes se armaba la ruta entera en cada cuadro (~30 por segundo mientras el mapa se mueve).
@@ -2272,6 +2321,12 @@ public class LiveMapView extends View {
         for (int i = start + 1; i < nPts; i++) {
             float sx = mapX(r.pts[i * 2 + 1], fx, cx, ts, n);
             float sy = mapY(r.pts[i * 2], fy, cy, ts, n);
+            if (viewTilt) {
+                if (i < nPts - 1 && Math.abs(sx - lastX) < 3f && Math.abs(sy - lastY) < 3f) continue;
+                tiltSeg(lastX, lastY, sx, sy, rm);
+                lastX = sx; lastY = sy;
+                continue;
+            }
             boolean out = sx < minX || sx > maxX || sy < minY || sy > maxY;
             if (out) {
                 // fuera de la vista: no se dibuja, pero se recuerda el punto para retomar la línea si la ruta vuelve
@@ -2297,6 +2352,7 @@ public class LiveMapView extends View {
                 Nav.Place wp = r.waypoints.get(wi);
                 float wx = mapX(wp.lon, fx, cx, ts, n);
                 float wy = mapY(wp.lat, fy, cy, ts, n);
+                if (viewTilt && !inQuad(wx, wy, 8 * s)) continue;   // 3D: detrás de la cámara saldría dado vuelta
                 destPin.setColor(0xFFFFFFFF);
                 c.drawCircle(wx, wy, 7.5f * s, destPin);
                 destPin.setColor(0xFFF5A623);
@@ -2311,6 +2367,7 @@ public class LiveMapView extends View {
                 Nav.Camera cam = r.cameras.get(ci);
                 float kx = mapX(cam.lon, fx, cx, ts, n);
                 float ky = mapY(cam.lat, fy, cy, ts, n);
+                if (viewTilt && !inQuad(kx, ky, 7 * s)) continue;
                 destPin.setColor(0xFFFFFFFF);
                 c.drawCircle(kx, ky, 6f * s, destPin);
                 destPin.setColor(0xFFE63946);
@@ -2325,6 +2382,7 @@ public class LiveMapView extends View {
                 Nav.Incident inc = r.incidents.get(ii);
                 float ix = mapX(inc.lon, fx, cx, ts, n);
                 float iy = mapY(inc.lat, fy, cy, ts, n);
+                if (viewTilt && !inQuad(ix, iy, 8 * s)) continue;
                 destPin.setColor(0xFF1A1D24);
                 c.drawCircle(ix, iy, 7f * s, destPin);
                 destPin.setColor(inc.category == 8 || inc.category == 1 ? 0xFFE63946 : 0xFFF5A623);
@@ -2335,6 +2393,7 @@ public class LiveMapView extends View {
         // destino
         float dxS = mapX(r.destLon, fx, cx, ts, n);
         float dyS = mapY(r.destLat, fy, cy, ts, n);
+        if (viewTilt && !inQuad(dxS, dyS, 11 * s)) return;
         destPin.setStyle(Paint.Style.FILL);
         destPin.setColor(0xFFFFFFFF);
         c.drawCircle(dxS, dyS, 10 * s, destPin);

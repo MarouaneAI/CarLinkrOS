@@ -2432,3 +2432,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	إعادة موضعه
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	فُتح التطبيق بملء الشاشة. أغلقه من التطبيقات الأخيرة وحاول مجددًا من CarLinkrOS
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	لتتمكن من نقله وإخفائه، أغلق تطبيق الخرائط من التطبيقات الأخيرة وافتحه مجددًا من CarLinkrOS
+Columnas	الأعمدة
+Tamaño del cajón de apps	حجم درج التطبيقات
+Textos de sus notificaciones: {}	نصوص إشعاراتها: {}
+Avisos de Z-Link / NowaLink: {}	تنبيهات Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	موسيقى من الهاتف
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	تنبيه: يُفتح Waze أو خرائط Google أو أي تطبيق آخر في نافذة في المساحة الفارغة بجانب اللوحة، وليس بملء الشاشة تحت الزجاج مثل خريطة CarLinkrOS. يتطلب Android 9 أو أحدث مع النوافذ الحرة.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	الصيانة · الأقرب أولاً
+Vencido	متأخرة
+Tu foto	صورتك
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	عدّاد سرعة كبير على شكل قوس بلون التمييز الخاص بك: عند التسارع يترك أثرًا من الضوء وكل 20 كم/س يطلق حلقة. اسحبه جانبًا فتنفتح الخريطة في دائرة؛ ويبقى العداد صغيرًا فوقها، في الزاوية وبالحجم الذي تريده. في الأسفل، صيانتك (الأقرب أولاً، مع أسهم) والمشغّل مع صورة الغلاف وخط زمني متموّج. على اليمين، Android Auto وCarPlay ومستوى الصوت وصورة مركبتك. شريط تطبيقات واحد على جانب.
+Con {} el reproductor va debajo del velocímetro	مع {} يكون المشغّل أسفل عداد السرعة
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	السيارة التي تظهر ما دمت لم تضع صورة مركبتك (زر «صورتك» في البطاقة).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	يعيده إلى حجمه وإلى الزاوية السفلية اليسرى. فوق الخريطة يمكن سحبه وتكبيره أو تصغيره بمقبضه

@@ -31,6 +31,11 @@ public class CenterPager extends FrameLayout {
      * derecha. Con una sola página el carrusel también responde, solo para esto.
      */
     interface Gate { boolean handles(int dir); void go(int dir); }
+    /**
+     * 2.55 (Arco): un Gate que sigue el dedo. drag recibe lo deslizado (px) mientras se arrastra; release, al soltar o
+     * cancelar, con la velocidad (px/s). Los Gate de siempre (Sport Cockpit) siguen igual: solo go al soltar.
+     */
+    interface Drag extends Gate { void drag(int dir, float dxPx); void release(int dir, float dxPx, float vx, boolean cancel); }
 
     private static final long DOTS_MS = 3500, FADE_MS = 450;
 
@@ -201,6 +206,17 @@ public class CenterPager extends FrameLayout {
         if (!active()) return false;
         if (gated) {
             int a = e.getActionMasked();
+            if (gate instanceof Drag) {
+                Drag dg = (Drag) gate;
+                if (a == MotionEvent.ACTION_MOVE) { track(e, false); dg.drag(gateDir, e.getX() - downX); }
+                else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                    gated = false;
+                    float v = 0;
+                    if (vt != null) { vt.addMovement(e); vt.computeCurrentVelocity(1000); v = vt.getXVelocity(); vt.recycle(); vt = null; }
+                    dg.release(gateDir, e.getX() - downX, v, a == MotionEvent.ACTION_CANCEL);
+                }
+                return true;
+            }
             if (a == MotionEvent.ACTION_UP) {
                 gated = false;
                 if (Math.abs(e.getX() - downX) > 36 * s) gate.go(gateDir);

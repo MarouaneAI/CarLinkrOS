@@ -2417,3 +2417,18 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Helyének visszaállítása
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde CarLinkrOS	Az alkalmazás teljes képernyőn nyílt meg. Zárd be a Legutóbbiak között, és próbáld újra a CarLinkrOS-ből
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde CarLinkrOS	Hogy áthelyezhető és elrejthető legyen, zárd be a térképalkalmazást a Legutóbbiak között, és nyisd meg újra a CarLinkrOS-ből
+Columnas	Oszlopok
+Tamaño del cajón de apps	Alkalmazásfiók mérete
+Textos de sus notificaciones: {}	Az értesítéseik szövege: {}
+Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink jelzések: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Zene a telefonról
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de CarLinkrOS. Necesita Android 9 o más nuevo con ventanas libres.	Figyelem: a Waze, a Google Térkép vagy más alkalmazás a panel melletti szabad területen, ablakban nyílik meg, nem teljes képernyőn az üveg alatt, mint a CarLinkrOS térképe. Android 9 vagy újabb szükséges szabad ablakokkal.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Karbantartások · a legközelebbi elöl
+Vencido	Lejárt
+Tu foto	Saját fotó
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Nagy, ív alakú sebességmérő a kiemelő színeddel: gyorsításkor fénycsíkot húz, és 20 km/h-nként gyűrűt bocsát ki. Húzd félre, és a térkép körben nyílik ki; a sebességmérő kicsiben a tetején marad, abban a sarokban és akkora méretben, ahogy szeretnéd. Alatta a karbantartásaid (a legközelebbi elöl, nyilakkal) és a lejátszó a borítóval és hullámos idővonallal. Jobbra Android Auto és CarPlay, a hangerő és a járműved fotója. Egyetlen alkalmazássáv az egyik oldalon.
+Con {} el reproductor va debajo del velocímetro	A(z) {} témában a lejátszó a sebességmérő alatt van
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Az autó, amely addig látszik, amíg nem adod meg a járműved fotóját (a kártya «Saját fotó» gombja).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Visszaállítja a méretét és a bal alsó sarokba teszi. A térképen húzható, és a fogantyújával nagyítható vagy kicsinyíthető
