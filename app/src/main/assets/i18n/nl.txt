@@ -2423,3 +2423,42 @@ Solo como recordatorio: cuenta la fecha real de instalación	Alleen ter herinner
 ¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?	De CarLinkr-garantie van 1 jaar vandaag, {}, laten ingaan?
 También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Je kunt dit ook later doen via Instellingen → Over. Eenmaal vastgelegd kan het niet meer worden gewijzigd.
 Empezar hoy	Vandaag starten
+Vencida	Verlopen
+Vence el {}	Vervalt op {}
+La APK vence pronto	Je APK verloopt binnenkort
+La APK está vencida	Je APK is verlopen
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	Je APK verloopt op {}. Maak op tijd een afspraak voor de keuring.
+Tu APK venció el {}.	Je APK is verlopen op {}.
+Ya pasó la inspección	Keuring is gedaan
+Recordar más tarde	Later herinneren
+Lo rellena la RDW; lo puedes cambiar	Ingevuld via de RDW; je kunt het aanpassen
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 1 año empieza ese día.	Wanneer is dit scherm ingebouwd? De CarLinkr-garantie van 1 jaar gaat op die dag in.
+Elegir la fecha	Datum kiezen
+Fecha de instalación	Inbouwdatum
+Garantía de CarLinkr hasta el {}	CarLinkr-garantie tot {}
+Después ya no se puede cambiar.	Daarna kan het niet meer worden gewijzigd.
+Otra fecha	Andere datum
+Elige la fecha de instalación. Después ya no se puede cambiar	Kies de inbouwdatum. Daarna niet meer te wijzigen
+Placa	Kenteken
+Placa del vehículo	Kenteken van de auto
+Placa (vacío si no la sabes)	Kenteken (leeg als je het niet weet)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	Bij een Nederlands kenteken haalt CarLinkrOS het merk, het model en de APK-datum op bij de RDW.
+Países Bajos	Nederland
+Bélgica	België
+Sin placa	Geen kenteken
+Datos de la RDW	RDW-gegevens
+Datos de la RDW actualizados	RDW-gegevens bijgewerkt
+Actualizado el {}	Bijgewerkt op {}
+Se buscan solos en cuanto haya internet	Worden vanzelf opgehaald zodra er internet is
+Sin internet: se buscan en cuanto haya conexión	Geen internet: ze worden opgehaald zodra er verbinding is
+La RDW no conoce esta placa	Dit kenteken is niet bekend bij de RDW
+No se pudo conectar con la RDW	Geen verbinding met de RDW
+Buscando en la RDW…	Gegevens ophalen bij de RDW…
+Fecha de vencimiento de la APK	APK-vervaldatum
+Sin fecha	Geen datum
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	De datum komt van de RDW en wordt vanzelf bijgewerkt als er internet is.
+Cambiar la fecha	Datum wijzigen
+Aviso un mes antes del vencimiento	Melding een maand voor de vervaldatum
+Escribe la fecha y te avisamos un mes antes	Vul de datum in, dan krijg je een maand van tevoren een melding
+Omitir	Overslaan
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Bij een Belgisch kenteken worden geen gegevens opgehaald: het kenteken staat alleen onder de auto.

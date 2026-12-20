@@ -281,6 +281,7 @@ public class Main extends Activity {
         try {
             registerReceiver(usbReceiver, new IntentFilter("android.hardware.usb.action.USB_DEVICE_ATTACHED"));
         } catch (Throwable ignored) { }
+        try { registerReceiver(netReceiver, new IntentFilter(android.net.ConnectivityManager.CONNECTIVITY_ACTION)); } catch (Throwable ignored) { }   // CarLinkr: RDW
         try {
             registerReceiver(usbOffReceiver, new IntentFilter("android.hardware.usb.action.USB_DEVICE_DETACHED"));
         } catch (Throwable ignored) { }
@@ -507,6 +508,7 @@ public class Main extends Activity {
         try { unregisterReceiver(timeReceiver); } catch (Exception ignored) { }
         try { nowPlaying.stop(); } catch (Throwable ignored) { }
         try { unregisterReceiver(usbReceiver); } catch (Throwable ignored) { }
+        try { unregisterReceiver(netReceiver); } catch (Throwable ignored) { }
         try { unregisterReceiver(usbOffReceiver); } catch (Throwable ignored) { }
         try { bt.disconnect(); } catch (Throwable ignored) { }
         try { unregisterReceiver(btConnReceiver); } catch (Throwable ignored) { }
@@ -2240,6 +2242,10 @@ public class Main extends Activity {
         chip.setBackground(round(RED, 8));
         chip.setVisibility(prefs.getString("car_tag", "").trim().length() == 0 ? View.GONE : View.VISIBLE);
         placeWrap(card, chip, 20, 46);
+        if (prefs.getString("plate", "").length() > 0) {   // CarLinkr: het kenteken als plaatje
+            chip.setVisibility(View.GONE);
+            placeWrap(card, plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 24), 20, 48);
+        }
 
         Bitmap photo = CarPhoto.load(this);
         if (photo != null) {
@@ -2827,11 +2833,13 @@ public class Main extends Activity {
 
     private double taskKmLeft(org.json.JSONObject o) { return o.optDouble("lkm", 0) + o.optDouble("km", 0) - odoKm(); }
     private double taskDaysLeft(org.json.JSONObject o) {
+        if (o.optBoolean("apk")) return (o.optLong("ad", 0) - System.currentTimeMillis()) / 86400000d;   // CarLinkr: tot de APK-vervaldatum
         return (o.optLong("ld", 0) + taskDays(o) * 86400000d - System.currentTimeMillis()) / 86400000d;
     }
 
     /** Intervalo de tiempo en días (0 = no va por tiempo). */
     private double taskDays(org.json.JSONObject o) {
+        if (o.optBoolean("apk")) return 365;
         double dd = o.optDouble("dd", 0);
         return dd > 0 ? dd : o.optDouble("mo", 0) * MONTH_MS / 86400000d;
     }
@@ -2867,6 +2875,8 @@ public class Main extends Activity {
 
     /** Qué tan cerca está (1 = recién hecho, 0 o menos = ya toca), por km o por fecha, lo que llegue primero. */
     private double taskFrac(org.json.JSONObject o) {
+        // CarLinkr: de APK "is aan de beurt" een maand voor de vervaldatum
+        if (o.optBoolean("apk")) return (taskDaysLeft(o) - APK_WARN_DAYS) / (365d - APK_WARN_DAYS);
         double f = 9;
         double km = o.optDouble("km", 0), days = taskDays(o);
         if (km > 0 && prefs.contains("odo_base_km")) f = Math.min(f, taskKmLeft(o) / km);
@@ -2878,7 +2888,8 @@ public class Main extends Activity {
         double km = o.optDouble("km", 0), days = taskDays(o);
         boolean byKm = km > 0 && prefs.contains("odo_base_km");
         boolean useKm = byKm && (days <= 0 || taskKmLeft(o) / km <= taskDaysLeft(o) / days);
-        if (taskFrac(o) <= 0) return I18n.t("¡Ya toca!");
+        if (o.optBoolean("apk") && taskDaysLeft(o) <= 0) return I18n.t("Vencida");
+        if (taskFrac(o) <= 0 && !o.optBoolean("apk")) return I18n.t("¡Ya toca!");
         if (useKm) return fmtDist((float) taskKmLeft(o));
         long d = Math.round(Math.ceil(taskDaysLeft(o)));
         if (d >= 60) return I18n.t(I18n.integer(Math.round(d / 30.44)) + " meses");
@@ -2886,6 +2897,7 @@ public class Main extends Activity {
     }
 
     private String taskEvery(org.json.JSONObject o) {
+        if (o.optBoolean("apk")) return I18n.t("Vence el {}").replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(o.optLong("ad", 0))));
         double km = o.optDouble("km", 0);
         String a = km > 0 ? I18n.t("Cada " + fmtDist((float) km)) : "";
         long tn = taskTimeN(o);
@@ -2962,6 +2974,24 @@ public class Main extends Activity {
             if (taskFrac(o) > 0) continue;
             if (o.optDouble("sz", 0) > odoKm() || o.optLong("sd", 0) > now) continue;
             final int idx = i;
+            if (o.optBoolean("apk")) {
+                long dl = Math.round(Math.ceil(taskDaysLeft(o)));
+                oilDlg = new TB(this, dlg())
+                    .setTitle(dl > 0 ? I18n.t("La APK vence pronto") : I18n.t("La APK está vencida"))
+                    .setMessage(I18n.t(dl > 0 ? "Tu APK vence el {}. Pide a tiempo una cita para la inspección." : "Tu APK venció el {}.")
+                            .replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(o.optLong("ad", 0)))))
+                    .setPositiveButton("Ya pasó la inspección", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { taskDone(idx, null); } })
+                    .setNegativeButton("Recordar más tarde", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                        try {
+                            List<org.json.JSONObject> l2 = maint();
+                            l2.get(idx).put("sd", System.currentTimeMillis() + 7 * 86400000L);
+                            saveMaint(l2);
+                        } catch (Throwable ignored) { }
+                    }})
+                    .setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface d) { maintLater = true; } })
+                    .show();
+                return true;
+            }
             oilDlg = new TB(this, dlg())
                 .setTitle(I18n.t("Es hora de: " + taskName(o)))
                 .setMessage(I18n.t(taskEvery(o)) + "\n\n" + I18n.t("¿Ya lo hiciste?"))
@@ -3103,6 +3133,7 @@ public class Main extends Activity {
         final List<org.json.JSONObject> l = maint();
         if (idx < 0 || idx >= l.size()) return;
         final org.json.JSONObject o = l.get(idx);
+        if (o.optBoolean("apk")) { apkMenu(); return; }
         StringBuilder head = new StringBuilder(taskEvery(o));
         if (o.optDouble("km", 0) > 0) head.append("\n").append(I18n.t("Última vez")).append(": ").append(fmtDist((float) o.optDouble("lkm", 0)));
         if (taskDays(o) > 0 && o.optLong("ld", 0) > 0)
@@ -3160,6 +3191,7 @@ public class Main extends Activity {
         final List<org.json.JSONObject> l = maint();
         if (idx < 0 || idx >= l.size()) return;
         final org.json.JSONObject o = l.get(idx);
+        if (o.optBoolean("apk")) { apkPickDate(o.optLong("ad", 0) + 365L * 86400000L); return; }
         final Runnable save = new Runnable() { public void run() {
             try { o.put("ld", System.currentTimeMillis()); o.remove("sz"); o.remove("sd"); } catch (Throwable ignored) { }
             l.set(idx, o);
@@ -5105,6 +5137,10 @@ public class Main extends Activity {
         clp.leftMargin = (int) (8 * s);
         nameRow.addView(chip, clp);
         if (tag.length() == 0) chip.setVisibility(View.GONE);
+        if (prefs.getString("plate", "").length() > 0) {   // CarLinkr: het kenteken als plaatje
+            chip.setVisibility(View.GONE);
+            nameRow.addView(plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 18), clp);
+        }
         chipTv = chip;
         place(card, nameRow, m + 8, 13, w - 2 * m - 80, 22);
         LinearLayout g = new LinearLayout(this);
@@ -14266,8 +14302,8 @@ public class Main extends Activity {
             .setPositiveButton("Empezar", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     ask("user_name", "¿Cómo te llamas?", "", new Runnable() { public void run() {
+                    plateDialog(true, new Runnable() { public void run() {
                     ask("car_name", "Nombre del vehículo (ej.: Mazda 2, Spark GT)", "Mi vehículo", new Runnable() { public void run() {
-                    ask("car_tag", "Etiqueta corta (versión o placa). Déjalo vacío si no quieres", "", new Runnable() { public void run() {
                     chooseAccent(new Runnable() { public void run() {
                     chooseFontSize(new Runnable() { public void run() {
                     wizardWarranty(new Runnable() { public void run() {
@@ -15265,7 +15301,9 @@ public class Main extends Activity {
     }
 
     /** Ventana para elegir una fecha (día, mes y año) que no pase de hoy. */
-    private void pickDate(String title, long when, final LongCb cb) {
+    private void pickDate(String title, long when, final LongCb cb) { pickDate(title, when, cb, false, null); }
+
+    private void pickDate(String title, long when, final LongCb cb, final boolean future, final Runnable onCancel) {
         final Calendar c = Calendar.getInstance();
         if (when > 0) c.setTimeInMillis(when);
         c.set(Calendar.HOUR_OF_DAY, 12);
@@ -15279,7 +15317,7 @@ public class Main extends Activity {
         for (TextView t : tvs) t.setGravity(Gravity.CENTER);
         final Runnable show = new Runnable() { public void run() {
             long now = System.currentTimeMillis();
-            if (c.getTimeInMillis() > now) c.setTimeInMillis(now);
+            if (!future && c.getTimeInMillis() > now) c.setTimeInMillis(now);
             if (c.get(Calendar.YEAR) < 1990) c.set(Calendar.YEAR, 1990);
             int m = c.get(Calendar.MONTH);
             dv.setText(String.valueOf(c.get(Calendar.DAY_OF_MONTH)));
@@ -15305,7 +15343,8 @@ public class Main extends Activity {
             .setTitle(title)
             .setView(row)
             .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { cb.on(c.getTimeInMillis()); } })
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton("Cancelar", onCancel == null ? null : new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { onCancel.run(); } })
+            .setCancelable(onCancel == null)
             .show();
     }
 
@@ -15980,8 +16019,10 @@ public class Main extends Activity {
     private void catVehicle(LinearLayout body) {
         LinearLayout c = section(body, "Datos");
         row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
-        row(c, "Nombre del vehículo", null, prefs.getString("car_name", "Mi vehículo"), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
-        row(c, "Etiqueta", "Versión o placa. Déjala vacía para ocultarla", prefs.getString("car_tag", ""), edit("car_tag", "Etiqueta (vacío para ocultarla)", ""));
+        row(c, "Nombre del vehículo", Rdw.hasData(prefs) ? I18n.t("Lo rellena la RDW; lo puedes cambiar") : null, prefs.getString("car_name", I18n.t("Mi vehículo")), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
+        if (prefs.getString("car_tag", "").trim().length() > 0 && prefs.getString("plate", "").length() == 0)
+            row(c, "Etiqueta", "Versión o placa. Déjala vacía para ocultarla", prefs.getString("car_tag", ""), edit("car_tag", "Etiqueta (vacío para ocultarla)", ""));
+        plateSection(body);
         LinearLayout f = section(body, "Foto");
         row(f, "Foto del vehículo", "Se usa tal cual; si quieres, le puedes quitar el fondo", CarPhoto.load(this) != null ? "Configurada" : "Sin foto",
             new Runnable() { public void run() { photoMenu(); } });
@@ -18253,7 +18294,7 @@ public class Main extends Activity {
     private void carlinkrSection(LinearLayout body) {
         LinearLayout c = section(body, "CarLinkr.nl");
         row(c, "Ayuda por WhatsApp", "Escanea el código con tu celular y escríbenos", CL_PHONE, new Runnable() { public void run() {
-            String msg = I18n.t("Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.");
+            String msg = I18n.t("Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.") + "\n\n" + techInfo();
             String url = "https://wa.me/" + CL_WA + "?text=" + Uri.encode(msg);
             linkDialog("Ayuda por WhatsApp", I18n.t("Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr."), url, CL_PHONE);
         }});
@@ -18271,7 +18312,9 @@ public class Main extends Activity {
         final long inst = prefs.getLong("cl_installed", 0);
         java.text.SimpleDateFormat df = I18n.sdf("d MMMM yyyy");
         if (inst == 0) {
-            row(c, "Garantía", "Fíjala el día de la instalación. Después ya no se puede cambiar", I18n.t("Sin fijar"), new Runnable() { public void run() { warrantyConfirm(); } });
+            row(c, "Garantía", "Elige la fecha de instalación. Después ya no se puede cambiar", I18n.t("Sin fijar"), new Runnable() { public void run() {
+                warrantyPick(new Runnable() { public void run() { showSettings(settingsCat); } }, null);
+            }});
         } else {
             java.util.Calendar end = java.util.Calendar.getInstance();
             end.setTimeInMillis(inst);
@@ -18283,19 +18326,17 @@ public class Main extends Activity {
         }
     }
 
-    /** CarLinkr: stap in de eerste installatie: laat de garantie vandaag ingaan, of later via Instellingen → Over. */
+    /** CarLinkr: stap in de eerste installatie: wanneer is het scherm ingebouwd? (of later via Instellingen → Over) */
     private void wizardWarranty(final Runnable next) {
         if (prefs.getLong("cl_installed", 0) != 0) { next.run(); return; }
-        String today = I18n.sdf("d MMMM yyyy").format(new java.util.Date());
         new TB(this, dlg())
             .setTitle("Garantía de CarLinkr")
-            .setMessage(I18n.t("¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?").replace("{}", today) + "\n\n"
+            .setMessage(I18n.t("¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 1 año empieza ese día.") + "\n\n"
                 + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación") + "\n"
                 + I18n.t("También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar."))
-            .setPositiveButton("Empezar hoy", new DialogInterface.OnClickListener() {
+            .setPositiveButton("Elegir la fecha", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (prefs.getLong("cl_installed", 0) == 0) prefs.edit().putLong("cl_installed", System.currentTimeMillis()).apply();
-                    next.run();
+                    warrantyPick(next, new Runnable() { public void run() { wizardWarranty(next); } });
                 }
             })
             .setNegativeButton("Después", new DialogInterface.OnClickListener() {
@@ -18305,21 +18346,287 @@ public class Main extends Activity {
             .show();
     }
 
-    private void warrantyConfirm() {
-        String today = I18n.sdf("d MMMM yyyy").format(new java.util.Date());
+    /** Inbouwdatum kiezen (vandaag of eerder) en bevestigen. back = terug bij Annuleren (wizard), anders niets. */
+    private void warrantyPick(final Runnable done, final Runnable back) {
+        pickDate(I18n.t("Fecha de instalación"), System.currentTimeMillis(), new LongCb() { public void on(final long when) {
+            java.text.SimpleDateFormat df = I18n.sdf("d MMMM yyyy");
+            java.util.Calendar end = java.util.Calendar.getInstance();
+            end.setTimeInMillis(when);
+            end.add(java.util.Calendar.MONTH, CL_WARRANTY_MONTHS);
+            new TB(Main.this, dlg())
+                .setTitle("Fijar la garantía")
+                .setMessage(I18n.t("Instalado el {}").replace("{}", df.format(new java.util.Date(when))) + "\n"
+                    + I18n.t("Garantía de CarLinkr hasta el {}").replace("{}", df.format(end.getTime())) + "\n\n"
+                    + I18n.t("Después ya no se puede cambiar.") + "\n" + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación"))
+                .setPositiveButton("Fijar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    if (prefs.getLong("cl_installed", 0) == 0) prefs.edit().putLong("cl_installed", when).apply();
+                    done.run();
+                }})
+                .setNegativeButton("Otra fecha", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { warrantyPick(done, back); } })
+                .setCancelable(false)
+                .show();
+        }}, false, back != null ? back : new Runnable() { public void run() { } });
+    }
+
+    /** Versie, Android, scherm en kenteken: staat al in het WhatsApp-bericht, dan hoeft CarLinkr het niet na te vragen. */
+    private String techInfo() {
+        String ver = "?";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Throwable ignored) { }
+        String hw = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim();
+        String pl = prefs.getString("plate", "");
+        return "CarLinkrOS " + ver + " · Android " + android.os.Build.VERSION.RELEASE + " · " + hw
+            + (pl.length() > 0 ? "\n" + I18n.t("Placa") + ": " + Rdw.fmt(pl) + (Rdw.isNl(prefs) ? " (NL)" : " (B)") : "")
+            + (Rdw.hasData(prefs) ? "\n" + Rdw.carName(prefs) : "");
+    }
+
+    // ───────────────────────── CarLinkr: kenteken, RDW en APK ─────────────────────────
+
+    static final int APK_WARN_DAYS = 30;
+
+    private final BroadcastReceiver netReceiver = new BroadcastReceiver() {
+        public void onReceive(Context c, Intent i) {
+            if (Rdw.online(c)) h.postDelayed(new Runnable() { public void run() { rdwSync(false); } }, 3000);
+        }
+    };
+
+    /** Eén verzoek naar de RDW (als er een NL-kenteken is); force = de gebruiker vroeg erom. */
+    private void rdwSync(final boolean force) { rdwSync(force, null); }
+
+    private void rdwSync(final boolean force, final Runnable after) {
+        Rdw.sync(this, force, new Rdw.Done() { public void on(final boolean changed, final String err) {
+            h.post(new Runnable() { public void run() {
+                if (isFinishing()) return;
+                if (err == null) applyRdw();
+                if (force) toast(err == null ? I18n.t("Datos de la RDW actualizados")
+                    : "offline".equals(err) ? I18n.t("Sin internet: se buscan en cuanto haya conexión")
+                    : "notfound".equals(err) ? I18n.t("La RDW no conoce esta placa") : I18n.t("No se pudo conectar con la RDW"));
+                if (after != null) { after.run(); return; }
+                if (changed) { rebuild(); if (settingsView != null) showSettings(settingsCat); }
+            }});
+        }});
+    }
+
+    /** RDW-gegevens toepassen: autonaam (tenzij de gebruiker die zelf veranderde) en de APK-taak bij Onderhoud. */
+    private void applyRdw() {
+        if (!Rdw.hasData(prefs)) return;
+        String nm = Rdw.carName(prefs);
+        String cur = prefs.getString("car_name", "").trim();
+        SharedPreferences.Editor e = prefs.edit();
+        if (nm.length() > 0 && (cur.length() == 0 || cur.equals("Mi vehículo") || cur.equals(I18n.t("Mi vehículo")) || cur.equals(prefs.getString("rdw_name", ""))))
+            e.putString("car_name", nm);
+        e.putString("rdw_name", nm).apply();
+        long ad = Rdw.apkMs(prefs);
+        if (ad > 0) setApk(ad);
+    }
+
+    /** APK-taak bij Onderhoud maken of de vervaldatum bijwerken; ad = 0 haalt hem weg. */
+    private void setApk(long ad) {
+        List<org.json.JSONObject> l = maint();
+        int at = -1;
+        for (int i = 0; i < l.size(); i++) if (l.get(i).optBoolean("apk")) at = i;
+        try {
+            if (ad <= 0) { if (at >= 0) l.remove(at); }
+            else {
+                org.json.JSONObject o = at >= 0 ? l.get(at) : new org.json.JSONObject()
+                    .put("t", "inspection").put("ic", "fact_check").put("apk", true).put("km", 0).put("mo", 0);
+                if (o.optLong("ad", 0) != ad) { o.put("ad", ad); o.remove("sz"); o.remove("sd"); }
+                if (at < 0) l.add(o);
+            }
+        } catch (Throwable ignored) { }
+        saveMaint(l);
+    }
+
+    private long apkDate() {
+        for (org.json.JSONObject o : maint()) if (o.optBoolean("apk")) return o.optLong("ad", 0);
+        return 0;
+    }
+
+    private void apkPickDate(long def) {
+        pickDate(I18n.t("Fecha de vencimiento de la APK"), def > 0 ? def : System.currentTimeMillis() + 365L * 86400000L, new LongCb() { public void on(long v) {
+            setApk(v);
+            rebuild();
+            if (settingsView != null) showSettings(settingsCat);
+        }}, true, null);
+    }
+
+    private void apkMenu() {
+        final long ad = apkDate();
+        String msg = ad > 0 ? I18n.t("Vence el {}").replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(ad))) : I18n.t("Sin fecha");
+        if (Rdw.hasData(prefs) && Rdw.apkMs(prefs) > 0) msg += "\n" + I18n.t("La fecha viene de la RDW y se actualiza sola cuando hay internet.");
         new TB(this, dlg())
-            .setTitle("Fijar la garantía")
-            .setMessage(I18n.t("¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 1 año. Después ya no se puede cambiar.").replace("{}", today) + "\n\n" + I18n.t("Solo como recordatorio: cuenta la fecha real de instalación"))
-            .setPositiveButton("Fijar", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    if (prefs.getLong("cl_installed", 0) == 0) prefs.edit().putLong("cl_installed", System.currentTimeMillis()).apply();
-                    showSettings(settingsCat);
-                }
-            })
-            .setNegativeButton("Cancelar", null)
+            .setTitle("APK")
+            .setMessage(msg)
+            .setPositiveButton("Cambiar la fecha", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { apkPickDate(ad); } })
+            .setNeutralButton(ad > 0 ? "Quitar" : null, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                setApk(0); rebuild(); if (settingsView != null) showSettings(settingsCat);
+            }})
+            .setNegativeButton("Cerrar", null)
             .show();
     }
 
+    /** Ajustes → Tu vehículo → Placa: land, kenteken, RDW-gegevens en APK. */
+    private void plateSection(LinearLayout body) {
+        LinearLayout c = section(body, "Placa");
+        final String pl = prefs.getString("plate", "");
+        final boolean nl = Rdw.isNl(prefs);
+        row(c, "Placa", nl ? I18n.t("Países Bajos") : I18n.t("Bélgica"), pl.length() > 0 ? Rdw.fmt(pl) : I18n.t("Sin placa"), new Runnable() { public void run() {
+            plateDialog(false, new Runnable() { public void run() { rebuild(); showSettings(settingsCat); } });
+        }});
+        if (pl.length() > 0) {
+            LinearLayout pv = new LinearLayout(this);
+            pv.setPadding((int) (20 * s), (int) (4 * s), 0, (int) (12 * s));
+            pv.addView(plateView(pl, !nl, 40));
+            c.addView(pv);
+        }
+        if (pl.length() > 0 && nl) {
+            String sub, val;
+            if (Rdw.hasData(prefs)) {
+                String col = Rdw.cap(prefs.getString("rdw_color", ""));
+                sub = Rdw.carName(prefs) + (col.length() > 0 && !"Niet geregistreerd".equalsIgnoreCase(col) ? " · " + col : "");
+                val = I18n.t("Actualizado el {}").replace("{}", I18n.sdf("d MMM").format(new Date(prefs.getLong("rdw_ok", 0))));
+            } else {
+                String err = prefs.getString("rdw_err", "");
+                sub = "notfound".equals(err) ? I18n.t("La RDW no conoce esta placa") : I18n.t("Se buscan solos en cuanto haya internet");
+                val = I18n.t("Aún no");
+            }
+            row(c, "Datos de la RDW", sub, val, new Runnable() { public void run() {
+                toast(I18n.t("Buscando en la RDW…"));
+                rdwSync(true, new Runnable() { public void run() { rebuild(); if (settingsView != null) showSettings(settingsCat); } });
+            }});
+        }
+        long ad = apkDate();
+        row(c, "APK", nl && pl.length() > 0 ? I18n.t("Aviso un mes antes del vencimiento") : I18n.t("Escribe la fecha y te avisamos un mes antes"),
+            ad > 0 ? I18n.sdf("d MMM yyyy").format(new Date(ad)) : I18n.t("Sin fecha"), new Runnable() { public void run() { apkMenu(); } });
+    }
+
+    /** Kenteken invullen met de keuze Nederland / België; in de wizard met "Overslaan". */
+    private void plateDialog(final boolean wizard, final Runnable next) {
+        final String[] cc = {Rdw.isNl(prefs) ? "nl" : "be"};
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * s);
+        col.setPadding(pad, pad / 2, pad, 0);
+        final LinearLayout seg = new LinearLayout(this);
+        final String[] codes = {"nl", "be"};
+        final TextView[] opts = {tv("Países Bajos", 15, TEXT, true), tv("Bélgica", 15, TEXT, true)};
+        final android.widget.EditText et = field();
+        final FrameLayout prev = new FrameLayout(this);
+        final TextView hint = tv("", 12, MUTED, false);
+        final Runnable paint = new Runnable() { public void run() {
+            hint.setText(I18n.t("be".equals(cc[0]) ? "Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo."
+                : "Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW."));
+            for (int i = 0; i < 2; i++) {
+                boolean on = codes[i].equals(cc[0]);
+                opts[i].setBackground(round(on ? RED : INNER, 12));
+                opts[i].setTextColor(on ? Color.WHITE : TEXT);
+            }
+            prev.removeAllViews();
+            String n = Rdw.norm(et.getText().toString());
+            if (n.length() > 0) prev.addView(plateView(n, "be".equals(cc[0]), 44), new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL));
+        }};
+        for (int i = 0; i < 2; i++) {
+            final int k = i;
+            opts[i].setGravity(Gravity.CENTER);
+            opts[i].setPadding(0, (int) (10 * s), 0, (int) (10 * s));
+            opts[i].setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cc[0] = codes[k]; paint.run(); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (i == 0) lp.rightMargin = (int) (8 * s);
+            seg.addView(opts[i], lp);
+        }
+        col.addView(seg);
+        et.setSingleLine(true);
+        et.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        et.setHint(I18n.t("Placa (vacío si no la sabes)"));
+        et.setText(prefs.getString("plate", ""));
+        et.setSelection(et.getText().length());
+        et.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int b, int c2, int d) { }
+            public void onTextChanged(CharSequence a, int b, int c2, int d) { }
+            public void afterTextChanged(android.text.Editable e) { paint.run(); }
+        });
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-1, -2);
+        elp.topMargin = (int) (12 * s);
+        col.addView(et, elp);
+        hint.setSingleLine(false);
+        hint.setPadding(0, (int) (8 * s), 0, 0);
+        col.addView(hint);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-1, -2);
+        plp.topMargin = (int) (12 * s);
+        col.addView(prev, plp);
+        paint.run();
+        TB b = new TB(this, dlg())
+            .setTitle("Placa del vehículo")
+            .setView(col)
+            .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                savePlate(Rdw.norm(et.getText().toString()), cc[0], next);
+            }})
+            .setNegativeButton(wizard ? "Omitir" : "Cancelar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (wizard) next.run();
+            }});
+        if (wizard) b.setCancelable(false);
+        b.show();
+    }
+
+    private void savePlate(String pl, String cc, final Runnable next) {
+        boolean changed = !pl.equals(prefs.getString("plate", "")) || !cc.equals(prefs.getString("plate_cc", "nl"));
+        SharedPreferences.Editor e = prefs.edit().putString("plate", pl).putString("plate_cc", cc);
+        if (changed) e.remove("rdw_plate").putString("rdw_err", "");
+        e.apply();
+        if (pl.length() > 0 && "nl".equals(cc) && changed && Rdw.online(this)) {
+            toast(I18n.t("Buscando en la RDW…"));
+            rdwSync(true, next);
+        } else next.run();
+    }
+
+    /** Kentekenplaat: NL geel met zwarte letters, BE wit met rode letters; blauwe EU-strook met sterren en NL / B. */
+    private View plateView(String plate, final boolean be, float hDp) {
+        final float hp = hDp * s;
+        LinearLayout pl = new LinearLayout(this);
+        pl.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(be ? 0xFFFFFFFF : 0xFFF7C600);
+        bg.setCornerRadius(hp * 0.1f);
+        int st = Math.max(1, (int) (hp * 0.05f));
+        bg.setStroke(st, be ? 0xFFC8102E : 0xFF1A1A1A);
+        pl.setBackground(bg);
+        pl.setPadding(st, st, st, st);
+        View strip = new View(this) {
+            final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            protected void onDraw(android.graphics.Canvas c) {
+                float w = getWidth(), h = getHeight(), cx = w / 2f, cy = h * 0.34f, r = w * 0.27f;
+                p.setColor(0xFFFFCC00);
+                for (int i = 0; i < 12; i++) {
+                    double a = Math.PI * 2 * i / 12;
+                    c.drawCircle(cx + (float) Math.cos(a) * r, cy + (float) Math.sin(a) * r, w * 0.055f, p);
+                }
+                p.setColor(Color.WHITE);
+                p.setTypeface(Typeface.DEFAULT_BOLD);
+                p.setTextAlign(android.graphics.Paint.Align.CENTER);
+                p.setTextSize(h * 0.3f);
+                c.drawText(be ? "B" : "NL", cx, h * 0.9f, p);
+            }
+        };
+        GradientDrawable sb = new GradientDrawable();
+        sb.setColor(0xFF003399);
+        float r = hp * 0.1f;
+        sb.setCornerRadii(new float[]{r, r, 0, 0, 0, 0, r, r});
+        strip.setBackground(sb);
+        pl.addView(strip, new LinearLayout.LayoutParams((int) (hp * 0.38f), (int) (hp - 2 * st)));
+        TextView t = new TextView(this);
+        t.setText(Rdw.fmt(plate));
+        t.setTextColor(be ? 0xFFC8102E : 0xFF111111);
+        t.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, hp * 0.66f);
+        t.setIncludeFontPadding(false);
+        t.setSingleLine(true);
+        t.setGravity(Gravity.CENTER);
+        if (android.os.Build.VERSION.SDK_INT >= 21) t.setLetterSpacing(0.1f);
+        // langwerpig zoals een echte plaat (52 × 11 cm, ruim 4,7 keer zo breed als hoog)
+        t.setPadding((int) (hp * 0.3f), 0, (int) (hp * 0.3f), 0);
+        t.setMinWidth((int) (hp * 4.7f - hp * 0.38f - 2 * st));
+        pl.addView(t, new LinearLayout.LayoutParams(-2, (int) (hp - 2 * st)));
+        return pl;
+    }
     private void linkDialog(String title, String msg, final String url) { linkDialog(title, msg, url, url.replace("https://", "")); }
 
     private void linkDialog(String title, String msg, final String url, String shown) {

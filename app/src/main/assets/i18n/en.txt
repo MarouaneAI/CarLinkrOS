@@ -2464,3 +2464,42 @@ Solo como recordatorio: cuenta la fecha real de instalación	Reminder only: the 
 ¿Empezar hoy, {}, la garantía de CarLinkr de 1 año?	Start the 1-year CarLinkr warranty today, {}?
 También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	You can also do this later in Settings → About. Once set, it cannot be changed.
 Empezar hoy	Start today
+Vencida	Expired
+Vence el {}	Expires on {}
+La APK vence pronto	Your MOT (APK) expires soon
+La APK está vencida	Your MOT (APK) has expired
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	Your MOT (APK) expires on {}. Book the inspection in time.
+Tu APK venció el {}.	Your MOT (APK) expired on {}.
+Ya pasó la inspección	Inspection done
+Recordar más tarde	Remind me later
+Lo rellena la RDW; lo puedes cambiar	Filled in from the RDW; you can change it
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 1 año empieza ese día.	When was this screen installed? The 1-year CarLinkr warranty starts on that day.
+Elegir la fecha	Choose the date
+Fecha de instalación	Installation date
+Garantía de CarLinkr hasta el {}	CarLinkr warranty until {}
+Después ya no se puede cambiar.	It can't be changed afterwards.
+Otra fecha	Other date
+Elige la fecha de instalación. Después ya no se puede cambiar	Choose the installation date. It can't be changed afterwards
+Placa	Licence plate
+Placa del vehículo	Vehicle licence plate
+Placa (vacío si no la sabes)	Licence plate (empty if you don't know it)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	With a Dutch plate, CarLinkrOS looks up the make, model and MOT (APK) date at the RDW.
+Países Bajos	Netherlands
+Bélgica	Belgium
+Sin placa	No plate
+Datos de la RDW	RDW data
+Datos de la RDW actualizados	RDW data updated
+Actualizado el {}	Updated on {}
+Se buscan solos en cuanto haya internet	Fetched automatically as soon as there is internet
+Sin internet: se buscan en cuanto haya conexión	No internet: fetched as soon as there is a connection
+La RDW no conoce esta placa	The RDW doesn't know this plate
+No se pudo conectar con la RDW	Couldn't connect to the RDW
+Buscando en la RDW…	Looking up at the RDW…
+Fecha de vencimiento de la APK	MOT (APK) expiry date
+Sin fecha	No date
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	The date comes from the RDW and updates by itself when there is internet.
+Cambiar la fecha	Change the date
+Aviso un mes antes del vencimiento	Reminder one month before it expires
+Escribe la fecha y te avisamos un mes antes	Enter the date and you'll get a reminder a month before
+Omitir	Skip
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	With a Belgian plate no data is looked up: the plate is only shown under the vehicle.
