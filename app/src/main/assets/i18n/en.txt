@@ -1111,10 +1111,10 @@ Radar de velocidad adelante	Speed camera ahead
 # 2.24: Personalización (temas)
 Personalización	Personalization
 Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Change the look of the home screen with one tap. You can still fine-tune every detail in the other sections.
-Temas gratis	Free themes
-Temas premium	Premium themes
+Temas gratis	Simple
+Temas premium	Advanced
 Próximamente	Coming soon
-Temas exclusivos para quienes apoyan CarLinkrOS con una donación. Todas las funciones siguen siendo gratis.	Exclusive themes for those who support CarLinkrOS with a donation. Every feature stays free.
+Temas exclusivos para quienes apoyan CarLinkrOS con una donación. Todas las funciones siguen siendo gratis.	Complete designs with their own style, animations and backgrounds.
 En uso	In use
 Tema aplicado:	Theme applied:
 Clásico	Classic
@@ -1130,14 +1130,14 @@ Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquier
 Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Music on the left, speedometer bottom right, connection panel folded and compact bar
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar
 Cada tema se adapta solo a la orientación de la pantalla.	Each theme adapts on its own to the screen orientation.
-Tema premium	Premium theme
+Tema premium	Advanced theme
 Aurora en uso	Aurora in use
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.
-Tema premium quitado	Premium theme removed
-Premium	Premium
+Tema premium quitado	Advanced theme removed
+Premium	Advanced
 Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Background with a soft, grainy color arc, translucent cards, a big clock with music, vehicle and weather on top, a full-width map and a pill-shaped bar. The «Map only» button enlarges the map.
 Sigue el modo claro u oscuro de Apariencia.	Follows the light or dark mode from Appearance.
-Quitar el tema premium	Remove the premium theme
+Quitar el tema premium	Remove the advanced theme
 Aplicar	Apply
 Versión de prueba: se puede aplicar sin código.	Test version: can be applied without a code.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Coming soon with a donation. All features stay free.
@@ -2014,7 +2014,7 @@ La barra de {} no tiene espacio para los nombres	The {} bar has no room for name
 Tema en uso: {}	Theme in use: {}
 Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Dimmed options don't change anything with this theme. They work again if you change themes.
 Cambiar tema	Change theme
-Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	With an advanced theme the bar is shown or hidden. The side is below if the theme allows it
 Visible	Shown
 Lado de la barra	Bar position
 Del lado del conductor (volante a la derecha: Derecha)	On the driver's side (right-hand drive: Right)

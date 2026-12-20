@@ -1096,10 +1096,10 @@ Incidente en la vía	Verkeersmelding
 Radar de velocidad adelante	Flitser in aantocht
 Personalización	Personalisatie
 Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Verander met één tik hoe het startscherm eruitziet. In de andere onderdelen kun je elk detail nog verder aanpassen.
-Temas gratis	Gratis thema's
-Temas premium	Premium thema's
+Temas gratis	Eenvoudig
+Temas premium	Uitgebreid
 Próximamente	Binnenkort
-Temas exclusivos para quienes apoyan CarLinkrOS con una donación. Todas las funciones siguen siendo gratis.	Exclusieve thema's voor wie CarLinkrOS met een donatie steunt. Alle functies blijven gratis.
+Temas exclusivos para quienes apoyan CarLinkrOS con una donación. Todas las funciones siguen siendo gratis.	Complete ontwerpen met een eigen stijl, animaties en achtergronden.
 En uso	In gebruik
 Tema aplicado:	Thema toegepast:
 Clásico	Classic
@@ -1115,14 +1115,14 @@ Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquier
 Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Muziek links, snelheidsmeter rechtsonder, verbindingspaneel ingeklapt en compacte balk
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Bijna volledige kaart: snelheidsmeter rechtsonder, verbindingspaneel ingeklapt, muziek over de volle breedte en compacte balk
 Cada tema se adapta solo a la orientación de la pantalla.	Elk thema past zich vanzelf aan de stand van het scherm aan.
-Tema premium	Premium thema
+Tema premium	Uitgebreid thema
 Aurora en uso	Aurora in gebruik
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Het thema bepaalt de indeling van het startscherm. De kaarten, de balk en de snelheidsmeter hier worden weer gebruikt als je het thema weghaalt bij Personalisatie.
-Tema premium quitado	Premium thema verwijderd
-Premium	Premium
+Tema premium quitado	Uitgebreid thema weggehaald
+Premium	Uitgebreid
 Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Achtergrond met een zachte, korrelige kleurboog, doorschijnende kaarten, een grote klok met muziek, voertuig en weer bovenaan, een kaart over de volle breedte en een balk in pilvorm. De knop «Alleen kaart» maakt de kaart groter.
 Sigue el modo claro u oscuro de Apariencia.	Volgt de lichte of donkere modus van Weergave.
-Quitar el tema premium	Premium thema weghalen
+Quitar el tema premium	Uitgebreid thema weghalen
 Aplicar	Toepassen
 Versión de prueba: se puede aplicar sin código.	Testversie: kan zonder code worden toegepast.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Binnenkort met een donatie. Alle functies blijven gratis.
@@ -1979,7 +1979,7 @@ La barra de {} no tiene espacio para los nombres	De balk van {} heeft geen ruimt
 Tema en uso: {}	Thema in gebruik: {}
 Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Grijze opties veranderen niets bij dit thema. Ze werken weer als je van thema wisselt.
 Cambiar tema	Thema wijzigen
-Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Met een premium thema is de balk zichtbaar of verborgen. De kant staat hieronder als het thema dat toelaat
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Met een uitgebreid thema is de balk zichtbaar of verborgen. De kant staat hieronder als het thema dat toelaat
 Visible	Zichtbaar
 Lado de la barra	Positie van de balk
 Del lado del conductor (volante a la derecha: Derecha)	Aan de kant van de bestuurder (rechts gestuurd: Rechts)
