@@ -1131,7 +1131,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Almost full map: speedometer bottom right, connection panel folded, full-width music and compact bar
 Cada tema se adapta solo a la orientación de la pantalla.	Each theme adapts on its own to the screen orientation.
 Tema premium	Advanced theme
-Aurora en uso	Aurora in use
+Skyline en uso	Skyline in use
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	The theme lays out the home screen. The cards, bar and speedometer here are used again when you remove it in Personalization.
 Tema premium quitado	Advanced theme removed
 Premium	Advanced
@@ -1141,7 +1141,7 @@ Quitar el tema premium	Remove the advanced theme
 Aplicar	Apply
 Versión de prueba: se puede aplicar sin código.	Test version: can be applied without a code.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Coming soon with a donation. All features stay free.
-Cobalto	Cobalt
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Night blue in three columns: the map fades into the player with a round cover, and your vehicle shows the speedometer on top, its photo in the middle and maintenance below. The temperature sits above the map.
 Gratis	Free
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Free for everyone. Upcoming premium themes will be unlocked with a donation.
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	Time in CarLinkrOS: {}
 # Bloque 16 (2.25): tema premium Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Charcoal background (pearl in light mode) with a diagonal beam of light. On the left, the speedometer and a top-down car that turns its headlights on at night; in the center, the map blended into the background; on the right, the hourly weather and your upcoming maintenance, with the player and the app bar below.
 Color del carro	Car color
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	The car in the Faro theme, seen from above. You can also change it by long-pressing the car.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	The car in the Route theme, seen from above. You can also change it by long-pressing the car.
 Intensidad del mapa	Map intensity
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	How visible the map is over the background. Auto makes it stronger on the simple screens of car radios and softer on high-end screens. Turn it up if it's hard to see in the sun.
 Baja	Low
@@ -1854,7 +1854,7 @@ Rojo carrera	Racing red
 Azul ártico	Arctic blue
 Beige moderno	Modern beige
 Próximo mantenimiento	Next service
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	The Carbono theme car, seen from above. You can also change it with a long press on the car.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	The Track theme car, seen from above. You can also change it with a long press on the car.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Clean cards on a textured carbon background with a soft light from below (or pearl gray in light mode). Your vehicle up large with the speedometer and the two nearest services, the map with the player and weather floating on top, and a pill-shaped app bar.
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	RPM next to the speedometer
@@ -2023,8 +2023,8 @@ Botones del mapa	Map buttons
 Ajustes de {}	{} settings
 Pantalla	Display
 Tu carro	Your car
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All CarLinkrOS features remain free.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora and Cobalto are free. The others are unlocked with a donation. All CarLinkrOS features remain free.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline and Metro are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All CarLinkrOS features remain free.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline and Metro are free. The others are unlocked with a donation. All CarLinkrOS features remain free.
 Quitar	Remove
 Ver más	More
 Vista del mapa	Map view
@@ -2080,7 +2080,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Phone in landscape: apps that only work in portrait may look odd
 Celular como estaba	Phone back to normal
 Sin celular	No phone
-Fondo de Mirage Glass	Mirage Glass wallpaper
+Fondo de Frost	Frost wallpaper
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	It shows behind the glass. Pick one of ours or your own image.
 Líquido	Liquid
 Boreal	Boreal
@@ -2104,7 +2104,7 @@ Con {} la ventana muestra el mapa o tu celular	In {} the window shows the map or
 Máx	High
 Mín	Low
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glass cards over the wallpaper you choose (9 included or your own image). The live map sits on one side. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All CarLinkrOS features stay free.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline and Metro are free. The others are a one-time purchase on Google Play. All CarLinkrOS features stay free.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS is free. Download it only from Google Play, GitHub or our website
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	The only official sources of CarLinkrOS are Google Play, GitHub (github.com/lordnordic-debug/StradaOS) and our website. This is CarLinkrOS on Google Play:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	If you enjoy CarLinkrOS, give it a star on GitHub.
@@ -2333,7 +2333,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	No, while you stay above it
 A los 30 s	After 30 s
 Al minuto	After 1 minute
-Cobalto con tu color de acento	Cobalto with your accent color
+Metro con tu color de acento	Metro with your accent color
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	The glow, the glass of the cards and the bar take this color instead of blue
 Sonido del saludo	Greeting sound
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	If the greeting doesn't play, try “Like navigation” and tap “Watch the welcome”
@@ -2518,3 +2518,63 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	With {} the player goes below the speedometer
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	The car shown until you add your vehicle's photo (the «Your photo» button on the card).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle
+Tamaño de los menús	Menu size
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	For small screens or easier reading: enlarges settings, menus and the app list
+Aviso de batería baja	Low battery warning
+Avisa si la batería se queda por debajo de 11,8 V	Warns when the car battery stays below 11.8 V
+Aviso de hielo	Ice warning
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Warns when it is 3 °C or colder outside; needs the CAN box
+Neumáticos	Tyres
+Cambio de neumáticos	Tyre change
+Un aviso en octubre para los de invierno y en abril para los de verano	A reminder in October for winter tyres and in April for summer tyres
+Continuar con la última app	Continue with the last app
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	When the car starts, reopens the app you had open, such as music or navigation
+No se usa: elegiste una app para abrir al encender	Not used: you chose a fixed app to open at startup
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	Is this a different car? Choose “Other car: settings only”. The plate, mileage, maintenance, warranty, names and photo are not copied.
+Otro carro: solo ajustes	Other car: settings only
+Novedades de esta versión	What's new in this version
+Mensaje de CarLinkr	Message from CarLinkr
+Hora de los neumáticos de invierno	Time for winter tyres
+Hora de los neumáticos de verano	Time for summer tyres
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	Below 7 °C winter tyres grip better. Have you changed them yet?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	Above 7 °C summer tyres grip better and wear less. Have you changed them yet?
+¿Contento con tu pantalla?	Happy with your screen?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	A Google review helps us a lot. Scan the code with your phone; it takes a minute.
+Cámara de reversa	Reversing camera
+Cámara de tablero (dashcam)	Dashcam
+Sensores de parqueo	Parking sensors
+Radio digital (DAB+)	Digital radio (DAB+)
+Cargador inalámbrico para el celular	Wireless phone charger
+Adaptador OBD-II (datos del motor)	OBD-II adapter (engine data)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	See what is behind you as soon as you shift into reverse
+Graba el camino: útil si hay un accidente	Records the road: useful if there is an accident
+Avisa con sonido cuando te acercas a algo	Beeps when you get close to something
+Más emisoras y mejor sonido que en FM	More stations and clearer sound than FM
+Carga sin cables mientras usas CarPlay o Android Auto	Charges without a cable while you use CarPlay or Android Auto
+Temperatura, códigos de falla y más, en CarLinkrOS	Engine temperature, fault codes and more in CarLinkrOS
+Accesorios para tu carro	Accessories for your car
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Scan the code and ask CarLinkr whether it fits your car and what it costs.
+Hola CarLinkr, quiero saber más sobre:	Hello CarLinkr, I would like to know more about:
+Plataforma	Platform
+GPS	GPS
+con señal	signal
+sin señal todavía	no signal yet
+Internet	Internet
+sin conexión	no connection
+Adaptador OBD-II	OBD-II adapter
+no configurado	not set up
+Caja CAN	CAN box
+no disponible en esta pantalla	not available on this screen
+Pantalla de inicio predeterminada	Default home screen
+hay fallos guardados	errors have been saved
+Enviar por WhatsApp	Send via WhatsApp
+Enviar diagnóstico	Send diagnostics
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Scan the code with your phone camera: WhatsApp opens with the diagnostics already filled in.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	The car battery is at {} V. Start the engine or switch the screen off. If this happens often, have the battery checked.
+Batería baja	Battery low
+Afuera hay {} °C: puede haber hielo en la vía	It is {} °C outside: the road may be icy
+Escribe una reseña	Write a review
+¿Contento con la instalación? Cuéntalo en Google	Happy with the installation? Tell us on Google
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	See what works on this screen and send it to CarLinkr via WhatsApp
+Ideas que combinan con tu pantalla	Ideas that go well with your screen
+CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS is counting the kilometres you drive

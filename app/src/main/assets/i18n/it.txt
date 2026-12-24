@@ -1108,7 +1108,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Mappa quasi intera: tachimetro in basso a destra, pannello di connessione chiuso, musica a tutta larghezza e barra compatta
 Cada tema se adapta solo a la orientación de la pantalla.	Ogni tema si adatta da solo all'orientamento dello schermo.
 Tema premium	Tema premium
-Aurora en uso	Aurora in uso
+Skyline en uso	Skyline in uso
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Il tema organizza la schermata iniziale. Le schede, la barra e il tachimetro di qui tornano in uso quando lo rimuovi in Personalizzazione.
 Tema premium quitado	Tema premium rimosso
 Premium	Premium
@@ -1118,7 +1118,7 @@ Quitar el tema premium	Rimuovi il tema premium
 Aplicar	Applica
 Versión de prueba: se puede aplicar sin código.	Versione di prova: si può applicare senza codice.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Presto disponibile con una donazione. Tutte le funzioni restano gratuite.
-Cobalto	Cobalto
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Blu notte su tre colonne: la mappa sfuma fino al lettore con la copertina rotonda, e il tuo veicolo mostra il tachimetro in alto, la sua foto al centro e la manutenzione in basso. La temperatura sta sopra la mappa.
 Gratis	Gratis
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Gratis per tutti. I prossimi temi premium si sbloccheranno con una donazione.
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	Tempo in CarLinkrOS: {}
 # Bloque 16 (2.25): tema premium Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Sfondo antracite (o perla in modalità chiara) con un fascio di luce diagonale. A sinistra, il tachimetro e un'auto vista dall'alto che accende i fari di notte; al centro, la mappa integrata nello sfondo; a destra, il meteo ora per ora e le prossime manutenzioni, con il lettore e la barra delle app sotto.
 Color del carro	Colore dell'auto
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	L'auto del tema Faro, vista dall'alto. Si cambia anche tenendo premuto sull'auto.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	L'auto del tema Route, vista dall'alto. Si cambia anche tenendo premuto sull'auto.
 Intensidad del mapa	Intensità della mappa
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Quanto si vede la mappa sullo sfondo. Auto la rende più marcata sugli schermi semplici delle autoradio e più delicata su quelli di fascia alta. Aumentala se al sole non si vede bene.
 Baja	Bassa
@@ -1850,7 +1850,7 @@ Rojo carrera	Rosso corsa
 Azul ártico	Blu artico
 Beige moderno	Beige moderno
 Próximo mantenimiento	Prossima manutenzione
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	L'auto del tema Carbono, vista dall'alto. Si cambia anche tenendo premuto sull'auto.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	L'auto del tema Track, vista dall'alto. Si cambia anche tenendo premuto sull'auto.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Schede pulite su uno sfondo carbonio con texture e una luce morbida dal basso (o grigio perla in chiaro). Il tuo veicolo in grande con il tachimetro e le due manutenzioni più vicine, la mappa con il lettore e il meteo sopra, e una barra delle app a pillola.
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	Giri accanto al tachimetro
@@ -2019,8 +2019,8 @@ Botones del mapa	Pulsanti della mappa
 Ajustes de {}	Impostazioni di {}
 Pantalla	Schermo
 Tu carro	La tua auto
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora e Cobalto sono gratis. Gli altri si sbloccano con una donazione di 5 USD, o 8 USD per due temi. Tutte le funzioni di CarLinkrOS restano gratis.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora e Cobalto sono gratis. Gli altri si sbloccano con una donazione. Tutte le funzioni di CarLinkrOS restano gratis.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline e Metro sono gratis. Gli altri si sbloccano con una donazione di 5 USD, o 8 USD per due temi. Tutte le funzioni di CarLinkrOS restano gratis.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline e Metro sono gratis. Gli altri si sbloccano con una donazione. Tutte le funzioni di CarLinkrOS restano gratis.
 Quitar	Rimuovi
 Ver más	Altro
 Vista del mapa	Vista della mappa
@@ -2076,7 +2076,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefono in orizzontale: le app che funzionano solo in verticale possono apparire strane
 Celular como estaba	Telefono come prima
 Sin celular	Nessun telefono
-Fondo de Mirage Glass	Sfondo di Mirage Glass
+Fondo de Frost	Sfondo di Frost
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Si vede dietro il vetro. Scegline uno incluso o una tua immagine.
 Líquido	Liquido
 Boreal	Boreale
@@ -2100,7 +2100,7 @@ Con {} la ventana muestra el mapa o tu celular	Con {} la finestra mostra la mapp
 Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Schede di vetro sullo sfondo che scegli (9 inclusi o una tua immagine). La finestra del telefono di StradaOS Link sta da un lato e, senza telefono, mostra la mappa dal vivo. L’ora, il meteo, il tachimetro nei suoi tre stili e il lettore con la copertina dietro il vetro. Tieni premuto uno spazio libero dello sfondo per cambiarlo.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora e Cobalto sono gratuiti. Gli altri si acquistano una sola volta su Google Play. Tutte le funzioni di CarLinkrOS restano gratuite.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline e Metro sono gratuiti. Gli altri si acquistano una sola volta su Google Play. Tutte le funzioni di CarLinkrOS restano gratuite.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS è gratuito. Scaricalo solo da Google Play, GitHub o dal nostro sito
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	Le uniche fonti ufficiali di CarLinkrOS sono Google Play, GitHub (github.com/lordnordic-debug/StradaOS) e il nostro sito. Questo è CarLinkrOS su Google Play:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	Se ti piace CarLinkrOS, dagli una stella su GitHub.
@@ -2329,7 +2329,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	No, finché resti sopra
 A los 30 s	Dopo 30 s
 Al minuto	Dopo 1 minuto
-Cobalto con tu color de acento	Cobalto con il tuo colore principale
+Metro con tu color de acento	Metro con il tuo colore principale
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	Il bagliore, il vetro delle schede e la barra prendono questo colore al posto del blu
 Sonido del saludo	Suono del saluto
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Se il saluto non si sente, prova «Come la navigazione» e tocca «Guarda il benvenuto»

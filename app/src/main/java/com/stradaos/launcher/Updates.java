@@ -129,6 +129,7 @@ public class Updates {
                     if (i == 0) break; // la API de GitHub siempre está al día
                 }
                 lastReport = rep.toString().trim();
+                fetchMessage(ctx);
                 SharedPreferences p = ctx.getSharedPreferences("launcher", 0);
                 if (r == null) { l.onResult(null, lastError); return; }
                 p.edit().putLong("upd_last", System.currentTimeMillis()).putString("upd_latest", r.version).apply();
@@ -136,6 +137,25 @@ public class Updates {
             }
         }).start();
     }
+
+    /**
+     * CarLinkr: een bericht aan alle klanten, in update.json: "message": {"id", "nl", "en", "until" (jjjj-mm-dd), "url"}.
+     * Alleen via https en alleen platte tekst; geen "message" = geen bericht meer.
+     */
+    private static void fetchMessage(Context c) {
+        try {
+            JSONObject o = new JSONObject(new String(Net.get(JSON_URLS[0], 10000), "UTF-8")).optJSONObject("message");
+            SharedPreferences.Editor e = c.getSharedPreferences("launcher", 0).edit();
+            if (o == null || o.optString("id").length() == 0) { e.remove("cl_msg").apply(); return; }
+            String url = o.optString("url", "");
+            JSONObject k = new JSONObject().put("id", cap(o.optString("id"), 40)).put("nl", cap(plain(o.optString("nl")), 500))
+                .put("en", cap(plain(o.optString("en")), 500)).put("until", cap(o.optString("until"), 10))
+                .put("url", url.startsWith("https://") && url.length() < 200 ? url : "");
+            e.putString("cl_msg", k.toString()).apply();
+        } catch (Throwable ignored) { }   // geen internet: het laatst opgehaalde bericht blijft staan
+    }
+
+    private static String cap(String t, int n) { return t.length() > n ? t.substring(0, n) : t; }
 
     private static Release fromApi() throws Exception {
         JSONObject o = new JSONObject(new String(Net.get("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest", 10000), "UTF-8"));

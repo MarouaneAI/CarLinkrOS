@@ -1116,7 +1116,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Bijna volledige kaart: snelheidsmeter rechtsonder, verbindingspaneel ingeklapt, muziek over de volle breedte en compacte balk
 Cada tema se adapta solo a la orientación de la pantalla.	Elk thema past zich vanzelf aan de stand van het scherm aan.
 Tema premium	Uitgebreid thema
-Aurora en uso	Aurora in gebruik
+Skyline en uso	Skyline in gebruik
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Het thema bepaalt de indeling van het startscherm. De kaarten, de balk en de snelheidsmeter hier worden weer gebruikt als je het thema weghaalt bij Personalisatie.
 Tema premium quitado	Uitgebreid thema weggehaald
 Premium	Uitgebreid
@@ -1126,7 +1126,7 @@ Quitar el tema premium	Uitgebreid thema weghalen
 Aplicar	Toepassen
 Versión de prueba: se puede aplicar sin código.	Testversie: kan zonder code worden toegepast.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Binnenkort met een donatie. Alle functies blijven gratis.
-Cobalto	Cobalto
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Nachtblauw in drie kolommen: de kaart loopt over in de speler met een ronde hoes, en bij je voertuig staat bovenaan de snelheidsmeter, in het midden de foto en onderaan het onderhoud. De temperatuur staat boven de kaart.
 Gratis	Gratis
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Gratis voor iedereen. Nieuwe premium thema's worden ontgrendeld met een donatie.
@@ -1144,7 +1144,7 @@ Tiempo en CarLinkrOS: {}	Tijd in CarLinkrOS: {}
 Último tiempo por Bluetooth: {}	Laatste tijd via Bluetooth: {}
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Antracieten achtergrond (parelwit in lichte modus) met een schuine lichtbundel. Links de snelheidsmeter en een auto van bovenaf die 's nachts zijn koplampen aanzet; in het midden de kaart die opgaat in de achtergrond; rechts het weer per uur en je eerstvolgende onderhoud, met de speler en de app-balk eronder.
 Color del carro	Kleur van de auto
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	De auto in het thema Faro, van bovenaf gezien. Je kunt de kleur ook wijzigen door de auto ingedrukt te houden.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	De auto in het thema Route, van bovenaf gezien. Je kunt de kleur ook wijzigen door de auto ingedrukt te houden.
 Intensidad del mapa	Intensiteit van de kaart
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Hoe goed de kaart zichtbaar is boven de achtergrond. Auto maakt hem sterker op de eenvoudige schermen van autoradio's en zachter op betere schermen. Zet hem hoger als hij in de zon slecht te zien is.
 Baja	Laag
@@ -1828,7 +1828,7 @@ Rojo carrera	Racerood
 Azul ártico	Arctisch blauw
 Beige moderno	Modern beige
 Próximo mantenimiento	Volgende beurt
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	De auto in het thema Carbono, van bovenaf gezien. Je kunt de kleur ook wijzigen door de auto ingedrukt te houden.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	De auto in het thema Track, van bovenaf gezien. Je kunt de kleur ook wijzigen door de auto ingedrukt te houden.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Strakke kaarten op een achtergrond van carbonstructuur met een zacht licht van onderen (of parelgrijs in lichte modus). Je voertuig groot in beeld met de snelheidsmeter en de twee eerstvolgende beurten, de kaart met de speler en het weer erboven zwevend, en een app-balk in pilvorm.
 Revoluciones junto al velocímetro	Toerenteller naast de snelheidsmeter
 Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Een kleine toerenteller ernaast, met het toerental van de OBD-scanner (alleen als die verbonden is)
@@ -1988,8 +1988,8 @@ Botones del mapa	Kaartknoppen
 Ajustes de {}	Instellingen van {}
 Pantalla	Weergave
 Tu carro	Je auto
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora en Cobalto zijn gratis. De andere worden ontgrendeld met een donatie van 5 USD, of 8 USD voor twee thema's. Alle functies van CarLinkrOS blijven gratis.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora en Cobalto zijn gratis. De andere worden ontgrendeld met een donatie. Alle functies van CarLinkrOS blijven gratis.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline en Metro zijn gratis. De andere worden ontgrendeld met een donatie van 5 USD, of 8 USD voor twee thema's. Alle functies van CarLinkrOS blijven gratis.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline en Metro zijn gratis. De andere worden ontgrendeld met een donatie. Alle functies van CarLinkrOS blijven gratis.
 Quitar	Weghalen
 Ver más	Meer
 Vista del mapa	Kaartweergave
@@ -2044,7 +2044,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefoon liggend: apps die alleen staand werken kunnen er vreemd uitzien
 Celular como estaba	Telefoon weer normaal
 Sin celular	Geen telefoon
-Fondo de Mirage Glass	Achtergrond van Mirage Glass
+Fondo de Frost	Achtergrond van Frost
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Te zien achter het glas. Kies er een van ons of je eigen afbeelding.
 Líquido	Liquid
 Boreal	Boreal
@@ -2068,7 +2068,7 @@ Con {} la ventana muestra el mapa o tu celular	In {} toont het venster de kaart 
 Máx	Hoog
 Mín	Laag
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glazen kaarten boven de achtergrond die je kiest (9 meegeleverd of je eigen afbeelding). De live kaart staat aan één kant. De tijd, het weer, de snelheidsmeter in drie stijlen en de speler met de hoesafbeelding achter het glas. Houd een lege plek op de achtergrond ingedrukt om hem te wijzigen.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora en Cobalto zijn gratis. De andere zijn een eenmalige aankoop in Google Play. Alle functies van CarLinkrOS blijven gratis.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline en Metro zijn gratis. De andere zijn een eenmalige aankoop in Google Play. Alle functies van CarLinkrOS blijven gratis.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS is gratis. Download het alleen via Google Play, GitHub of onze website
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	De enige officiële bronnen van CarLinkrOS zijn Google Play, GitHub (github.com/lordnordic-debug/StradaOS) en onze website. Dit is CarLinkrOS in Google Play:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	Vind je CarLinkrOS fijn? Geef het een ster op GitHub.
@@ -2294,7 +2294,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	Nee, zolang je erboven blijft
 A los 30 s	Na 30 s
 Al minuto	Na 1 minuut
-Cobalto con tu color de acento	Cobalto met je accentkleur
+Metro con tu color de acento	Metro met je accentkleur
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	De gloed, het glas van de kaarten en de balk krijgen deze kleur in plaats van blauw
 Sonido del saludo	Geluid van de begroeting
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Speelt de begroeting niet af? Probeer “Zoals navigatie” en tik op “Welkom bekijken”
@@ -2477,3 +2477,63 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Met {} staat de speler onder de snelheidsmeter
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	De auto die je ziet zolang je geen foto van je eigen auto hebt toegevoegd (knop 'Jouw foto' op de kaart).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Terug naar het normale formaat en de hoek linksonder. Op de kaart kun je hem verslepen en met de hendel groter of kleiner maken
+Tamaño de los menús	Grootte van de menu's
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	Voor kleine schermen of om beter te lezen: vergroot de instellingen, menu's en app-lijst
+Aviso de batería baja	Waarschuwing bij lage accuspanning
+Avisa si la batería se queda por debajo de 11,8 V	Waarschuwt als de accu onder 11,8 V blijft
+Aviso de hielo	Gladheidswaarschuwing
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Waarschuwt als het buiten 3 °C of kouder is; hiervoor is de CAN-box nodig
+Neumáticos	Banden
+Cambio de neumáticos	Banden wisselen
+Un aviso en octubre para los de invierno y en abril para los de verano	Een herinnering in oktober voor winterbanden en in april voor zomerbanden
+Continuar con la última app	Verdergaan met de laatste app
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	Opent bij het starten van de auto weer de app die je open had, bijvoorbeeld muziek of navigatie
+No se usa: elegiste una app para abrir al encender	Niet in gebruik: je hebt een vaste app gekozen om bij het starten te openen
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	Is dit een andere auto? Kies dan ‘Andere auto: alleen instellingen’. Kenteken, kilometerstand, onderhoud, garantie, namen en foto gaan dan niet mee.
+Otro carro: solo ajustes	Andere auto: alleen instellingen
+Novedades de esta versión	Wat is er nieuw in deze versie
+Mensaje de CarLinkr	Bericht van CarLinkr
+Hora de los neumáticos de invierno	Tijd voor winterbanden
+Hora de los neumáticos de verano	Tijd voor zomerbanden
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	Onder 7 °C hebben winterbanden meer grip. Heb je ze al gewisseld?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	Boven 7 °C hebben zomerbanden meer grip en slijten ze minder. Heb je ze al gewisseld?
+¿Contento con tu pantalla?	Blij met je scherm?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	Je helpt ons enorm met een recensie op Google. Scan de code met je telefoon; het kost een minuutje.
+Cámara de reversa	Achteruitrijcamera
+Cámara de tablero (dashcam)	Dashcam
+Sensores de parqueo	Parkeersensoren
+Radio digital (DAB+)	Digitale radio (DAB+)
+Cargador inalámbrico para el celular	Draadloze telefoonlader
+Adaptador OBD-II (datos del motor)	OBD-II-adapter (motorgegevens)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	Je ziet op het scherm wat er achter je is zodra je in de achteruit schakelt
+Graba el camino: útil si hay un accidente	Filmt de weg: handig als bewijs bij een aanrijding
+Avisa con sonido cuando te acercas a algo	Piept als je ergens te dichtbij komt
+Más emisoras y mejor sonido que en FM	Meer zenders en helderder geluid dan FM
+Carga sin cables mientras usas CarPlay o Android Auto	Laadt zonder kabel terwijl je CarPlay of Android Auto gebruikt
+Temperatura, códigos de falla y más, en CarLinkrOS	Motortemperatuur, foutcodes en meer in CarLinkrOS
+Accesorios para tu carro	Accessoires voor je auto
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Scan de code en vraag CarLinkr of het in jouw auto past en wat het kost.
+Hola CarLinkr, quiero saber más sobre:	Hallo CarLinkr, ik wil graag meer weten over:
+Plataforma	Platform
+GPS	Gps
+con señal	signaal
+sin señal todavía	nog geen signaal
+Internet	Internet
+sin conexión	geen verbinding
+Adaptador OBD-II	OBD-II-adapter
+no configurado	niet ingesteld
+Caja CAN	CAN-box
+no disponible en esta pantalla	niet beschikbaar op dit scherm
+Pantalla de inicio predeterminada	Standaard startscherm
+hay fallos guardados	er zijn fouten opgeslagen
+Enviar por WhatsApp	Via WhatsApp sturen
+Enviar diagnóstico	Diagnose versturen
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Scan de code met de camera van je telefoon: WhatsApp opent met de diagnose al ingevuld.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	De accu staat op {} V. Start de motor of zet het scherm uit. Gebeurt dit vaker, laat de accu dan nakijken.
+Batería baja	Accu bijna leeg
+Afuera hay {} °C: puede haber hielo en la vía	Het is buiten {} °C: het kan glad zijn
+Escribe una reseña	Schrijf een recensie
+¿Contento con la instalación? Cuéntalo en Google	Tevreden over de inbouw? Vertel het op Google
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Bekijk wat er op dit scherm werkt en stuur het via WhatsApp naar CarLinkr
+Ideas que combinan con tu pantalla	Ideeën die goed bij je scherm passen
+CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS telt de kilometers die je rijdt

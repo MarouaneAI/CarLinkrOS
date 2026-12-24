@@ -1108,7 +1108,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Peta hampir penuh: meter kelajuan di bawah kanan, panel sambungan dilipat, muzik selebar skrin dan bar padat
 Cada tema se adapta solo a la orientación de la pantalla.	Setiap tema menyesuaikan diri dengan orientasi skrin.
 Tema premium	Tema premium
-Aurora en uso	Aurora digunakan
+Skyline en uso	Skyline digunakan
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Tema ini menyusun skrin utama. Kad, bar dan meter laju di sini digunakan semula apabila anda membuangnya dalam Pemperibadian.
 Tema premium quitado	Tema premium dibuang
 Premium	Premium
@@ -1118,7 +1118,7 @@ Quitar el tema premium	Buang tema premium
 Aplicar	Guna
 Versión de prueba: se puede aplicar sin código.	Versi ujian: boleh digunakan tanpa kod.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Akan datang dengan derma. Semua ciri kekal percuma.
-Cobalto	Kobalt
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Biru malam dalam tiga lajur: peta pudar ke pemain dengan kulit bulat, dan kenderaan anda menunjukkan meter laju di atas, fotonya di tengah dan penyelenggaraan di bawah. Suhu di atas peta.
 Gratis	Percuma
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Percuma untuk semua. Tema premium seterusnya akan dibuka dengan derma.
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	Masa dalam CarLinkrOS: {}
 # Bloque 16 (2.25): tema premium Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Latar arang (atau mutiara dalam mod cerah) dengan alur cahaya pepenjuru. Di kiri, meter laju dan kereta dilihat dari atas yang menyalakan lampu hadapan pada waktu malam; di tengah, peta yang menyatu dengan latar; di kanan, cuaca setiap jam dan penyelenggaraan anda yang akan datang, dengan pemain dan bar aplikasi di bawah.
 Color del carro	Warna kereta
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Kereta dalam tema Faro, dilihat dari atas. Boleh juga ditukar dengan tekan lama pada kereta.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	Kereta dalam tema Route, dilihat dari atas. Boleh juga ditukar dengan tekan lama pada kereta.
 Intensidad del mapa	Keamatan peta
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Sejauh mana peta kelihatan di atas latar. Auto menjadikannya lebih jelas pada skrin ringkas radio kereta dan lebih lembut pada skrin mewah. Naikkan jika sukar dilihat di bawah cahaya matahari.
 Baja	Rendah
@@ -1850,7 +1850,7 @@ Rojo carrera	Merah lumba
 Azul ártico	Biru artik
 Beige moderno	Kuning air moden
 Próximo mantenimiento	Penyelenggaraan seterusnya
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Kereta tema Carbono, dilihat dari atas. Juga boleh ditukar dengan tekan lama pada kereta.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	Kereta tema Track, dilihat dari atas. Juga boleh ditukar dengan tekan lama pada kereta.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Kad yang kemas di atas latar karbon bertekstur dengan cahaya lembut dari bawah (atau kelabu mutiara dalam mod cerah). Kenderaan anda dalam saiz besar dengan meter laju dan dua penyelenggaraan terdekat, peta dengan pemain muzik dan cuaca terapung di atasnya, dan bar aplikasi berbentuk pil.
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	RPM di sebelah meter laju
@@ -2019,8 +2019,8 @@ Botones del mapa	Butang peta
 Ajustes de {}	Tetapan {}
 Pantalla	Paparan
 Tu carro	Kereta anda
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma 5 USD, atau 8 USD untuk dua tema. Semua ciri CarLinkrOS kekal percuma.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma. Semua ciri CarLinkrOS kekal percuma.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline dan Metro percuma. Yang lain dibuka dengan derma 5 USD, atau 8 USD untuk dua tema. Semua ciri CarLinkrOS kekal percuma.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline dan Metro percuma. Yang lain dibuka dengan derma. Semua ciri CarLinkrOS kekal percuma.
 Quitar	Buang
 Ver más	Lagi
 Vista del mapa	Paparan peta
@@ -2076,7 +2076,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefon dalam landskap: apl yang hanya berfungsi dalam potret mungkin kelihatan pelik
 Celular como estaba	Telefon seperti tadi
 Sin celular	Tiada telefon
-Fondo de Mirage Glass	Kertas dinding Mirage Glass
+Fondo de Frost	Kertas dinding Frost
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Ia kelihatan di sebalik kaca. Pilih yang disertakan atau imej anda sendiri.
 Líquido	Cecair
 Boreal	Boreal
@@ -2100,7 +2100,7 @@ Con {} la ventana muestra el mapa o tu celular	Dalam {} tetingkap menunjukkan pe
 Máx	Maks
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Kad kaca di atas kertas dinding pilihan anda (9 disertakan atau imej anda sendiri). Tetingkap telefon StradaOS Link berada di satu sisi dan, tanpa telefon, menunjukkan peta langsung. Masa, cuaca, meter kelajuan dalam tiga gaya dan pemain dengan kulit album di sebalik kaca. Tekan lama ruang kosong pada kertas dinding untuk menukarnya.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibeli sekali sahaja di Google Play. Semua ciri CarLinkrOS kekal percuma.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline dan Metro percuma. Yang lain dibeli sekali sahaja di Google Play. Semua ciri CarLinkrOS kekal percuma.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS adalah percuma. Muat turun hanya dari Google Play, GitHub atau laman web kami
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	Sumber rasmi CarLinkrOS hanyalah Google Play, GitHub (github.com/lordnordic-debug/StradaOS) dan laman web kami. Ini CarLinkrOS di Google Play:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	Jika anda suka CarLinkrOS, beri bintang di GitHub.
@@ -2329,7 +2329,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	Tidak, selagi anda melebihinya
 A los 30 s	Selepas 30 s
 Al minuto	Selepas 1 minit
-Cobalto con tu color de acento	Cobalto dengan warna aksen anda
+Metro con tu color de acento	Metro dengan warna aksen anda
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	Cahaya, kaca kad dan bar mengambil warna ini menggantikan biru
 Sonido del saludo	Bunyi ucapan
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Jika ucapan tidak berbunyi, cuba «Seperti navigasi» dan ketik «Lihat sambutan»

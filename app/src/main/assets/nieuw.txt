@@ -1,0 +1,23 @@
+[](#lang-nl)
+# CarLinkrOS 1.3.0
+
+- **Kilometerteller:** telt altijd door, ook als CarPlay of een andere app open staat.
+- **Verdergaan waar je was:** na het starten opent je laatste app weer vanzelf.
+- **Thema's:** nieuwe namen, en je kenteken staat nu ook in Orbit.
+- **Grootte van de menu's:** kies zelf hoe groot de instellingen en menu's zijn.
+- **Dag en nacht:** schakelt om bij zonsopkomst en zonsondergang, ook zonder internet.
+- **Waarschuwingen:** lage accuspanning en gladheid (als je scherm die gegevens doorgeeft) en een herinnering om banden te wisselen.
+- **Hulp van CarLinkr:** diagnose via WhatsApp, tips voor accessoires en berichten van CarLinkr.
+- **Instellingen kopiëren:** zet je instellingen via USB over naar een andere auto, zonder kenteken en kilometerstand.
+
+[](#lang-en)
+# CarLinkrOS 1.3.0
+
+- **Odometer:** always keeps counting, also while CarPlay or another app is open.
+- **Pick up where you left off:** your last app reopens after starting the car.
+- **Themes:** new names, and your licence plate now also shows in Orbit.
+- **Menu size:** choose how large the settings and menus are.
+- **Day and night:** switches at sunrise and sunset, also without internet.
+- **Warnings:** low battery and ice (if your screen provides the data) and a tyre change reminder.
+- **Help from CarLinkr:** diagnostics via WhatsApp, accessory tips and messages from CarLinkr.
+- **Copy settings:** move your settings to another car via USB, without the plate and mileage.

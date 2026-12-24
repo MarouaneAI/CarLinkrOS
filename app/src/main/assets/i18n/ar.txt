@@ -1108,7 +1108,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	خريطة شبه كاملة: عداد السرعة أسفل اليمين ولوحة الاتصال مطوية والموسيقى بعرض الشاشة وشريط مضغوط
 Cada tema se adapta solo a la orientación de la pantalla.	يتكيف كل مظهر تلقائيًا مع اتجاه الشاشة.
 Tema premium	سمة مميزة
-Aurora en uso	Aurora قيد الاستخدام
+Skyline en uso	Skyline قيد الاستخدام
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	السمة ترتب الشاشة الرئيسية. تُستخدم البطاقات والشريط وعداد السرعة هنا مجددًا عند إزالتها من التخصيص.
 Tema premium quitado	تمت إزالة السمة المميزة
 Premium	مميز
@@ -1118,7 +1118,7 @@ Quitar el tema premium	إزالة السمة المميزة
 Aplicar	تطبيق
 Versión de prueba: se puede aplicar sin código.	نسخة تجريبية: يمكن تطبيقها دون رمز.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	قريبًا مع تبرع. تبقى كل الميزات مجانية.
-Cobalto	كوبالت
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	أزرق ليلي في ثلاثة أعمدة: تتلاشى الخريطة حتى مشغّل الموسيقى ذي الغلاف الدائري، وتعرض مركبتك عداد السرعة في الأعلى وصورتها في الوسط والصيانة في الأسفل. درجة الحرارة فوق الخريطة.
 Gratis	مجاني
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	مجاني للجميع. ستُفتح السمات المميزة القادمة بتبرع.
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	الوقت في CarLinkrOS: {}
 # Bloque 16 (2.25): tema premium Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	خلفية فحمية (أو لؤلؤية في الوضع الفاتح) مع شعاع ضوء قطري. على اليسار عدّاد السرعة وسيارة من الأعلى تُشعل مصابيحها الأمامية ليلاً؛ في الوسط الخريطة مندمجة مع الخلفية؛ وعلى اليمين الطقس بالساعة وصياناتك القادمة، مع المشغّل وشريط التطبيقات في الأسفل.
 Color del carro	لون السيارة
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	سيارة سمة Faro، من الأعلى. يمكنك تغييرها أيضًا بالضغط المطوّل على السيارة.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	سيارة سمة Route، من الأعلى. يمكنك تغييرها أيضًا بالضغط المطوّل على السيارة.
 Intensidad del mapa	شدة الخريطة
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	مدى وضوح الخريطة فوق الخلفية. «تلقائي» يجعلها أقوى على الشاشات البسيطة لأجهزة راديو السيارات وأنعم على الشاشات الراقية. ارفعها إذا لم تكن واضحة تحت الشمس.
 Baja	منخفضة
@@ -1850,7 +1850,7 @@ Rojo carrera	أحمر سباق
 Azul ártico	أزرق قطبي
 Beige moderno	بيج عصري
 Próximo mantenimiento	الصيانة التالية
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	سيارة سمة Carbono من الأعلى. يمكنك تغييرها أيضاً بضغطة طويلة على السيارة.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	سيارة سمة Track من الأعلى. يمكنك تغييرها أيضاً بضغطة طويلة على السيارة.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	بطاقات أنيقة على خلفية كربونية بملمس خفيف وضوء ناعم من الأسفل (أو رمادي لؤلؤي في الوضع الفاتح). مركبتك بحجم كبير مع عداد السرعة وأقرب صيانتين، والخريطة مع المشغّل والطقس فوقها، وشريط تطبيقات على شكل كبسولة.
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	عدد الدورات بجانب عداد السرعة
@@ -2019,8 +2019,8 @@ Botones del mapa	أزرار الخريطة
 Ajustes de {}	إعدادات {}
 Pantalla	الشاشة
 Tu carro	سيارتك
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع قدره 5 دولارات، أو 8 دولارات لسمتين. تبقى كل ميزات CarLinkrOS مجانية.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع. تبقى كل ميزات CarLinkrOS مجانية.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع قدره 5 دولارات، أو 8 دولارات لسمتين. تبقى كل ميزات CarLinkrOS مجانية.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع. تبقى كل ميزات CarLinkrOS مجانية.
 Quitar	إزالة
 Ver más	المزيد
 Vista del mapa	عرض الخريطة
@@ -2076,7 +2076,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	الهاتف بالوضع الأفقي: التطبيقات التي تعمل بالوضع العمودي فقط قد تبدو غريبة
 Celular como estaba	الهاتف كما كان
 Sin celular	لا يوجد هاتف
-Fondo de Mirage Glass	خلفية Mirage Glass
+Fondo de Frost	خلفية Frost
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	تظهر خلف الزجاج. اختر واحدة مضمّنة أو صورة خاصة بك.
 Líquido	سائل
 Boreal	شفق
@@ -2100,7 +2100,7 @@ Con {} la ventana muestra el mapa o tu celular	في {} تعرض النافذة �
 Máx	العظمى
 Mín	الصغرى
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	بطاقات زجاجية فوق الخلفية التي تختارها (9 مضمّنة أو صورتك الخاصة). نافذة هاتف StradaOS Link على أحد الجانبين، وبدون هاتف تعرض الخريطة المباشرة. الساعة والطقس وعدّاد السرعة بأنماطه الثلاثة والمشغّل مع غلاف الألبوم خلف الزجاج. اضغط مطوّلًا على مساحة فارغة من الخلفية لتغييرها.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	أورورا وكوبالتو مجانيان. أما الباقي فيُشترى مرة واحدة من Google Play. تبقى كل ميزات CarLinkrOS مجانية.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline وMetroو مجانيان. أما الباقي فيُشترى مرة واحدة من Google Play. تبقى كل ميزات CarLinkrOS مجانية.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS مجاني. نزّله فقط من Google Play أو GitHub أو موقعنا
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	المصادر الرسمية الوحيدة لـ CarLinkrOS هي Google Play وGitHub (github.com/lordnordic-debug/StradaOS) وموقعنا. هذا CarLinkrOS على Google Play:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	إذا أعجبك CarLinkrOS، امنحه نجمة على GitHub.
@@ -2329,7 +2329,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	لا، ما دمت فوقها
 A los 30 s	بعد 30 ث
 Al minuto	بعد دقيقة
-Cobalto con tu color de acento	Cobalto بلون التمييز الخاص بك
+Metro con tu color de acento	Metro بلون التمييز الخاص بك
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	يأخذ التوهج وزجاج البطاقات والشريط هذا اللون بدل الأزرق
 Sonido del saludo	صوت التحية
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	إذا لم تُسمع التحية، جرّب «مثل الملاحة» واضغط «مشاهدة الترحيب»

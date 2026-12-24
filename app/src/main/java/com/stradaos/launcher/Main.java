@@ -136,6 +136,9 @@ public class Main extends Activity {
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
      *  esas pantallas deben conservar su tamaño (en un S23 con barra lateral Ajustes quedaba cortado arriba). */
     private float uiS = 1f;
+    /** CarLinkr: schaal van instellingen, menu's en app-lijst in procenten (het beginscherm heeft een vaste indeling). */
+    static final int[] UI_SCALES = {90, 100, 115, 130};
+    private float uiScale() { return Math.max(80, Math.min(140, prefs.getInt("ui_scale", 100))) / 100f; }
     static final int[] SIM_W = {0, 1024, 1280, 1920, 2000, 1280, 768, 1080, 768};
     static final int[] SIM_H = {0, 600, 720, 720, 1200, 480, 1024, 1920, 880};   // 8: tipo Tesla con barra de clima (casi cuadrada)
 
@@ -215,6 +218,7 @@ public class Main extends Activity {
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
         if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
+        if (prefs.contains("car_tag")) prefs.edit().remove("car_tag").apply();   // CarLinkr: het losse labeltje is vervangen door het kenteken
         migrateOrSetup();
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
         testHook(getIntent());
@@ -537,6 +541,8 @@ public class Main extends Activity {
         if (Trial.theme(this) != null) { h.removeCallbacks(trialTick); h.post(trialTick); }   // 2.51
         trialPollNow();   // 2.51: volvió del navegador o del celular con la prueba pedida
         resumed = true;
+        h.removeCallbacks(frontClear);
+        h.postDelayed(frontClear, FRONT_CLEAR);
         front = true;
         if (winHeld) {
             winHeld = false;
@@ -744,6 +750,7 @@ public class Main extends Activity {
     }
 
     private void pauseAll() {
+        h.removeCallbacks(frontClear);
         resumed = false;
         front = false;
         if (videoCard != null) videoCard.onPause();
@@ -1828,7 +1835,7 @@ public class Main extends Activity {
         // con la barra lateral en pantallas que no son tan bajas (p. ej. 1024x600) las tarjetas crecen hasta llenar
         // el alto, en vez de dejar franjas vacías arriba y abajo
         if (sideDock && H / s > dh + 1) dh = H / s;
-        uiS = Math.min(W / 1024f, H / 600f);
+        uiS = Math.min(W / 1024f, H / 600f) * uiScale();
         boardH = dh;
         ox = sideDock && railLeft ? RAIL + 8 : 0;   // la barra lateral, por defecto del lado del reproductor (el del conductor)
         // compacta (2.17, Druids07): más baja que antes (500), con menos espacio arriba y abajo
@@ -1927,7 +1934,7 @@ public class Main extends Activity {
         s = W / 720f;
         float dh = H / s;
         ex = 720 - 1024;   // negativo: lo que va pegado a la derecha se corre hacia adentro
-        uiS = s;
+        uiS = s * uiScale();
         boardH = dh;
         ox = 0;
         float dockH = noDock ? 0 : compactDock ? 88 : 144;
@@ -9351,7 +9358,7 @@ public class Main extends Activity {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding((int) (pad * s), (int) (24 * s), (int) (pad * s), (int) (24 * s));
         sv.addView(col, new FrameLayout.LayoutParams(-1, -2));
-        TextView title = mgTv("Fondo de Mirage Glass", 22, false, true);
+        TextView title = mgTv("Fondo de Frost", 22, false, true);
         col.addView(title, new LinearLayout.LayoutParams(-1, -2));
         TextView sub = mgTv("Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.", 13.5f, true, false);
         multiLine(sub);
@@ -11134,6 +11141,10 @@ public class Main extends Activity {
         clp.leftMargin = (int) (8 * s);
         nameRow.addView(chip, clp);
         if (tag.length() == 0) chip.setVisibility(View.GONE);
+        if (prefs.getString("plate", "").length() > 0) {   // CarLinkr: het kenteken als plaatje
+            chip.setVisibility(View.GONE);
+            nameRow.addView(plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 18), clp);
+        }
         chipTv = chip;
         float btnW = 96;
         place(card, nameRow, p, 14, arCarW - 2 * p - btnW - 6, 26);
@@ -12238,9 +12249,9 @@ public class Main extends Activity {
 
     /** Temas premium (2.42): en cuadrícula, 2 por fila (3 con la vista vertical, que es alta), una miniatura por tema. */
     private void premiumGallery(LinearLayout body, boolean portrait) {
-        TextView note = tv(Canal.PLAY ? "Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis."
-            : Prem.bundle() ? "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis."
-            : "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.", 12, MUTED, false);
+        TextView note = tv(Canal.PLAY ? "Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis."
+            : Prem.bundle() ? "Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis."
+            : "Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.", 12, MUTED, false);
         multiLine(note);
         note.setPadding((int) (6 * s), 0, (int) (6 * s), (int) (10 * s));
         // CarLinkr: alle thema's zijn vrij, dus geen tekst over donaties
@@ -15888,7 +15899,7 @@ public class Main extends Activity {
      * Por defecto «generic»: nada cambia hasta que el usuario elige FYT o Automático.
      */
     private boolean fytOn() {
-        String hw = prefs.getString("hw", "generic");
+        String hw = prefs.getString("hw", "auto");
         return "fyt".equals(hw) || ("auto".equals(hw) && Fyt.detect(this));
     }
 
@@ -15897,9 +15908,9 @@ public class Main extends Activity {
 
     /** Datos del carro de la FYT (batería y temperatura exterior): solo con la opción activada. */
     private void startFyt() {
-        if (fyt != null || !fytOn() || !prefs.getBoolean("fyt_data", false)) return;
+        if (fyt != null || !fytOn()) return;   // CarLinkr: altijd verbinden (accu- en ijswaarschuwing); tonen is een aparte keuze
         try {
-            fyt = new Fyt(this, new Fyt.Listener() { public void onCarData() { updateCarData(); } });
+            fyt = new Fyt(this, new Fyt.Listener() { public void onCarData() { updateCarData(); carWarnings(); } });
             fyt.start();
         } catch (Throwable e) { Guard.log("FYT: " + e); fyt = null; }
     }
@@ -15923,7 +15934,7 @@ public class Main extends Activity {
 
     /** all = true: todo lo que llegó, aunque no se muestre en el inicio (para Ajustes). */
     private String carDataText(boolean all) {
-        if (fyt == null) return "";
+        if (fyt == null || (!all && !prefs.getBoolean("fyt_data", false))) return "";
         StringBuilder b = new StringBuilder();
         if (fyt.hasVolt() && (all || prefs.getBoolean("fyt_volt", false)))
             b.append(String.format(java.util.Locale.getDefault(), "%.1f V", fyt.voltDeci / 10f));
@@ -16145,9 +16156,14 @@ public class Main extends Activity {
         return new int[]{((rise % 1440) + 1440) % 1440, ((set % 1440) + 1440) % 1440};
     }
 
+    /** CarLinkr: zonsopkomst/-ondergang is de standaard, tenzij iemand zelf vaste uren of helderheid heeft gekozen. */
+    private boolean sunOn() {
+        return prefs.getBoolean("auto_sun", !prefs.contains("dark_start") && !prefs.contains("dark_end") && !prefs.getBoolean("auto_bright", false));
+    }
+
     /** Amanecer y atardecer de hoy si el modo automático los usa y ya hay ubicación; si no, null (horas fijas). */
     private int[] sunToday() {
-        if (!prefs.getBoolean("auto_sun", false) || Double.isNaN(sunLat)) return null;
+        if (!sunOn() || Double.isNaN(sunLat)) return null;
         return sunTimes(sunLat, sunLon, Calendar.getInstance());
     }
 
@@ -16211,8 +16227,14 @@ public class Main extends Activity {
         int l = fytLights();   // FYT: las luces del carro (car_mode); las demás pantallas, el modo oscuro de Android
         if (l >= 0) return l == 1;
         try {
-            return (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+            boolean night = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                     == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+            if (night) {
+                if (!prefs.getBoolean("sys_night_seen", false)) prefs.edit().putBoolean("sys_night_seen", true).apply();
+                return true;
+            }
+            // CarLinkr: dit scherm gaf nog nooit een nachtsignaal: dan bepaalt de zon (GPS, zonder internet) het
+            return !prefs.getBoolean("sys_night_seen", false) && darkHours();
         } catch (Throwable e) { return false; }
     }
 
@@ -16689,6 +16711,16 @@ public class Main extends Activity {
     }
 
     private void catStyle(LinearLayout body) {
+        LinearLayout sc = section(body, "Tamaño");
+        int sci = 1;
+        for (int i = 0; i < UI_SCALES.length; i++) if (UI_SCALES[i] == prefs.getInt("ui_scale", 100)) sci = i;
+        segmented(sc, "Tamaño de los menús", "Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps",
+            new String[]{"90 %", "100 %", "115 %", "130 %"}, sci, new IntCb() { public void on(int i) {
+                prefs.edit().putInt("ui_scale", UI_SCALES[i]).apply(); rebuild(); showSettings(settingsCat);
+            }});
+        segmented(sc, "Tamaño de la letra", "Para leer mejor de lejos o que quepa más", new String[]{"S", "M", "L", "XL"}, prefs.getInt("font_size", 1), new IntCb() { public void on(int i) {
+            prefs.edit().putInt("font_size", i).apply(); rebuild(); showSettings(settingsCat);
+        }});
         secThemeOwn(body);   // 2.42: lo propio del tema premium puesto (antes en Pantalla de inicio)
         TextView intro = tv("Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.", 13, MUTED, false);
         multiLine(intro);
@@ -17030,8 +17062,6 @@ public class Main extends Activity {
         LinearLayout c = section(body, "Datos");
         row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
         row(c, "Nombre del vehículo", Rdw.hasData(prefs) ? I18n.t("Lo rellena la RDW; lo puedes cambiar") : null, prefs.getString("car_name", I18n.t("Mi vehículo")), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
-        if (prefs.getString("car_tag", "").trim().length() > 0 && prefs.getString("plate", "").length() == 0)
-            row(c, "Etiqueta", "Versión o placa. Déjala vacía para ocultarla", prefs.getString("car_tag", ""), edit("car_tag", "Etiqueta (vacío para ocultarla)", ""));
         plateSection(body);
         LinearLayout f = section(body, "Foto");
         row(f, "Foto del vehículo", "Se usa tal cual; si quieres, le puedes quitar el fondo", CarPhoto.load(this) != null ? "Configurada" : "Sin foto",
@@ -17088,7 +17118,7 @@ public class Main extends Activity {
         String detTxt = det ? I18n.t("Detectada:") + " FYT" + (Fyt.platform().length() > 0 ? " · " + Fyt.platform() : "")
                 : I18n.t("No se detectó una marca con funciones propias");
         segmented(eq, "Marca de la pantalla", detTxt, new String[]{"Auto", "Genérica", "FYT"},
-            Math.max(0, java.util.Arrays.asList(hws).indexOf(prefs.getString("hw", "generic"))), new IntCb() { public void on(int i) {
+            Math.max(0, java.util.Arrays.asList(hws).indexOf(prefs.getString("hw", "auto"))), new IntCb() { public void on(int i) {
                 prefs.edit().putString("hw", hws[i]).apply();
                 stopFyt(); startFyt();
                 applyThemeNow(); applyAccent(); rebuild(); showSettings(settingsCat);   // «Sistema» pasa a seguir (o no) las luces
@@ -17097,7 +17127,7 @@ public class Main extends Activity {
             toggle(eq, "Datos del carro", "Elige qué datos del carro se ven arriba, junto al Wi-Fi",
                 prefs.getBoolean("fyt_data", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("fyt_data", i == 1).apply();
-                    if (i == 1) startFyt(); else stopFyt();
+                    startFyt();
                     rebuild(); showSettings(settingsCat);
                 }});
             if (prefs.getBoolean("fyt_data", false)) {
@@ -17110,6 +17140,10 @@ public class Main extends Activity {
                         prefs.edit().putBoolean("fyt_temp", i == 1).apply(); updateCarData(); showSettings(settingsCat);
                     }});
             }
+            toggle(eq, "Aviso de batería baja", "Avisa si la batería se queda por debajo de 11,8 V",
+                prefs.getBoolean("warn_volt", true), new IntCb() { public void on(int i) { prefs.edit().putBoolean("warn_volt", i == 1).apply(); } });
+            toggle(eq, "Aviso de hielo", "Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN",
+                prefs.getBoolean("warn_ice", true), new IntCb() { public void on(int i) { prefs.edit().putBoolean("warn_ice", i == 1).apply(); } });
             if (fyt != null) {
                 String now = carDataText(true);
                 row(eq, "Lectura actual", I18n.t("Servicio com.syu.ms:") + " " + I18n.t(fyt.state)
@@ -17157,6 +17191,8 @@ public class Main extends Activity {
         }
         addIcon(o, 0, "oil_barrel");
         maintSection(body);
+        toggle(section(body, "Neumáticos"), "Cambio de neumáticos", "Un aviso en octubre para los de invierno y en abril para los de verano",
+            prefs.getBoolean("tyre_on", false), new IntCb() { public void on(int i) { prefs.edit().putBoolean("tyre_on", i == 1).apply(); } });
         LinearLayout h = section(body, "En el inicio");
         if (carSpeed) {
             toggle(h, "Mantenimiento en el inicio", "Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes",
@@ -17207,7 +17243,7 @@ public class Main extends Activity {
                 applyThemeNow(); applyAccent(); rebuild(); showSettings(settingsCat);
             }});
         if ("auto".equals(t)) {
-            final boolean sunOn = prefs.getBoolean("auto_sun", false);
+            final boolean sunOn = sunOn();
             final boolean brOn = prefs.getBoolean("auto_bright", false);
             choice(c, "Horario", "Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces",
                 new String[]{"Horas fijas", "Amanecer y atardecer", "Brillo de la pantalla"},
@@ -17294,7 +17330,7 @@ public class Main extends Activity {
         r.addView(dots);
         // 2.50 (#130): Cobalto también puede tomar el color de acento (apagado = el azul cobalto de siempre)
         if (Prem.cob())
-            toggle(a, "Cobalto con tu color de acento", "El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul",
+            toggle(a, "Metro con tu color de acento", "El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul",
                 prefs.getBoolean("cobalto_accent", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("cobalto_accent", i == 1).apply(); applyAccent(); rebuild(); showSettings(settingsCat);
                 }});
@@ -17547,7 +17583,7 @@ public class Main extends Activity {
         if (Carbono.ID.equals(pid)) {
             final String[] ccols = Carbono.CAR_COLORS;
             int cci = Math.max(0, java.util.Arrays.asList(ccols).indexOf(Carbono.car(prefs.getString("carb_car", "silver"))));
-            choice(pn, "Color del carro", "El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.", Carbono.CAR_NAMES, cci, new IntCb() { public void on(int i) {
+            choice(pn, "Color del carro", "El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.", Carbono.CAR_NAMES, cci, new IntCb() { public void on(int i) {
                 prefs.edit().putString("carb_car", ccols[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
         }
@@ -17555,7 +17591,7 @@ public class Main extends Activity {
             if (Faro.ID.equals(pid)) {
             final String[] cols = Faro.CAR_COLORS;
             int ci = Math.max(0, java.util.Arrays.asList(cols).indexOf(Faro.car(prefs.getString("faro_car", "silver"))));
-            choice(pn, "Color del carro", "El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.", Faro.CAR_NAMES, ci, new IntCb() { public void on(int i) {
+            choice(pn, "Color del carro", "El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.", Faro.CAR_NAMES, ci, new IntCb() { public void on(int i) {
                 prefs.edit().putString("faro_car", cols[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
             }
@@ -17816,7 +17852,7 @@ public class Main extends Activity {
                 applyThemeNow(); applyAccent(); rebuild(); showSettings(settingsCat);
             }});
         if ("auto".equals(mapMode) && !"auto".equals(prefs.getString("theme", "dark"))
-                && !prefs.getBoolean("auto_bright", false) && !prefs.getBoolean("auto_sun", false)) {
+                && !prefs.getBoolean("auto_bright", false) && !sunOn()) {
             // el horario es el mismo de Apariencia → Tema; aquí se puede cambiar sin pasar la interfaz a Auto
             row(m, "Mapa oscuro desde", null, fmtMinutes(prefs.getInt("dark_start", 18 * 60)), new Runnable() { public void run() {
                 askDarkTime("dark_start", 18 * 60, "Mapa oscuro desde");
@@ -18539,6 +18575,11 @@ public class Main extends Activity {
                     if (i == 1 && !NotifArt.running) askGuardAccess(); else showSettings(settingsCat);
                 }});
         }
+        toggle(hm, "Continuar con la última app", "Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación",
+            prefs.getBoolean("resume_app", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("resume_app", i == 1).apply();
+            }});
+        dimLast(hm, prefs.getString("boot_app", "").length() > 0 ? I18n.t("No se usa: elegiste una app para abrir al encender") : null);
         // 2.21 (rvilonen-spec, #15): abrir una app al encender (la radio, para que empiece a sonar) y volver al inicio
         String bootApp = prefs.getString("boot_app", "");
         row(hm, "Abrir una app al encender", "CarLinkrOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio",
@@ -18772,6 +18813,17 @@ public class Main extends Activity {
             .show();
     }
 
+    /** otherCar: alleen de instellingen, niet wat bij die ene auto of klant hoort (Backup.CAR). */
+    private void restoreNow(String json, boolean otherCar) {
+        String err = Backup.apply(Main.this, json, otherCar);
+        if (err != null) {
+            new TB(Main.this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();
+            return;
+        }
+        reloadAll();
+        toast("Copia restaurada");
+    }
+
     private void confirmRestore(final String json) {
         Backup.Info i = json == null ? null : Backup.peek(json);
         if (i == null) {
@@ -18783,19 +18835,13 @@ public class Main extends Activity {
         String msg = I18n.t("Copia del") + " " + when + "  ·  CarLinkrOS " + i.version
             + (i.device.length() > 0 ? "\n" + I18n.t("Pantalla:") + " " + i.device : "")
             + "\n" + I18n.t("Ajustes guardados:") + " " + i.settings + (i.photo ? "  ·  " + I18n.t("con la foto del vehículo") : "")
-            + "\n\n" + I18n.t("Se reemplaza toda la configuración actual de CarLinkrOS por la de la copia.");
+            + "\n\n" + I18n.t("Se reemplaza toda la configuración actual de CarLinkrOS por la de la copia.")
+            + "\n\n" + I18n.t("¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.");
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("¿Restaurar esta copia?"))
             .setMessage(msg)
-            .setPositiveButton(I18n.t("Restaurar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                String err = Backup.apply(Main.this, json);
-                if (err != null) {
-                    new TB(Main.this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();
-                    return;
-                }
-                reloadAll();
-                toast("Copia restaurada");
-            }})
+            .setPositiveButton(I18n.t("Restaurar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { restoreNow(json, false); } })
+            .setNeutralButton(I18n.t("Otro carro: solo ajustes"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { restoreNow(json, true); } })
             .setNegativeButton(I18n.t("Cancelar"), null)
             .show();
     }
@@ -18894,8 +18940,10 @@ public class Main extends Activity {
     private void maybeBootApp() {
         if (bootAppDone) return;
         bootAppDone = true;
+        boolean first = newBoot();
         if (SystemClock.elapsedRealtime() > 4 * 60000L) return;
         runBootApp(2000);
+        if (first) resumeLastApp(2500);
     }
 
     /**
@@ -18945,9 +18993,61 @@ public class Main extends Activity {
         if (resumed || hasWindowFocus()) {
             if (welcomeOn() && prefs.getBoolean("welcome_wake", true)) showWelcome(-1);
             runBootApp(1500);
+            resumeLastApp(1500);
         } else if (n < 10) {
             h.postDelayed(new Runnable() { public void run() { wakeTry(n + 1); } }, 1000);
         }
+    }
+
+    // ───────────────────────── CarLinkr: verdergaan met de laatste app ─────────────────────────
+
+    /** Staat het startscherm zo lang zonder onderbreking vooraan, dan was de app erna niet meer in gebruik. */
+    private static final long FRONT_CLEAR = 60000L;
+    private final Runnable frontClear = new Runnable() { public void run() {
+        if (resumed && prefs.contains("front_app")) prefs.edit().remove("front_app").apply();
+    }};
+
+    /** Onthoudt de app die vanuit CarLinkrOS geopend is (geen instellingen, winkel, telefoon, bestanden, spellen of video). */
+    private void noteFront(Intent i) {
+        try {
+            if (i == null || !Intent.ACTION_MAIN.equals(i.getAction()) || i.getComponent() == null) return;
+            String p = i.getComponent().getPackageName();
+            if (p.equals(getPackageName())) return;
+            boolean ok = !(p.contains("settings") || p.contains("packageinstaller") || p.contains("dialer") || p.contains("documentsui")
+                || p.contains("filemanager") || p.contains("camera") || p.contains("gallery") || p.equals("com.android.vending"));
+            if (ok && SDK >= 26) {
+                int cat = getPackageManager().getApplicationInfo(p, 0).category;
+                ok = cat != android.content.pm.ApplicationInfo.CATEGORY_GAME && cat != android.content.pm.ApplicationInfo.CATEGORY_VIDEO
+                    && cat != android.content.pm.ApplicationInfo.CATEGORY_IMAGE;
+            }
+            if (ok) prefs.edit().putString("front_app", i.getComponent().flattenToString()).apply();
+            else prefs.edit().remove("front_app").apply();
+        } catch (Throwable ignored) { }
+    }
+
+    /** Eerste keer sinds het scherm is opgestart? (het proces kan in dezelfde rit opnieuw starten; vóór Android 7 niet te zien) */
+    private boolean newBoot() {
+        if (SDK < 24) return true;
+        try {
+            int n = android.provider.Settings.Global.getInt(getContentResolver(), android.provider.Settings.Global.BOOT_COUNT, -1);
+            if (n < 0) return true;
+            if (prefs.getInt("boot_seen", -1) == n) return false;
+            prefs.edit().putInt("boot_seen", n).apply();
+        } catch (Throwable ignored) { }
+        return true;
+    }
+
+    /** Opent de app die vooraan stond toen de auto uitging. Een vaste «app bij opstarten» gaat voor. */
+    private void resumeLastApp(long delay) {
+        final String comp = prefs.getString("front_app", "");
+        if (comp.length() == 0 || !prefs.getBoolean("resume_app", true) || !prefs.getBoolean("setup_done", false)
+            || prefs.getString("boot_app", "").length() > 0) return;
+        if (welcome != null) delay = Math.max(delay, welcome.remaining() + 400);
+        h.postDelayed(new Runnable() { public void run() {
+            if (isFinishing() || !hasWindowFocus() || settingsView != null || drawer != null) return;
+            ComponentName cn = ComponentName.unflattenFromString(comp);
+            if (cn != null) launchComponent(cn);
+        }}, delay);
     }
 
     private void runBootApp(long delay) {
@@ -19098,6 +19198,7 @@ public class Main extends Activity {
                     + " " + android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(last)));
             row(c, "Buscar actualizaciones", sub, updBusy ? "…" : null, new Runnable() { public void run() { checkUpdates(true); } });
         }
+        row(c, "Novedades de esta versión", null, null, new Runnable() { public void run() { whatsNew(); } });
         row(c, "Android de la pantalla", "Real: " + androidName(SDK) + " · ver qué funciona aquí", android.os.Build.VERSION.RELEASE + " (API " + SDK + ")", new Runnable() { public void run() { showCompat(); } });
         row(c, "Registro de fallos", "Cierres inesperados o bloqueos de CarLinkrOS en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
             new Runnable() { public void run() { showGuardLog(); } });
@@ -19130,6 +19231,7 @@ public class Main extends Activity {
         if (!homeAsked && prefs.getBoolean("setup_done", false) && !prefs.getBoolean("home_never", false) && askDefaultHome(null)) return;
         if (oilAlert()) return;
         if (maintAlert()) return;
+        if (clPrompts()) return;
         // CarLinkr: één keer per dag zoeken naar een nieuwe versie op GitHub (geen «¿Disfrutando…?»-venster)
         if (!UPDATES_OFF && !Canal.PLAY && System.currentTimeMillis() - prefs.getLong("upd_last", 0) > 24 * 3600000L) checkUpdates(false);
     }
@@ -19320,8 +19422,229 @@ public class Main extends Activity {
     static final String CL_PHONE = "+31 6 82 66 22 53", CL_WA = "31682662253", CL_MAIL = "info@carlinkr.nl", CL_SITE = "carlinkr.nl";
     static final int CL_WARRANTY_MONTHS = 24;
 
+    static final String CL_REVIEW = "https://g.page/r/CbSBCbbGGefSECE/review";
+    static final long REVIEW_AFTER = 30 * 86400000L;
+
+    /** Losse berichten van CarLinkr, hooguit één tegelijk en nooit tijdens het rijden. true = er staat er nu een open. */
+    private boolean clPrompts() {
+        if (!prefs.getBoolean("setup_done", false) || lastKmh > 5) return false;
+        return whatsNewOnce() || clMessage() || tyreAlert() || reviewOnce();
+    }
+
+    /** Na een update één keer «Wat is er nieuw». Bij een nieuwe installatie niet: daar is alles nieuw. */
+    private boolean whatsNewOnce() {
+        String cur = Updates.currentVersion(this), seen = prefs.getString("seen_version", "");
+        if (cur.equals(seen)) return false;
+        boolean upgrade = seen.length() > 0;
+        if (!upgrade) try {
+            android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            upgrade = pi.lastUpdateTime - pi.firstInstallTime > 60000;
+        } catch (Throwable ignored) { }
+        prefs.edit().putString("seen_version", cur).apply();
+        return upgrade && whatsNew();
+    }
+
+    private boolean whatsNew() {
+        try {
+            String t = Updates.plain(Updates.localNotes(new String(Backup.readAll(getAssets().open("nieuw.txt")), "UTF-8")));
+            if (t.length() == 0) return false;
+            TextView v = tv(t, 14, TEXT, false);
+            v.setSingleLine(false);
+            v.setPadding((int) (20 * s), (int) (8 * s), (int) (20 * s), (int) (8 * s));
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.addView(v);
+            new TB(this, dlg()).raw().setTitle(I18n.t("Novedades de esta versión")).setView(sv).setPositiveButton("OK", null).show();
+            return true;
+        } catch (Throwable e) { return false; }
+    }
+
+    /** Bericht van CarLinkr uit update.json (zie Updates.fetchMessage), of null als er geen (geldig) bericht is. */
+    private org.json.JSONObject clMsg() {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(prefs.getString("cl_msg", ""));
+            String until = o.optString("until", "");
+            if (until.length() > 0 && new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new Date()).compareTo(until) > 0) return null;
+            return clMsgText(o).length() > 0 ? o : null;
+        } catch (Throwable e) { return null; }
+    }
+
+    private static String clMsgText(org.json.JSONObject o) {
+        String nl = o.optString("nl", ""), en = o.optString("en", "");
+        return "nl".equals(I18n.lang) || en.length() == 0 ? nl : en;
+    }
+
+    private boolean clMessage() {
+        org.json.JSONObject o = clMsg();
+        if (o == null || o.optString("id").equals(prefs.getString("cl_msg_seen", ""))) return false;
+        prefs.edit().putString("cl_msg_seen", o.optString("id")).apply();
+        showClMsg(o);
+        return true;
+    }
+
+    private void showClMsg(org.json.JSONObject o) {
+        String url = o.optString("url", "");
+        if (url.length() > 0) linkDialog(I18n.t("Mensaje de CarLinkr"), clMsgText(o), url);
+        else new TB(this, dlg()).raw().setTitle(I18n.t("Mensaje de CarLinkr")).setMessage(clMsgText(o)).setPositiveButton("OK", null).show();
+    }
+
+    /** Banden wisselen: oktober/november naar winter, april/mei naar zomer. Eén keer per seizoen. */
+    private boolean tyreAlert() {
+        if (!prefs.getBoolean("tyre_on", false)) return false;
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        int mo = c.get(java.util.Calendar.MONTH);
+        final boolean winter = mo == java.util.Calendar.OCTOBER || mo == java.util.Calendar.NOVEMBER;
+        if (!winter && mo != java.util.Calendar.APRIL && mo != java.util.Calendar.MAY) return false;
+        final String season = (winter ? "w" : "z") + c.get(java.util.Calendar.YEAR);
+        if (season.equals(prefs.getString("tyre_done", "")) || System.currentTimeMillis() < prefs.getLong("tyre_snooze", 0)) return false;
+        // meteen een week uitstellen: ook als het venster zonder keuze dichtgaat, komt het niet elke rit terug
+        prefs.edit().putLong("tyre_snooze", System.currentTimeMillis() + 7 * 86400000L).apply();
+        new TB(this, dlg())
+            .setTitle(I18n.t(winter ? "Hora de los neumáticos de invierno" : "Hora de los neumáticos de verano"))
+            .setMessage(I18n.t(winter ? "Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?" : "Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?"))
+            .setPositiveButton("Ya lo hice", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { prefs.edit().putString("tyre_done", season).apply(); } })
+            .setNegativeButton("Recordar más tarde", null)
+            .show();
+        return true;
+    }
+
+    /** Eén keer, 30 dagen na de inbouw (of na het eerste gebruik), vragen om een Google-recensie. */
+    private boolean reviewOnce() {
+        if (prefs.getBoolean("cl_review_asked", false)) return false;
+        long now = System.currentTimeMillis();
+        if (now < 1767225600000L) return false;   // vóór 2026: de klok van het scherm staat nog niet goed
+        if (!prefs.contains("cl_first")) prefs.edit().putLong("cl_first", now).apply();
+        long from = prefs.getLong("cl_installed", 0);
+        if (from == 0) from = prefs.getLong("cl_first", now);
+        if (now - from < REVIEW_AFTER) return false;
+        prefs.edit().putBoolean("cl_review_asked", true).apply();
+        reviewDialog();
+        return true;
+    }
+
+    private void reviewDialog() {
+        linkDialog(I18n.t("¿Contento con tu pantalla?"), I18n.t("Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto."), CL_REVIEW);
+    }
+
+    private void waDialog(String title, String sub, String msg) {
+        linkDialog(title, I18n.t(sub), "https://wa.me/" + CL_WA + "?text=" + Uri.encode(msg), CL_PHONE);
+    }
+
+    private static final String[] TIPS = {"Cámara de reversa", "Cámara de tablero (dashcam)", "Sensores de parqueo", "Radio digital (DAB+)",
+        "Cargador inalámbrico para el celular", "Adaptador OBD-II (datos del motor)"};
+    private static final String[] TIP_WHY = {"Ves en la pantalla lo que hay detrás apenas pones la reversa", "Graba el camino: útil si hay un accidente",
+        "Avisa con sonido cuando te acercas a algo", "Más emisoras y mejor sonido que en FM", "Carga sin cables mientras usas CarPlay o Android Auto",
+        "Temperatura, códigos de falla y más, en CarLinkrOS"};
+
+    private void tipsDialog() {
+        String[] items = new String[TIPS.length];
+        for (int i = 0; i < TIPS.length; i++) items[i] = I18n.t(TIPS[i]) + "\n" + I18n.t(TIP_WHY[i]);
+        new TB(this, dlg()).raw().wide()
+            .setTitle(I18n.t("Accesorios para tu carro"))
+            .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                waDialog(TIPS[w], "Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.",
+                    I18n.t("Hola CarLinkr, quiero saber más sobre:") + " " + I18n.t(TIPS[w]) + "\n\n" + techInfo());
+            }})
+            .setNegativeButton(I18n.t("Cerrar"), null)
+            .show();
+    }
+
+    // ───────────────────────── CarLinkr: diagnose ─────────────────────────
+
+    private boolean gpsEnabled() { try { return lm.isProviderEnabled(LocationManager.GPS_PROVIDER); } catch (Throwable e) { return false; } }
+    private boolean gpsFixNow() { return lastFix > 0 && SystemClock.elapsedRealtime() - lastFix < 60000; }
+
+    private static void diagLine(StringBuilder b, boolean ok, String name, String val) {
+        b.append(ok ? "✓  " : "✗  ").append(I18n.t(name)).append(":  ").append(I18n.t(val)).append("\n");
+    }
+
+    /** Wat werkt er op dit scherm? Met een QR om het via WhatsApp naar CarLinkr te sturen. */
+    private void diagDialog() {
+        boolean fd = Fyt.detect(this), f = fyt != null;
+        StringBuilder b = new StringBuilder();
+        b.append("CarLinkrOS ").append(Updates.currentVersion(this)).append("  ·  Android ").append(android.os.Build.VERSION.RELEASE).append(" (API ").append(SDK).append(")\n")
+         .append((android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim()).append("  ·  ").append(screenPx()).append("\n\n");
+        diagLine(b, fd, "Plataforma", fd ? ("FYT " + Fyt.platform()).trim() : "Genérica");
+        diagLine(b, gpsEnabled() && gpsFixNow(), "GPS", !gpsEnabled() ? "apagado" : gpsFixNow() ? "con señal" : "sin señal todavía");
+        diagLine(b, Rdw.online(this), "Internet", Rdw.online(this) ? "conectado" : "sin conexión");
+        diagLine(b, Obd.status == Obd.LIVE, "Adaptador OBD-II", !obdOn() ? "no configurado" : Obd.status == Obd.LIVE ? "conectado" : "sin conexión");
+        diagLine(b, f && fyt.canType > 0, "Caja CAN", f && fyt.canType > 0 ? "" + fyt.canType : f && fyt.canType == 0 ? "sin caja CAN" : "no disponible en esta pantalla");
+        diagLine(b, f && fyt.hasVolt(), "Tensión de la batería", f && fyt.hasVolt() ? fyt.voltDeci / 10f + " V" : "no disponible en esta pantalla");
+        diagLine(b, f && fyt.hasTemp(), "Temperatura exterior", f && fyt.hasTemp() ? fyt.tempDeci / 10f + " °C" : "no disponible en esta pantalla");
+        diagLine(b, prefs.contains("odo_base_km"), "Kilometraje", prefs.contains("odo_base_km") ? "≈ " + fmtDist(odoKm()) : "no configurado");
+        diagLine(b, isDefaultHome(), "Pantalla de inicio predeterminada", isDefaultHome() ? "Sí" : "No");
+        diagLine(b, Guard.read(this) == null, "Registro de fallos", Guard.read(this) == null ? "Sin fallos" : "hay fallos guardados");
+        TextView v = tv(b.toString().trim(), 15, TEXT, false);
+        v.setSingleLine(false);
+        v.setPadding((int) (20 * s), (int) (8 * s), (int) (20 * s), (int) (8 * s));
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(v);
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Diagnóstico"))
+            .setView(sv)
+            .setPositiveButton(I18n.t("Enviar por WhatsApp"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                waDialog("Enviar diagnóstico", "Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.", diagText());
+            }})
+            .setNegativeButton(I18n.t("Cerrar"), null)
+            .show();
+    }
+
+    private String screenPx() {
+        android.util.DisplayMetrics d = getResources().getDisplayMetrics();
+        return d.widthPixels + "x" + d.heightPixels;
+    }
+
+    /** Kort en zonder accenten: hoe korter de tekst, hoe makkelijker de QR te scannen is. Voor CarLinkr, dus in het Nederlands. */
+    private String diagText() {
+        boolean fd = Fyt.detect(this);
+        StringBuilder b = new StringBuilder("Diagnose CarLinkrOS ").append(Updates.currentVersion(this));
+        b.append(", Android ").append(android.os.Build.VERSION.RELEASE).append(", ").append((android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim())
+         .append(", ").append(android.os.Build.HARDWARE).append(", ").append(screenPx());
+        b.append(", ").append(fd ? "FYT " + Fyt.platform() : "geen FYT");
+        b.append(", GPS ").append(!gpsEnabled() ? "uit" : gpsFixNow() ? "ok" : "geen signaal");
+        b.append(", net ").append(Rdw.online(this) ? "ok" : "nee");
+        b.append(", OBD ").append(!obdOn() ? "uit" : Obd.status == Obd.LIVE ? "ok" : "geen verbinding");
+        if (fyt != null) b.append(", CAN ").append(fyt.canType).append(fyt.hasVolt() ? ", " + fyt.voltDeci / 10f + "V" : "").append(fyt.hasTemp() ? ", " + fyt.tempDeci / 10f + "C" : "");
+        b.append(isDefaultHome() ? "" : ", niet standaard startscherm").append(Guard.read(this) == null ? "" : ", foutlog aanwezig");
+        return b.toString();
+    }
+
+    // ───────────────────────── CarLinkr: waarschuwingen (FYT) ─────────────────────────
+
+    static final int VOLT_LOW = 118;      // 11,8 V
+    static final int ICE_AT = 30;         // 3,0 °C
+    private boolean voltWait;
+    private final Runnable voltCheck = new Runnable() { public void run() {
+        voltWait = false;
+        if (isFinishing() || !voltLow()) return;
+        prefs.edit().putLong("warnat_volt", System.currentTimeMillis()).apply();
+        String msg = I18n.t("La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.")
+            .replace("{}", String.format(java.util.Locale.getDefault(), "%.1f", fyt.voltDeci / 10f));
+        if (resumed && hasWindowFocus() && lastKmh < 5) new TB(Main.this, dlg()).raw().setTitle(I18n.t("Batería baja")).setMessage(msg).setPositiveButton("OK", null).show();
+        else android.widget.Toast.makeText(getApplicationContext(), msg, android.widget.Toast.LENGTH_LONG).show();
+    }};
+
+    private boolean voltLow() { return fyt != null && fyt.voltDeci >= 60 && fyt.voltDeci < VOLT_LOW && prefs.getBoolean("warn_volt", true); }
+
+    /** Een te lage waarde moet een minuut aanhouden: tijdens het starten zakt de spanning altijd even. */
+    private void carWarnings() {
+        long now = System.currentTimeMillis();
+        if (!voltLow()) { h.removeCallbacks(voltCheck); voltWait = false; }
+        else if (!voltWait && Math.abs(now - prefs.getLong("warnat_volt", 0)) > 12 * 3600000L) { voltWait = true; h.postDelayed(voltCheck, 60000); }
+        if (fyt != null && fyt.hasTemp() && fyt.tempDeci <= ICE_AT && fyt.tempDeci > -500 && prefs.getBoolean("warn_ice", true)
+            && Math.abs(now - prefs.getLong("warnat_ice", 0)) > 4 * 3600000L) {
+            prefs.edit().putLong("warnat_ice", now).apply();
+            android.widget.Toast.makeText(getApplicationContext(), "❄  " + I18n.t("Afuera hay {} °C: puede haber hielo en la vía")
+                .replace("{}", String.valueOf(Math.round(fyt.tempDeci / 10f))), android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void carlinkrSection(LinearLayout body) {
         LinearLayout c = section(body, "CarLinkr.nl");
+        final org.json.JSONObject msgNow = clMsg();
+        if (msgNow != null) row(c, "Mensaje de CarLinkr", clMsgText(msgNow), I18n.t("Ver"), new Runnable() { public void run() { showClMsg(msgNow); } });
+        row(c, "Escribe una reseña", "¿Contento con la instalación? Cuéntalo en Google", null, new Runnable() { public void run() { reviewDialog(); } });
+        row(c, "Diagnóstico", "Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp", null, new Runnable() { public void run() { diagDialog(); } });
+        row(c, "Accesorios para tu carro", "Ideas que combinan con tu pantalla", null, new Runnable() { public void run() { tipsDialog(); } });
         row(c, "Ayuda por WhatsApp", "Escanea el código con tu celular y escríbenos", CL_PHONE, new Runnable() { public void run() {
             String msg = I18n.t("Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.") + "\n\n" + techInfo();
             String url = "https://wa.me/" + CL_WA + "?text=" + Uri.encode(msg);
@@ -19929,8 +20252,9 @@ public class Main extends Activity {
         if (winLaunch(intent)) return;   // 2.53: la app del mapa del inicio va a su ventana
         NotifArt.noteLaunch(intent);
         super.startActivity(intent);
+        noteFront(intent);
     }
-    @Override public void startActivity(Intent intent, Bundle options) { NotifArt.noteLaunch(intent); super.startActivity(intent, options); }
+    @Override public void startActivity(Intent intent, Bundle options) { NotifArt.noteLaunch(intent); noteFront(intent); super.startActivity(intent, options); }
 
     private boolean launchPkg(String pkg) {
         Intent i = getPackageManager().getLaunchIntentForPackage(pkg);

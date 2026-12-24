@@ -1131,7 +1131,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Почти полная карта: спидометр внизу справа, панель подключения свёрнута, музыка на всю ширину и компактная панель
 Cada tema se adapta solo a la orientación de la pantalla.	Каждая тема сама подстраивается под ориентацию экрана.
 Tema premium	Премиум-тема
-Aurora en uso	Аврора используется
+Skyline en uso	Skyline используется
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Тема формирует главный экран. Карточки, панель и спидометр отсюда снова используются, когда вы уберёте тему в разделе Персонализация.
 Tema premium quitado	Премиум-тема удалена
 Premium	Премиум
@@ -1141,7 +1141,7 @@ Quitar el tema premium	Убрать премиум-тему
 Aplicar	Применить
 Versión de prueba: se puede aplicar sin código.	Тестовая версия: можно применить без кода.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Скоро будет доступно при пожертвовании. Все функции по-прежнему бесплатны.
-Cobalto	Кобальт
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Ночной синий в три колонки: карта плавно переходит в плеер с круглой обложкой, а ваш автомобиль показывает спидометр сверху, его фото посередине и обслуживание внизу. Температура находится над картой.
 Gratis	Бесплатно
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Бесплатно для всех. Следующие премиум-темы откроются после пожертвования.
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	Время в CarLinkrOS: {}
 # Bloque 16 (2.25): Премиум-тема Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Угольный фон (в светлом режиме — жемчужный) с диагональным лучом света. Слева спидометр и автомобиль, вид сверху, который ночью включает фары; в центре карта, встроенная в фон; справа почасовая погода и ближайшее обслуживание, внизу плеер и панель приложений.
 Color del carro	Цвет автомобиля
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Автомобиль темы «Фара», вид сверху. Его также можно сменить долгим нажатием на автомобиль.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	Автомобиль темы «Route», вид сверху. Его также можно сменить долгим нажатием на автомобиль.
 Intensidad del mapa	Яркость карты
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Насколько заметна карта на фоне. «Авто» делает её ярче на простых экранах магнитол и мягче на дорогих. Увеличьте, если плохо видно на солнце.
 Baja	Низкая
@@ -1854,7 +1854,7 @@ Rojo carrera	Гоночный красный
 Azul ártico	Арктический синий
 Beige moderno	Современный бежевый
 Próximo mantenimiento	Следующее ТО
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Автомобиль темы «Карбон», вид сверху. Также его можно сменить долгим нажатием на автомобиль.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	Автомобиль темы «Track», вид сверху. Также его можно сменить долгим нажатием на автомобиль.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Чистые карточки на текстурированном угольном фоне с мягкой подсветкой снизу (или жемчужно-серый в светлом режиме). Ваш автомобиль крупно со спидометром и двумя ближайшими ТО, карта с плеером и погодой поверх и панель приложений в виде таблетки.
 # Тахометр рядом со спидометром
 Revoluciones junto al velocímetro	Обороты рядом со спидометром
@@ -2023,8 +2023,8 @@ Botones del mapa	Кнопки карты
 Ajustes de {}	Настройки {}
 Pantalla	Головное устройство
 Tu carro	Ваш автомобиль
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные открываются пожертвованием 5 USD или 8 USD за две темы. Все функции CarLinkrOS остаются бесплатными.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные открываются пожертвованием. Все функции CarLinkrOS остаются бесплатными.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline и Metro бесплатны. Остальные открываются пожертвованием 5 USD или 8 USD за две темы. Все функции CarLinkrOS остаются бесплатными.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline и Metro бесплатны. Остальные открываются пожертвованием. Все функции CarLinkrOS остаются бесплатными.
 Quitar	Убрать
 Ver más	Подробнее
 Vista del mapa	Вид карты
@@ -2080,7 +2080,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Телефон в горизонтальном режиме: приложения, работающие только вертикально, могут выглядеть странно
 Celular como estaba	Телефон как раньше
 Sin celular	Нет телефона
-Fondo de Mirage Glass	Фон Mirage Glass
+Fondo de Frost	Фон Frost
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Виден за стеклом. Выберите один из встроенных или своё изображение.
 Líquido	Жидкость
 Boreal	Северное сияние
@@ -2104,7 +2104,7 @@ Con {} la ventana muestra el mapa o tu celular	В {} окно показывае
 Máx	Макс
 Mín	Мин
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Стеклянные карточки поверх выбранного фона (9 встроенных или ваше изображение). Окно телефона StradaOS Link сбоку, а без телефона в нём живая карта. Время, погода, спидометр в трёх стилях и плеер с обложкой за стеклом. Долго нажмите на свободное место фона, чтобы сменить его.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные покупаются один раз в Google Play. Все функции CarLinkrOS остаются бесплатными.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline и Metro бесплатны. Остальные покупаются один раз в Google Play. Все функции CarLinkrOS остаются бесплатными.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS бесплатен. Скачивайте его только из Google Play, GitHub или с нашего сайта
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	Единственные официальные источники CarLinkrOS — Google Play, GitHub (github.com/lordnordic-debug/StradaOS) и наш сайт. Это CarLinkrOS в Google Play:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	Если вам нравится CarLinkrOS, поставьте звезду на GitHub.
@@ -2330,7 +2330,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	Нет, пока скорость выше
 A los 30 s	Через 30 с
 Al minuto	Через минуту
-Cobalto con tu color de acento	Cobalto в вашем акцентном цвете
+Metro con tu color de acento	Metro в вашем акцентном цвете
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	Свечение, стекло карточек и панель принимают этот цвет вместо синего
 Sonido del saludo	Звук приветствия
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Если приветствие не звучит, выберите «Как навигация» и нажмите «Посмотреть приветствие»

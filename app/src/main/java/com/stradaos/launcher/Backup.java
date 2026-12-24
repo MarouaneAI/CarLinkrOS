@@ -37,7 +37,18 @@ public class Backup {
 
     /** Datos que no se copian ni se restauran: son de este equipo o de este momento (descargas, cachés, pruebas). */
     static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
-        "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo"};
+        "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
+        "front_app", "boot_seen", "seen_version", "sys_night_seen", "cl_msg", "cl_review_asked", "cl_first", "warnat_", "tyre_done", "tyre_snooze"};
+
+    /** Wat bij één auto of klant hoort: gaat niet mee als de instellingen op een andere auto worden gezet. */
+    static final String[] CAR = {"plate", "rdw_", "odo_", "maint", "oil_on", "oil_last", "oil_snooze", "cl_installed", "car_name", "user_name", "tyre_on",
+        "obd_on", "obd_addr", "obd_name", "obd_codes", "obd_vehicle", "obd_protocol", "obd_multi_bad", "obd_displacement", "front_"};
+
+    private static boolean skip(String k, boolean otherCar) {
+        if (skip(k)) return true;
+        if (otherCar) for (String p : CAR) if (k.startsWith(p)) return true;
+        return false;
+    }
 
     static boolean skip(String k) {
         for (String p : SKIP) if (k.startsWith(p)) return true;
@@ -343,7 +354,9 @@ public class Backup {
      * Reemplaza la configuración por la de la copia. Devuelve null si salió bien, o el motivo (en español, se
      * traduce al mostrarlo). No toca nada si el archivo no sirve.
      */
-    static String apply(Context c, String json) {
+    static String apply(Context c, String json) { return apply(c, json, false); }
+
+    static String apply(Context c, String json, boolean otherCar) {
         JSONObject root, pr;
         try {
             root = new JSONObject(json);
@@ -355,11 +368,11 @@ public class Backup {
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
             SharedPreferences.Editor e = p.edit();
             // se quita lo actual (menos lo propio de este equipo) y se pone lo de la copia
-            for (String k : p.getAll().keySet()) if (!skip(k)) e.remove(k);
+            for (String k : p.getAll().keySet()) if (!skip(k, otherCar)) e.remove(k);
             Iterator<String> it = pr.keys();
             while (it.hasNext()) {
                 String k = it.next();
-                if (skip(k)) continue;
+                if (skip(k, otherCar)) continue;
                 JSONObject o = pr.optJSONObject(k);
                 if (o == null) continue;
                 String t = o.optString("t");
@@ -376,7 +389,7 @@ public class Backup {
                 }
             }
             e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
-            String photo = root.optString("photo", "");
+            String photo = otherCar ? "" : root.optString("photo", "");
             byte[] data = photo.length() > 0 ? Base64.decode(photo, Base64.DEFAULT) : null;   // antes de guardar: si está dañada, no se cambia nada
             // íconos propios: las copias anteriores no los traen y entonces se quedan los de ahora
             JSONObject ic = root.optJSONObject("icons");

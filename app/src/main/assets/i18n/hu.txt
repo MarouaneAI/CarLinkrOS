@@ -1117,7 +1117,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Majdnem teljes térkép: sebességmérő jobb alul, összecsukott csatlakozási panel, teljes szélességű zene és kompakt sáv
 Cada tema se adapta solo a la orientación de la pantalla.	Minden téma magától alkalmazkodik a kijelző tájolásához.
 Tema premium	Prémium téma
-Aurora en uso	Aurora használatban
+Skyline en uso	Skyline használatban
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	A téma rendezi el a kezdőképernyőt. Az itteni kártyák, sáv és sebességmérő akkor lépnek újra életbe, amikor a Személyre szabás menüben eltávolítod.
 Tema premium quitado	Prémium téma eltávolítva
 Premium	Prémium
@@ -1127,7 +1127,7 @@ Quitar el tema premium	A prémium téma eltávolítása
 Aplicar	Alkalmazás
 Versión de prueba: se puede aplicar sin código.	Tesztverzió: kód nélkül is alkalmazható.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Hamarosan, adomány ellenében. Minden funkció ingyenes marad.
-Cobalto	Kobalt
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Éjkék, három oszlopban: a térkép beleolvad a kerek borítós lejátszóba, a járműved felül a sebességmérőt, középen a fotóját, alul a karbantartásokat mutatja. A hőmérséklet a térkép fölött látható.
 Gratis	Ingyenes
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Mindenkinek ingyenes. A következő prémium témák adomány ellenében lesznek elérhetők.
@@ -1145,7 +1145,7 @@ Tiempo en CarLinkrOS: {}	Idő a CarLinkrOS-ben: {}
 Último tiempo por Bluetooth: {}	Utolsó idő a Bluetooth-ról: {}
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Szénszürke háttér (világos módban gyöngyház) átlós fénysugárral. Balra a sebességmérő és egy felülnézeti autó, amely éjszaka felkapcsolja a fényszóróit; középen a háttérbe olvadó térkép; jobbra az óránkénti időjárás és a közelgő karbantartások, alul a lejátszó és az alkalmazássáv.
 Color del carro	Autó színe
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Az autó a Faro témában, felülnézetből. Az autót lenyomva tartva is módosíthatod.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	Az autó a Route témában, felülnézetből. Az autót lenyomva tartva is módosíthatod.
 Intensidad del mapa	Térkép intenzitása
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Mennyire látszik a térkép a háttér előtt. Az Auto az autórádiók egyszerű kijelzőin erősebbé, a csúcskategóriás kijelzőkön lágyabbá teszi. Növeld, ha napfényben nehezen látható.
 Baja	Alacsony
@@ -1835,7 +1835,7 @@ Rojo carrera	Versenypiros
 Azul ártico	Sarkvidéki kék
 Beige moderno	Modern bézs
 Próximo mantenimiento	Következő karbantartás
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	A Carbono téma autója felülnézetből. Az autón hosszan nyomva is megváltoztathatod.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	A Track téma autója felülnézetből. Az autón hosszan nyomva is megváltoztathatod.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Letisztult kártyák texturált karbon háttéren, alulról jövő lágy fénnyel (világos módban gyöngyszürke). A járműved nagyban a sebességmérővel és a két legközelebbi karbantartással, a térkép a lejátszóval és az időjárással felette, és egy kapszula alakú alkalmazássáv.
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	Fordulatszám a sebességmérő mellett
@@ -2004,8 +2004,8 @@ Botones del mapa	Térkép gombjai
 Ajustes de {}	{} beállításai
 Pantalla	Kijelző
 Tu carro	Az autód
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi 5 USD adománnyal, vagy két téma esetén 8 USD-vel oldható fel. A CarLinkrOS minden funkciója ingyenes marad.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi adománnyal oldható fel. A CarLinkrOS minden funkciója ingyenes marad.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Az Skyline és a Metro ingyenes. A többi 5 USD adománnyal, vagy két téma esetén 8 USD-vel oldható fel. A CarLinkrOS minden funkciója ingyenes marad.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Az Skyline és a Metro ingyenes. A többi adománnyal oldható fel. A CarLinkrOS minden funkciója ingyenes marad.
 Quitar	Eltávolítás
 Ver más	Bővebben
 Vista del mapa	Térképnézet
@@ -2061,7 +2061,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Fekvő telefon: a csak álló módban működő appok furcsán nézhetnek ki
 Celular como estaba	Telefon az eredeti állásban
 Sin celular	Nincs telefon
-Fondo de Mirage Glass	Mirage Glass háttérkép
+Fondo de Frost	Frost háttérkép
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Az üveg mögött látszik. Válassz egy beépítettet vagy saját képet.
 Líquido	Folyékony
 Boreal	Sarki fény
@@ -2085,7 +2085,7 @@ Con {} la ventana muestra el mapa o tu celular	A(z) {} ablaka a térképet vagy 
 Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Üvegkártyák a választott háttérképen (9 beépített vagy saját kép). A StradaOS Link telefonablaka oldalt van, telefon nélkül az élő térképet mutatja. Az idő, az időjárás, a sebességmérő három stílusban és a lejátszó a borítóval az üveg mögött. Hosszan nyomd meg a háttér egy üres részét a cseréjéhez.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többit egyszer kell megvenni a Google Playen. A CarLinkrOS minden funkciója ingyenes marad.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Az Skyline és a Metro ingyenes. A többit egyszer kell megvenni a Google Playen. A CarLinkrOS minden funkciója ingyenes marad.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	A CarLinkrOS ingyenes. Csak a Google Playről, a GitHubról vagy a weboldalunkról töltsd le
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	A CarLinkrOS egyetlen hivatalos forrásai a Google Play, a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk. Ez a CarLinkrOS a Google Playen:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	Ha tetszik a CarLinkrOS, adj neki egy csillagot a GitHubon.
@@ -2314,7 +2314,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	Nem, amíg fölötte vagy
 A los 30 s	30 mp után
 Al minuto	1 perc után
-Cobalto con tu color de acento	Cobalto a kiemelőszíneddel
+Metro con tu color de acento	Metro a kiemelőszíneddel
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	A ragyogás, a kártyák üvege és a sáv ezt a színt veszi fel a kék helyett
 Sonido del saludo	Köszöntés hangja
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Ha a köszöntés nem szól, próbáld a „Mint a navigáció” beállítást, és koppints a „Üdvözlés megtekintése” sorra

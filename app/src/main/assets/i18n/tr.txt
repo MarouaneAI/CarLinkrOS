@@ -1131,7 +1131,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Neredeyse tam harita: hız göstergesi sağ altta, bağlantı paneli kapalı, tam genişlikte müzik ve kompakt çubuk
 Cada tema se adapta solo a la orientación de la pantalla.	Her tema ekran yönüne kendiliğinden uyum sağlar.
 Tema premium	Premium tema
-Aurora en uso	Aurora kullanımda
+Skyline en uso	Skyline kullanımda
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Tema ana ekranı düzenler. Buradaki kartlar, çubuk ve hız göstergesi, Kişiselleştirme'den kaldırınca yeniden kullanılır.
 Tema premium quitado	Premium tema kaldırıldı
 Premium	Premium
@@ -1141,7 +1141,7 @@ Quitar el tema premium	Premium temayı kaldır
 Aplicar	Uygula
 Versión de prueba: se puede aplicar sin código.	Test sürümü: kod olmadan uygulanabilir.
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Yakında bağışla. Tüm özellikler ücretsiz kalır.
-Cobalto	Kobalt
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Üç sütunda gece mavisi: harita yuvarlak kapaklı oynatıcıya doğru solar; aracın üstte hız göstergesini, ortada fotoğrafını ve altta bakımı gösterir. Sıcaklık haritanın üstündedir.
 Gratis	Ücretsiz
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Herkes için ücretsiz. Sonraki premium temaların kilidi bağışla açılacak.
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	CarLinkrOS'taki süre: {}
 # Bloque 16 (2.25): tema premium Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Diyagonal bir ışık huzmesiyle kömür rengi arka plan (açık modda inci). Solda hız göstergesi ve gece farlarını yakan, yukarıdan görülen bir araba; ortada arka plana kaynaşan harita; sağda saatlik hava durumu ve yaklaşan bakımların, altında da oynatıcı ve uygulama çubuğu.
 Color del carro	Araba rengi
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Faro temasındaki araba, yukarıdan görünüm. Arabaya uzun basarak da değiştirebilirsin.
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	Route temasındaki araba, yukarıdan görünüm. Arabaya uzun basarak da değiştirebilirsin.
 Intensidad del mapa	Harita yoğunluğu
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Haritanın arka plan üzerinde ne kadar görüneceği. Otomatik, araç radyolarının basit ekranlarında daha belirgin, üst seviye ekranlarda daha yumuşak yapar. Güneşte zor görünüyorsa artır.
 Baja	Düşük
@@ -1852,7 +1852,7 @@ Rojo carrera	Yarış kırmızısı
 Azul ártico	Arktik mavi
 Beige moderno	Modern bej
 Próximo mantenimiento	Sonraki bakım
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Carbono temasının aracı, yukarıdan görünüm. Araca uzun basarak da değiştirebilirsiniz.
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	Track temasının aracı, yukarıdan görünüm. Araca uzun basarak da değiştirebilirsiniz.
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Dokulu karbon zemin üzerinde aşağıdan gelen yumuşak bir ışıkla sade kartlar (açık modda inci grisi). Hız göstergesi ve en yakın iki bakımla büyük araç görünümü, üzerinde müzik çalar ve hava durumu olan harita ve hap şeklinde uygulama çubuğu.
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	Hız göstergesinin yanında devir
@@ -2021,8 +2021,8 @@ Botones del mapa	Harita düğmeleri
 Ajustes de {}	{} ayarları
 Pantalla	Ekran
 Tu carro	Aracınız
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerlerinin kilidi 5 USD bağışla, iki tema için 8 USD ile açılır. CarLinkrOS'un tüm özellikleri ücretsiz kalır.
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerlerinin kilidi bağışla açılır. CarLinkrOS'un tüm özellikleri ücretsiz kalır.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline ve Metro ücretsizdir. Diğerlerinin kilidi 5 USD bağışla, iki tema için 8 USD ile açılır. CarLinkrOS'un tüm özellikleri ücretsiz kalır.
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline ve Metro ücretsizdir. Diğerlerinin kilidi bağışla açılır. CarLinkrOS'un tüm özellikleri ücretsiz kalır.
 Quitar	Kaldır
 Ver más	Daha fazla
 Vista del mapa	Harita görünümü
@@ -2078,7 +2078,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefon yatay: yalnızca dikey çalışan uygulamalar tuhaf görünebilir
 Celular como estaba	Telefon eski hâlinde
 Sin celular	Telefon yok
-Fondo de Mirage Glass	Mirage Glass duvar kâğıdı
+Fondo de Frost	Frost duvar kâğıdı
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Camın arkasında görünür. Hazır olanlardan birini ya da kendi resmini seç.
 Líquido	Sıvı
 Boreal	Kutup ışığı
@@ -2102,7 +2102,7 @@ Con {} la ventana muestra el mapa o tu celular	{} temasında pencere haritayı v
 Máx	Maks
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Seçtiğin duvar kâğıdının üzerinde cam kartlar (9 hazır ya da kendi resmin). StradaOS Link telefon penceresi bir yanda durur ve telefon yokken canlı haritayı gösterir. Saat, hava durumu, üç stilde hız göstergesi ve camın arkasında kapak resmiyle oynatıcı. Değiştirmek için duvar kâğıdında boş bir yere uzun bas.
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerleri Google Play'den tek seferlik satın alınır. CarLinkrOS'un tüm özellikleri ücretsiz kalır.
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline ve Metro ücretsizdir. Diğerleri Google Play'den tek seferlik satın alınır. CarLinkrOS'un tüm özellikleri ücretsiz kalır.
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS ücretsizdir. Yalnızca Google Play, GitHub veya web sitemizden indir
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	CarLinkrOS'un tek resmi kaynakları Google Play, GitHub (github.com/lordnordic-debug/StradaOS) ve web sitemizdir. Google Play'deki CarLinkrOS:
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	CarLinkrOS'u beğendiysen GitHub'da yıldız ver.
@@ -2331,7 +2331,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	Hayır, üstünde kaldığın sürece
 A los 30 s	30 sn sonra
 Al minuto	1 dakika sonra
-Cobalto con tu color de acento	Vurgu renginle Cobalto
+Metro con tu color de acento	Vurgu renginle Metro
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	Parlama, kartların camı ve çubuk mavi yerine bu rengi alır
 Sonido del saludo	Karşılama sesi
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Karşılama duyulmuyorsa «Navigasyon gibi» seçeneğini dene ve «Karşılamayı izle»ye dokun

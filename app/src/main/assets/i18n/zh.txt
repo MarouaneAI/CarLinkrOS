@@ -1108,7 +1108,7 @@ Música a la izquierda, velocímetro abajo a la derecha, panel de conexión pleg
 Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	几乎全屏地图：车速表在右下角，连接面板收起，音乐占满宽度，紧凑栏
 Cada tema se adapta solo a la orientación de la pantalla.	每个主题都会自动适应屏幕方向。
 Tema premium	高级主题
-Aurora en uso	Aurora 使用中
+Skyline en uso	Skyline 使用中
 El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	该主题会排布主屏幕。移除它（在个性化中）后，这里的卡片、栏和车速表会重新生效。
 Tema premium quitado	已移除高级主题
 Premium	高级
@@ -1118,7 +1118,7 @@ Quitar el tema premium	移除高级主题
 Aplicar	应用
 Versión de prueba: se puede aplicar sin código.	测试版：无需代码即可应用。
 Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	即将通过捐赠提供。所有功能仍然免费。
-Cobalto	钴蓝
+Metro	Metro
 Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	三栏夜蓝风格：地图渐隐到圆形封面的播放器，车辆卡片上方是车速表、中间是车辆照片、下方是保养。温度显示在地图上方。
 Gratis	免费
 Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	对所有人免费。之后的高级主题将通过捐赠解锁。
@@ -1160,7 +1160,7 @@ Tiempo en CarLinkrOS: {}	CarLinkrOS 中的时间：{}
 # Bloque 16 (2.25): tema premium Faro
 Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	炭黑背景（浅色模式下为珍珠白），一道光束斜向穿过。左侧是车速表和一辆俯视的汽车，夜间会打开前灯；中间是融入背景的地图；右侧是逐小时天气和即将到来的保养项目，下方是播放器和应用栏。
 Color del carro	车身颜色
-El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Faro 主题中的俯视汽车。也可以长按汽车来更换。
+El carro del tema Route, visto desde arriba. También se cambia con una presión larga sobre el carro.	Route 主题中的俯视汽车。也可以长按汽车来更换。
 Intensidad del mapa	地图浓度
 Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	地图在背景上的清晰程度。“自动”会在车机的普通屏幕上加强显示，在高端屏幕上保持柔和。如果在阳光下看不清，请调高。
 Baja	低
@@ -1850,7 +1850,7 @@ Rojo carrera	赛道红
 Azul ártico	极地蓝
 Beige moderno	摩登米色
 Próximo mantenimiento	下次保养
-El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Carbono 主题的车辆俯视图。长按车辆也可以更换。
+El carro del tema Track, visto desde arriba. También se cambia con una presión larga sobre el carro.	Track 主题的车辆俯视图。长按车辆也可以更换。
 Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	质感碳纤维背景上的简洁卡片，光线从左下方柔和照亮（浅色模式为珍珠灰）。大尺寸的车辆、速度表和最近的两项保养，地图上悬浮着播放器和天气，以及胶囊形的应用栏。
 # cuentarrevoluciones junto al velocímetro (Tach)
 Revoluciones junto al velocímetro	车速表旁显示转速
@@ -2019,8 +2019,8 @@ Botones del mapa	地图按钮
 Ajustes de {}	{} 设置
 Pantalla	屏幕
 Tu carro	你的车
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题通过捐赠 5 美元解锁，两个主题 8 美元。CarLinkrOS 的所有功能仍然免费。
-Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题通过捐赠解锁。CarLinkrOS 的所有功能仍然免费。
+Skyline y Metro son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline 和 Metro 免费。其他主题通过捐赠 5 美元解锁，两个主题 8 美元。CarLinkrOS 的所有功能仍然免费。
+Skyline y Metro son gratis. Los demás se desbloquean con una donación. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline 和 Metro 免费。其他主题通过捐赠解锁。CarLinkrOS 的所有功能仍然免费。
 Quitar	移除
 Ver más	更多
 Vista del mapa	地图视图
@@ -2076,7 +2076,7 @@ Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en Strad
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	手机已横屏：只支持竖屏的应用可能显示异常
 Celular como estaba	手机已恢复原样
 Sin celular	未连接手机
-Fondo de Mirage Glass	Mirage Glass 壁纸
+Fondo de Frost	Frost 壁纸
 Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	显示在玻璃后面。可选择内置壁纸或你自己的图片。
 Líquido	流体
 Boreal	极光
@@ -2100,7 +2100,7 @@ Con {} la ventana muestra el mapa o tu celular	在 {} 中，窗口显示地图�
 Máx	最高
 Mín	最低
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). El mapa en vivo va a un costado. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	玻璃卡片悬浮在你选择的壁纸上（9 张内置或你自己的图片）。StradaOS Link 的手机窗口在一侧，未连接手机时显示实时地图。时间、天气、三种样式的速度表，以及玻璃后面带专辑封面的播放器。长按壁纸的空白处即可更换。
-Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题在 Google Play 一次性购买。CarLinkrOS 的所有功能仍然免费。
+Skyline y Metro son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de CarLinkrOS siguen siendo gratis.	Skyline 和 Metro 免费。其他主题在 Google Play 一次性购买。CarLinkrOS 的所有功能仍然免费。
 CarLinkrOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	CarLinkrOS 是免费的。请只从 Google Play、GitHub 或我们的网站下载
 Las únicas fuentes oficiales de CarLinkrOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es CarLinkrOS en Google Play:	CarLinkrOS 的官方来源只有 Google Play、GitHub（github.com/lordnordic-debug/StradaOS）和我们的网站。这是 Google Play 上的 CarLinkrOS：
 Si te gusta usar CarLinkrOS, dale una estrella en GitHub.	如果你喜欢 CarLinkrOS，请在 GitHub 上给它一颗星。
@@ -2329,7 +2329,7 @@ Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y l
 No, mientras sigas por encima	不，只要仍在超速
 A los 30 s	30 秒后
 Al minuto	1 分钟后
-Cobalto con tu color de acento	Cobalto 使用你的强调色
+Metro con tu color de acento	Metro 使用你的强调色
 El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	光晕、卡片玻璃和底栏改用此颜色而不是蓝色
 Sonido del saludo	问候语声音
 Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	如果听不到问候语，试试“像导航一样”，然后点“查看欢迎动画”
