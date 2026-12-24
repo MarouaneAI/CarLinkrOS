@@ -1200,7 +1200,7 @@ public class Main extends Activity {
                     if (fyt != null) {
                         fyt.voltDeci = Integer.parseInt(a[0].trim());
                         if (a.length > 1) fyt.tempDeci = Integer.parseInt(a[1].trim()) - 1000;
-                        updateCarData();
+                        updateCarData(); carWarnings();
                     }
                 }
                 else if ("reposo".equals(v)) h.postDelayed(new Runnable() { public void run() { showIdle(); } }, 1500);
@@ -19632,7 +19632,7 @@ public class Main extends Activity {
         if (isFinishing() || !voltLow()) return;
         prefs.edit().putLong("warnat_volt", System.currentTimeMillis()).apply();
         String msg = I18n.t("La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.")
-            .replace("{}", String.format(java.util.Locale.getDefault(), "%.1f", fyt.voltDeci / 10f));
+            .replace("{}", String.format(I18n.loc, "%.1f", fyt.voltDeci / 10f));
         if (resumed && hasWindowFocus() && lastKmh < 5) new TB(Main.this, dlg()).raw().setTitle(I18n.t("Batería baja")).setMessage(msg).setPositiveButton("OK", null).show();
         else android.widget.Toast.makeText(getApplicationContext(), msg, android.widget.Toast.LENGTH_LONG).show();
     }};
