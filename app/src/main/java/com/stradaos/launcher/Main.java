@@ -16463,7 +16463,9 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.INVISIBLE);
 
         FrameLayout panel = new FrameLayout(this);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) ((vertical ? 720 : 1024) * s), (int) ((vertical ? boardH : 600) * s));
+        // CarLinkr: el panel ocupa siempre lo mismo; con «Tamaño de los menús» solo cambia el contenido (si no, se salía de la pantalla)
+        final float pw = (vertical ? 720 : 1024) / uiScale(), ph = (vertical ? boardH : 600) / uiScale();
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (pw * s), (int) (ph * s));
         plp.gravity = Gravity.CENTER;
         settingsView.addView(panel, plp);
 
@@ -16477,7 +16479,7 @@ public class Main extends Activity {
         sideSc.setVerticalScrollBarEnabled(false);
         sideSc.setBackground(round(CARD, 20));
         sideSc.addView(side, new FrameLayout.LayoutParams(-1, -2));
-        place(panel, sideSc, 16, 16, 240, 568);
+        place(panel, sideSc, 16, 16, 240, ph - 32);
         LinearLayout brand = new LinearLayout(this);
         brand.setGravity(Gravity.CENTER_VERTICAL);
         brand.setPadding((int) (8 * s), 0, 0, (int) (8 * s));
@@ -16543,8 +16545,8 @@ public class Main extends Activity {
             }
         };
         sc.setVerticalScrollBarEnabled(false);
-        if (vertical) place(panel, sc, 16, 84, 688, boardH - 96);
-        else place(panel, sc, 272, 16, 736, 568);
+        if (vertical) place(panel, sc, 16, 84, pw - 32, ph - 96);
+        else place(panel, sc, 272, 16, pw - 288, ph - 32);
         settingsScroll = sc; settingsScrollCat = cat; settingsScrollSub = subKey;
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -16615,7 +16617,7 @@ public class Main extends Activity {
         };
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(tabs, new FrameLayout.LayoutParams(-2, -1));
-        place(panel, hs, 16, 18, 688, 52);
+        place(panel, hs, 16, 18, 720 / uiScale() - 32, 52);
     }
 
     // ── piezas de diseño ──
