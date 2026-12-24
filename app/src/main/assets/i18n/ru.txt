@@ -375,6 +375,8 @@ el navegador	браузер
 No encontré un navegador. Déjalo presionado para elegir uno.	Браузер не найден. Удержите, чтобы выбрать.
 Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	Разрешите «Установка неизвестных приложений» для CarLinkrOS и нажмите снова.
 Activa «Orígenes desconocidos» y vuelve a tocar.	Включите «Неизвестные источники» и нажмите снова.
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.	Разрешите «Установка неизвестных приложений» для CarLinkrOS и вернитесь: обновление продолжится само.
+Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.	Включите «Неизвестные источники» и вернитесь: обновление продолжится само.
 No se pudo preparar {}	Не удалось подготовить {}
 No se pudo abrir el instalador para {}	Не удалось открыть установщик для {}
 Aplicaciones  ·  Android {} (API {})	Приложения  ·  Android {} (API {})

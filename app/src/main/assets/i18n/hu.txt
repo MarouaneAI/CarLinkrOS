@@ -375,6 +375,8 @@ el navegador	a böngésző
 No encontré un navegador. Déjalo presionado para elegir uno.	Nem található böngésző. Tartsd lenyomva, és válassz egyet.
 Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	Engedélyezd az „Ismeretlen alkalmazások telepítése” lehetőséget a CarLinkrOS-nek, és koppints újra.
 Activa «Orígenes desconocidos» y vuelve a tocar.	Kapcsold be az „Ismeretlen források” lehetőséget, és koppints újra.
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.	Engedélyezd az „Ismeretlen alkalmazások telepítése” lehetőséget a CarLinkrOS-nek, és lépj vissza: a frissítés magától folytatódik.
+Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.	Kapcsold be az „Ismeretlen források” lehetőséget, és lépj vissza: a frissítés magától folytatódik.
 No se pudo preparar {}	Nem sikerült előkészíteni: {}
 No se pudo abrir el instalador para {}	Nem sikerült megnyitni a telepítőt ehhez: {}
 Aplicaciones  ·  Android {} (API {})	Alkalmazások  ·  Android {} (API {})

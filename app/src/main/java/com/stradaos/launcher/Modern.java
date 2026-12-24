@@ -48,10 +48,14 @@ public class Modern {
         a.requestPermissions(perms, req);
     }
 
+    /** CarLinkr: zelfde vraag als canInstall, maar opent nooit de instellingen. */
+    public static boolean installAllowed(Context c) {
+        return android.os.Build.VERSION.SDK_INT < 26 || c.getPackageManager().canRequestPackageInstalls();
+    }
+
     /** Android 8+: permiso por app para instalar APKs. */
     public static boolean canInstall(Activity a) {
-        if (android.os.Build.VERSION.SDK_INT < 26) return true;
-        if (a.getPackageManager().canRequestPackageInstalls()) return true;
+        if (installAllowed(a)) return true;
         try {
             a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName()))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

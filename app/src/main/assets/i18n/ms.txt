@@ -375,6 +375,8 @@ el navegador	pelayar
 No encontré un navegador. Déjalo presionado para elegir uno.	Tiada pelayar dijumpai. Tekan lama untuk pilih satu.
 Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	Benarkan «Pasang aplikasi tidak dikenali» untuk CarLinkrOS dan ketik semula.
 Activa «Orígenes desconocidos» y vuelve a tocar.	Hidupkan «Sumber tidak dikenali» dan ketik semula.
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.	Benarkan «Pasang aplikasi tidak dikenali» untuk CarLinkrOS dan kembali: kemas kini akan bersambung sendiri.
+Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.	Hidupkan «Sumber tidak dikenali» dan kembali: kemas kini akan bersambung sendiri.
 No se pudo preparar {}	Tidak dapat menyediakan {}
 No se pudo abrir el instalador para {}	Tidak dapat membuka pemasang untuk {}
 Aplicaciones  ·  Android {} (API {})	Aplikasi · Android {} (API {})

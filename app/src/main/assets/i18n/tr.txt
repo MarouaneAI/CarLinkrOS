@@ -375,6 +375,8 @@ el navegador	tarayıcı
 No encontré un navegador. Déjalo presionado para elegir uno.	Tarayıcı bulunamadı. Birini seçmek için basılı tutun.
 Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	CarLinkrOS için «Bilinmeyen uygulamaları yükle»ye izin verin ve yeniden dokunun.
 Activa «Orígenes desconocidos» y vuelve a tocar.	«Bilinmeyen kaynaklar»ı açın ve yeniden dokunun.
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.	CarLinkrOS için «Bilinmeyen uygulamaları yükle»ye izin verip geri dönün: güncelleme kendiliğinden devam eder.
+Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.	«Bilinmeyen kaynaklar»ı açıp geri dönün: güncelleme kendiliğinden devam eder.
 No se pudo preparar {}	{} hazırlanamadı
 No se pudo abrir el instalador para {}	{} için yükleyici açılamadı
 Aplicaciones  ·  Android {} (API {})	Uygulamalar  ·  Android {} (API {})

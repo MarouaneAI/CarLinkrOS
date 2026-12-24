@@ -375,6 +375,8 @@ el navegador	المتصفح
 No encontré un navegador. Déjalo presionado para elegir uno.	لم أجد متصفحاً. اضغط عليه مطولاً لاختيار واحد.
 Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	اسمح بـ«تثبيت تطبيقات غير معروفة» لـ CarLinkrOS ثم اضغط مجدداً.
 Activa «Orígenes desconocidos» y vuelve a tocar.	فعّل «مصادر غير معروفة» ثم اضغط مجدداً.
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.	اسمح بـ«تثبيت تطبيقات غير معروفة» لـ CarLinkrOS ثم ارجع: سيستمر التحديث تلقائياً.
+Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.	فعّل «مصادر غير معروفة» ثم ارجع: سيستمر التحديث تلقائياً.
 No se pudo preparar {}	تعذّر تجهيز {}
 No se pudo abrir el instalador para {}	تعذّر فتح المثبّت لـ {}
 Aplicaciones  ·  Android {} (API {})	التطبيقات  ·  Android {} (API {})

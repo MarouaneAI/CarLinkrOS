@@ -375,6 +375,8 @@ el navegador	浏览器
 No encontré un navegador. Déjalo presionado para elegir uno.	找不到浏览器。长按可选择一个。
 Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.	请为 CarLinkrOS 允许“安装未知应用”，然后再次点击。
 Activa «Orígenes desconocidos» y vuelve a tocar.	请开启“未知来源”，然后再次点击。
+Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.	请为 CarLinkrOS 允许“安装未知应用”，然后返回：更新会自动继续。
+Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.	请开启“未知来源”，然后返回：更新会自动继续。
 No se pudo preparar {}	无法准备 {}
 No se pudo abrir el instalador para {}	无法打开 {} 的安装程序
 Aplicaciones  ·  Android {} (API {})	应用  ·  Android {} (API {})

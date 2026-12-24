@@ -563,6 +563,8 @@ public class Main extends Activity {
         if (mediaWatcher != null) mediaWatcher.start();
         guardUsb();
         maybeWeather();
+        h.removeCallbacks(updResume);
+        h.postDelayed(updResume, 600);
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
         updateClock();
         refreshStates();
@@ -19360,9 +19362,46 @@ public class Main extends Activity {
         return card;
     }
 
+    // CarLinkr: na «Onbekende apps installeren» gaat de update vanzelf verder, één keer en alleen kort na de tik.
+    private static final long UPD_WAIT = 10 * 60000L;
+
+    private void clearPendingUpdate() {
+        prefs.edit().remove("upd_wait_ver").remove("upd_wait_apk").remove("upd_wait_page").remove("upd_wait_at").commit();
+    }
+
+    /** true = er liep nog een update en die is nu opgepakt. */
+    private boolean resumeUpdate() {
+        String ver = prefs.getString("upd_wait_ver", null);
+        if (ver == null) return false;
+        long age = System.currentTimeMillis() - prefs.getLong("upd_wait_at", 0);
+        if (Canal.PLAY || age < 0 || age > UPD_WAIT || ver.equals(Updates.currentVersion(this))) { clearPendingUpdate(); return false; }
+        if (!installAllowed()) return false;   // niet toegestaan: niets doen, verloopt vanzelf
+        Updates.Release r = new Updates.Release();
+        r.version = ver;
+        r.apkUrl = prefs.getString("upd_wait_apk", null);
+        r.pageUrl = prefs.getString("upd_wait_page", Updates.RELEASES_URL);
+        downloadUpdate(r);   // wist zelf de wachtende update
+        return true;
+    }
+
+    private final Runnable updResume = new Runnable() { public void run() {
+        if (!resumed || isFinishing()) return;
+        if (welcome != null) { h.postDelayed(this, welcome.remaining() + 300); return; }
+        resumeUpdate();
+    }};
+
     /** Descarga el APK y abre el instalador; si esta pantalla no puede conectarse, muestra el código QR. */
     private void downloadUpdate(final Updates.Release r) {
-        if (Canal.PLAY || !unknownSourcesOk()) return;   // en Play actualiza la tienda
+        if (Canal.PLAY) return;   // en Play actualiza la tienda
+        clearPendingUpdate();
+        if (!installAllowed()) {
+            // CarLinkr: onthouden vóór de instellingen opengaan; Android kan de app daar afsluiten, dus commit()
+            prefs.edit().putString("upd_wait_ver", r.version).putString("upd_wait_apk", r.apkUrl)
+                .putString("upd_wait_page", r.pageUrl).putLong("upd_wait_at", System.currentTimeMillis()).commit();
+            unknownSourcesOk("Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve: la actualización sigue sola.",
+                "Activa «Orígenes desconocidos» y vuelve: la actualización sigue sola.");
+            return;
+        }
         final ProgressDialogLite pd = new ProgressDialogLite("Descargando CarLinkrOS " + r.version + "…");
         new Thread(new Runnable() { public void run() {
             File out = null;
@@ -20636,11 +20675,24 @@ public class Main extends Activity {
         }
     }
 
+    /** Mag deze app APK's installeren? Zonder melding en zonder instellingen te openen. */
+    private boolean installAllowed() {
+        try {
+            if (SDK >= 26) return Modern.installAllowed(this);
+            return Settings.Secure.getInt(getContentResolver(), Settings.Secure.INSTALL_NON_MARKET_APPS) == 1;
+        } catch (Throwable e) { return true; }   // si no se puede leer, deja que el instalador decida
+    }
+
     private boolean unknownSourcesOk() {
+        return unknownSourcesOk("Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.",
+            "Activa «Orígenes desconocidos» y vuelve a tocar.");
+    }
+
+    private boolean unknownSourcesOk(String msg26, String msgOld) {
         if (SDK >= 26) {
             try {
                 if (Modern.canInstall(this)) return true;
-                toast("Permite «Instalar apps desconocidas» para CarLinkrOS y vuelve a tocar.");
+                toast(msg26);
                 return false;
             } catch (Throwable e) { return true; }
         }
@@ -20649,7 +20701,7 @@ public class Main extends Activity {
         } catch (Exception e) {
             return true; // si no se puede leer, deja que el instalador decida
         }
-        toast("Activa «Orígenes desconocidos» y vuelve a tocar.");
+        toast(msgOld);
         try {
             startActivity(new Intent(Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Exception ignored) { }
