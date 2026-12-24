@@ -10303,6 +10303,8 @@ public class Main extends Activity {
     private Avenue.Pager avPager;
     private FrameLayout avMaintBox;
     private TextView avTitleTv;
+    private float avQX, avQY, avQW, avQH;
+    private boolean avSplit;
     private float avPX, avPY, avPW, avPH, avMaintW, avMaintH, avConnY;
     private int avPage;
 
@@ -10321,18 +10323,53 @@ public class Main extends Activity {
         premPillH = dockH;
         dockTop = H - dockH;
         float top = cbTopH + m, bottom = dockTop - m, conn = avConns() > 0 ? 46 : 0;
+        final float gap = 14, sh = 172;   // hueco entre fichas (cabe el resplandor) y altura de la ficha de música
+        bottom -= 2;
         if (vertical) {
             avPX = m; avPY = top; avPW = W - 2 * m;
             avPH = Math.max(248, Math.min(shortVertical ? 290 : 400, (bottom - top) * 0.44f));
-            mapX = m; mapY = avPY + avPH + m; mapW = W - 2 * m;
+            mapX = m; mapY = avPY + avPH + gap; mapW = W - 2 * m;
         } else {
-            mapX = m; mapY = top; mapW = Math.round((W - 3 * m) * 0.55f);
-            avPX = mapX + mapW + m; avPY = top; avPW = W - m - avPX; avPH = bottom - top;
+            mapX = m; mapY = top; mapW = Math.round((W - 2 * m - gap) * 0.585f);
+            avPX = mapX + mapW + gap; avPY = top; avPW = W - m - avPX; avPH = bottom - top;
         }
-        mapH = bottom - mapY - (conn > 0 ? conn + 8 : 0);
-        avConnY = mapY + mapH + 8;
+        avSplit = showPlayer && carSpeed && (vertical ? avPW >= 500 : avPH >= sh + gap + 200);
+        if (!carSpeed && showPlayer) avSplit = vertical ? avPW >= 500 : avPH >= sh + gap + 180;
+        if (avSplit && vertical) {
+            avQW = avPW = (avPW - gap) / 2;
+            avQX = avPX + avPW + gap; avQY = avPY; avQH = avPH;
+        } else if (avSplit) {
+            avPH -= sh + gap;
+            avQX = avPX; avQY = avPY + avPH + gap; avQW = avPW; avQH = sh;
+        }
+        mapY += AV_HEAD;
+        mapH = bottom - mapY - Avenue.GLOW - (conn > 0 ? conn + 12 : 0);
+        avConnY = mapY + mapH + Avenue.GLOW + 12;
         cardH = mapH; rowY = mapY; insL = insR = 0;
         carX = audX = 16; audW = 248;
+    }
+
+    private static final int AV_HEAD = 34;   // franja del título de cada ficha
+
+    /** Ficha con título centrado; devuelve el título. El icono redondo de la esquina va aparte (avBadge), encima de todo. */
+    private TextView avTile(float x, float y, float w, float h, String title, float side) {
+        place(board, new Avenue.Tile(this, s, RED, LIGHT), x, y, w, h + Avenue.SPILL);
+        TextView t = tv(title, 16, TEXT, true);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        place(board, t, x + side, y, w - 2 * side, AV_HEAD);
+        return t;
+    }
+
+    private ImageView avBadge(float x, float y, String ic) {
+        FrameLayout b = new FrameLayout(this);
+        b.setBackgroundDrawable(Avenue.badge(LIGHT, s));
+        ImageView i = icon(ic, 18);
+        i.setColorFilter(TEXT);
+        b.addView(i, new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s), Gravity.CENTER));
+        place(board, b, x - 6, y - 7, 34, 34);
+        return i;
     }
 
     private void buildAvenue() {
@@ -10349,7 +10386,9 @@ public class Main extends Activity {
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
         trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
         buildAvenueTop();
+        avTile(mapX, mapY - AV_HEAD, mapW, AV_HEAD + mapH + Avenue.GLOW, "Navegación", 40);
         buildAaCard();
+        avBadge(mapX, mapY - AV_HEAD, "navigation");
         buildAvenueConn();
         buildAvenuePanel();
         if (!noDock) buildAvenueDock();
@@ -10500,48 +10539,60 @@ public class Main extends Activity {
     }
 
     private void buildAvenuePanel() {
-        final float headH = 38;
-        FrameLayout panel = new FrameLayout(this);
-        place(board, panel, avPX, avPY, avPW, avPH);
+        final float in = 14, foot = 18, ph = avPH - AV_HEAD - 6 - foot;
+        final List<String> titles = new ArrayList<String>(), icons = new ArrayList<String>();
+        avTitleTv = avTile(avPX, avPY, avPW, avPH, "", 76);
         avPager = new Avenue.Pager(this);
-        final float ph = avPH - headH - 8;
-        final List<String> titles = new ArrayList<String>();
-        if (carSpeed || showPlayer) {
-            avPager.add(avDrivePage(avPW, ph));
+        final boolean inside = showPlayer && !avSplit;
+        if (carSpeed || inside) {
+            avPager.add(avDrivePage(avPW - 2 * in, ph, inside));
             titles.add(carSpeed ? "Velocidad" : "Música");
+            icons.add(carSpeed ? "speed" : "music_note");
         }
-        avPager.add(avCarPage(avPW, ph));
-        titles.add("Vehículo");
-        avPager.add(avMaintPage(avPW, ph));
-        titles.add("Mantenimientos");
-        place(panel, avPager, 0, headH + 8, avPW, ph);
+        avPager.add(avCarPage(avPW - 2 * in, ph));
+        titles.add("Vehículo"); icons.add("directions_car");
+        avPager.add(avMaintPage(avPW - 2 * in, ph));
+        titles.add("Mantenimientos"); icons.add("build");
+        place(board, avPager, avPX + in, avPY + AV_HEAD + 6, avPW - 2 * in, ph);
 
-        avTitleTv = tv("", 16, TEXT, true);
-        avTitleTv.setGravity(Gravity.CENTER);
-        avTitleTv.setSingleLine(true);
-        place(panel, avTitleTv, 56, 0, avPW - 112, headH);
         View l = new Avenue.Chevron(this, true, TEXT, s), r = new Avenue.Chevron(this, false, TEXT, s);
         l.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (avPager != null) avPager.step(-1); } });
         r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (avPager != null) avPager.step(1); } });
-        place(panel, l, 0, 0, 52, headH);
-        place(panel, r, avPW - 52, 0, 52, headH);
-        place(panel, new Avenue.Rule(this, Avenue.line(LIGHT)), 0, headH, avPW, 1);
+        place(board, l, avPX + 32, avPY + 2, 44, 38);
+        place(board, r, avPX + avPW - 50, avPY + 2, 44, 38);
+        final ImageView badge = avBadge(avPX, avPY, icons.get(0));
+        final Avenue.Dots dots = new Avenue.Dots(this, s, RED, LIGHT);
+        dots.n = titles.size();
+        place(board, dots, avPX + avPW / 2 - 60, avPY + avPH - foot - 1, 120, 12);
         if (avPage >= titles.size()) avPage = 0;
         avPager.listener = new Avenue.OnPage() { public void page(int i) {
             avPage = i;
             if (avTitleTv != null) avTitleTv.setText(I18n.t(titles.get(i)));
+            badge.setImageBitmap(asset("ic/" + icons.get(i) + ".png"));
+            dots.cur = i;
+            dots.invalidate();
         } };
         avPager.show(avPage, 0);
-        avTitleTv.setText(I18n.t(titles.get(avPage)));
+
+        if (avSplit) {
+            avTile(avQX, avQY, avQW, avQH, "Música", 40);
+            FrameLayout q = new FrameLayout(this);
+            float qh = avQH - AV_HEAD - 4 - 12;
+            place(board, q, avQX + in, avQY + AV_HEAD + 4, avQW - 2 * in, qh);
+            avPlayer(q, 0, Math.max(0, (qh - AV_PL) / 2), avQW - 2 * in, AV_PL);
+            avBadge(avQX, avQY, "music_note");
+        }
     }
 
-    private View avDrivePage(float w, float h) {
+    private static final int AV_PL = 122;   // alto del reproductor
+
+    private View avDrivePage(float w, float h, boolean player) {
         FrameLayout p = new FrameLayout(this);
         boolean side = w > h * 1.5f;
-        float px = 0, py = 0, pw = w, plH = 158;
+        float px = 0, py = 0, pw = w, plH = AV_PL;
         if (carSpeed) {
-            float D = !showPlayer ? Math.min(w, h) : side ? Math.min(h, w * 0.46f) : Math.min(w, h - plH - 10);
-            float gx = side && showPlayer ? 0 : (w - D) / 2, gy = side || !showPlayer ? (h - D) / 2 : 0;
+            float D = !player ? Math.min(w, h) : side ? Math.min(h, w * 0.46f) : Math.min(w, h - plH - 10);
+            float gx = side && player ? 0 : (w - D) / 2, gy = side || !player ? (h - D) / 2 : 0;
             faroGauge = new FaroGauge(this, s);
             faroGauge.setTheme(LIGHT, TEXT, MUTED);
             faroGauge.setTicks(RED);
@@ -10551,11 +10602,11 @@ public class Main extends Activity {
             if (side) { px = D + 20; pw = w - px; py = (h - plH) / 2; }
             else {
                 py = h - plH;
-                if (showPlayer) place(p, new Avenue.Rule(this, Avenue.line(LIGHT)), 0, py - 1, w, 1);
+                if (player) place(p, new Avenue.Rule(this, Avenue.line(LIGHT)), 0, py - 1, w, 1);
             }
         } else py = (h - plH) / 2;
         carGauge = null; mapGauge = null;
-        if (showPlayer) avPlayer(p, px, py, pw, plH);
+        if (player) avPlayer(p, px, py, pw, plH);
         return p;
     }
 
@@ -10563,11 +10614,11 @@ public class Main extends Activity {
         View area = new View(this);
         area.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         area.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
-        place(p, area, x, y, w, 72);
+        place(p, area, x, y, w, 54);
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         playerArt.setTile(LIGHT ? 0x14000000 : 0x1FFFFFFF);
         playerArt.setTileCorner(0.03f);
-        place(p, playerArt, x, y + 12, 58, 58);
+        place(p, playerArt, x, y, 50, 50);
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
         t.setGravity(Gravity.CENTER_VERTICAL);
@@ -10580,15 +10631,15 @@ public class Main extends Activity {
         artistTv.setPadding(0, (int) (3 * s), 0, 0);
         t.addView(trackTv, new LinearLayout.LayoutParams(-1, -2));
         t.addView(artistTv, new LinearLayout.LayoutParams(-1, -2));
-        place(p, t, x + 72, y + 10, w - 72, 62);
+        place(p, t, x + 62, y - 2, w - 62, 54);
         sourceTv = tv("", 10, MUTED, true);
         faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), TEXT);
-        place(p, faroBar, x, y + 80, w - 84, 18);
+        place(p, faroBar, x, y + 57, w - 84, 18);
         timePosTv = tv("", 11, MUTED, false);
         timePosTv.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         timePosTv.setSingleLine(true);
-        place(p, timePosTv, x + w - 80, y + 79, 80, 20);
-        float gap = 8, bw = (w - 2 * gap) / 3, by = y + h - 48;
+        place(p, timePosTv, x + w - 80, y + 56, 80, 20);
+        float gap = 8, bw = (w - 2 * gap) / 3, by = y + h - 42;
         for (int i = 0; i < 3; i++) {
             FrameLayout b = new FrameLayout(this);
             b.setBackgroundDrawable(Avenue.key(LIGHT, RED, s));
@@ -10600,7 +10651,7 @@ public class Main extends Activity {
                 b.addView(playIc, lp);
             } else b.addView(new Faro.Icon(this, i == 0 ? Faro.I_PREV : Faro.I_NEXT, TEXT), lp);
             b.setOnClickListener(mediaClick(i == 0 ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : i == 1 ? KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE : KeyEvent.KEYCODE_MEDIA_NEXT));
-            place(p, b, x + i * (bw + gap), by, bw, 48);
+            place(p, b, x + i * (bw + gap), by, bw, 42);
         }
         renderTrack();
     }

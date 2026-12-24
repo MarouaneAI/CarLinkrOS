@@ -58,7 +58,7 @@ final class Avenue {
 
     static void paint(Canvas c, float w, float h, boolean light, int accent) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
-        int[] col = light ? new int[]{0xFFF4F5F6, 0xFFE9EBED, 0xFFDADDE0} : new int[]{0xFF1A1C1F, 0xFF0F1012, 0xFF08090A};
+        int[] col = light ? new int[]{0xFFF4F5F6, 0xFFE9EBED, 0xFFDADDE0} : new int[]{0xFF161A21, 0xFF0C0F14, 0xFF06080B};
         p.setShader(new LinearGradient(0, 0, 0, h, col, new float[]{0, 0.45f, 1}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, w, h, p);
     }
@@ -75,7 +75,7 @@ final class Avenue {
     /** Knopvlak: licht verloop van boven naar beneden; ingedrukt kleurt het naar het accent. */
     static Drawable key(boolean l, int accent, float s) {
         GradientDrawable n = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            l ? new int[]{0xFFFFFFFF, 0xFFEBEDEF} : new int[]{0xFF2A2D31, 0xFF191B1E});
+            l ? new int[]{0xFFFFFFFF, 0xFFEBEDEF} : new int[]{0xFF343A42, 0xFF171A1F});
         GradientDrawable d = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{a(accent, 0x59), a(accent, 0xB3)});
         for (GradientDrawable g : new GradientDrawable[]{n, d}) {
             g.setCornerRadius(R * s);
@@ -94,6 +94,82 @@ final class Avenue {
         sl.addState(new int[]{android.R.attr.state_pressed}, pressed);
         sl.addState(new int[]{}, normal);
         return sl;
+    }
+
+    /** Hoogte van de gloeiende lijn onder een tegel en de ruimte voor de gloed eronder (ontwerpeenheden). */
+    static final int GLOW = 3, SPILL = 7;
+
+    /** Tegel zoals op het beginscherm: grijs verloop, lichte rand en onderaan een gloeiende lijn in de accentkleur. */
+    static void panel(Canvas c, Paint p, float x, float y, float w, float h, int accent, boolean light, float k) {
+        float t = Math.max(1, Math.round(k)), g = Math.max(2, GLOW * k), sp = SPILL * k;
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFFFFFFFF);
+        p.setShader(new LinearGradient(x, y, x + w * 0.35f, y + h, light ? new int[]{0xFFFFFFFF, 0xFFF3F4F6, 0xFFE3E6E9} : new int[]{0xFF343A42, 0xFF1C2026, 0xFF101318},
+            new float[]{0, 0.42f, 1}, Shader.TileMode.CLAMP));
+        c.drawRect(x, y, x + w, y + h, p);
+        p.setShader(null);
+        p.setColor(light ? 0x33000000 : 0x4DFFFFFF);
+        c.drawRect(x, y, x + w, y + t, p);
+        p.setColor(light ? 0x24000000 : 0x2EFFFFFF);
+        c.drawRect(x, y, x + t, y + h, p);
+        c.drawRect(x + w - t, y, x + w, y + h, p);
+        p.setColor(0xFFFFFFFF);
+        p.setShader(new LinearGradient(0, y + h - g - 16 * k, 0, y + h - g, a(accent, 0), a(accent, light ? 0x30 : 0x52), Shader.TileMode.CLAMP));
+        c.drawRect(x, y + h - g - 16 * k, x + w, y + h - g, p);
+        p.setShader(new LinearGradient(0, y + h, 0, y + h + sp, a(accent, light ? 0x40 : 0x66), a(accent, 0), Shader.TileMode.CLAMP));
+        c.drawRect(x, y + h, x + w, y + h + sp, p);
+        p.setShader(null);
+        glowLine(c, p, x, y + h - g, w, g, accent, light);
+    }
+
+    /** Lijn in de accentkleur die naar het midden toe oplicht. */
+    static void glowLine(Canvas c, Paint p, float x, float y, float w, float h, int accent, boolean light) {
+        int e = ink(accent, light), m = light ? e : mix(accent, 0xFFFFFFFF, 0.45f);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFFFFFFFF);
+        p.setShader(new LinearGradient(x, 0, x + w, 0, new int[]{e, m, e}, null, Shader.TileMode.CLAMP));
+        c.drawRect(x, y, x + w, y + h, p);
+        p.setShader(null);
+    }
+
+    static int mix(int a, int b, float f) {
+        int r = 0xFF;
+        for (int sh = 16; sh >= 0; sh -= 8) r = (r << 8) | Math.round(((a >> sh) & 255) * (1 - f) + ((b >> sh) & 255) * f);
+        return r;
+    }
+
+    static final class Tile extends View {
+        private final int accent;
+        private final boolean light;
+        private final float k;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
+        Tile(Context c, float scale, int accent, boolean light) { super(c); k = scale; this.accent = accent; this.light = light; }
+        @Override protected void onDraw(Canvas c) { panel(c, p, 0, 0, getWidth(), getHeight() - SPILL * k, accent, light, k); }
+    }
+
+    /** Rond schildje met pictogram dat over de hoek van een tegel valt. */
+    static Drawable badge(boolean l, float s) {
+        GradientDrawable d = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, l ? new int[]{0xFFFFFFFF, 0xFFE6E9EC} : new int[]{0xFF2B3037, 0xFF0E1115});
+        d.setShape(GradientDrawable.OVAL);
+        d.setStroke(Math.max(1, Math.round(1.5f * s)), l ? 0xFF8A9097 : 0xFFC9CED4);
+        return d;
+    }
+
+    /** Bladzijdestippen; de huidige in de accentkleur. */
+    static final class Dots extends View {
+        int n, cur;
+        private final int accent;
+        private final boolean light;
+        private final float k;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Dots(Context c, float scale, int accent, boolean light) { super(c); k = scale; this.accent = accent; this.light = light; }
+        @Override protected void onDraw(Canvas c) {
+            float st = 14 * k, x = getWidth() / 2f - st * (n - 1) / 2f, y = getHeight() / 2f;
+            for (int i = 0; i < n; i++) {
+                p.setColor(i == cur ? ink(accent, light) : light ? 0x59000000 : 0x66FFFFFF);
+                c.drawCircle(x + i * st, y, (i == cur ? 3.4f : 2.6f) * k, p);
+            }
+        }
     }
 
     /** Dunne lijn die aan de uiteinden wegloopt. */
@@ -125,15 +201,24 @@ final class Avenue {
     static void bar(Canvas c, Paint p, float x, float y, float w, float h, int cells, int accent, boolean light, float k) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(0xFFFFFFFF);
-        p.setShader(new LinearGradient(0, y, 0, y + h, light ? new int[]{0xFFFBFBFC, 0xFFE3E5E8} : new int[]{0xFF202327, 0xFF0C0D0F}, null, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, y, 0, y + h, light ? new int[]{0xFFFBFBFC, 0xFFE3E5E8} : new int[]{0xFF1D2127, 0xFF090B0E}, null, Shader.TileMode.CLAMP));
         c.drawRect(x, y, x + w, y + h, p);
-        float t = Math.max(1, Math.round(1.5f * k)), d = Math.max(1, Math.round(k));
-        p.setShader(new LinearGradient(0, y + t, 0, y + h * 0.94f, new int[]{a(accent, 0xC0), a(accent, 0x55), a(accent, 0)}, new float[]{0, 0.55f, 1}, Shader.TileMode.CLAMP));
+        float t = Math.max(1, Math.round(2 * k)), d = Math.max(1, Math.round(k));
+        int v = light ? 0x000000 : 0xFFFFFF;
+        p.setShader(new LinearGradient(0, y + t, 0, y + h, new int[]{a(v, 0), a(v, 0x4D), a(v, 0)}, null, Shader.TileMode.CLAMP));
         for (int i = 1; i < cells; i++) {
             float dx = Math.round(x + w * i / cells);
-            c.drawRect(dx, y, dx + d, y + h * 0.94f, p);
+            c.drawRect(dx, y + t, dx + d, y + h, p);
         }
-        p.setShader(new LinearGradient(x, 0, x + w, 0, new int[]{a(accent, 0x30), accent, accent, a(accent, 0x30)}, new float[]{0, 0.14f, 0.86f, 1}, Shader.TileMode.CLAMP));
+        // de lijn boven de balk licht in het midden op, met een zachte gloed eronder
+        p.setShader(new android.graphics.RadialGradient(x + w / 2, y, w * 0.42f, a(accent, light ? 0x38 : 0x59), a(accent, 0), Shader.TileMode.CLAMP));
+        c.save();
+        c.clipRect(x, y, x + w, y + h);
+        c.scale(1, h * 0.55f / (w * 0.42f), x + w / 2, y);   // platte ellips, zodat de gloed zacht uitloopt
+        c.drawRect(x, y, x + w, y + w * 0.42f, p);
+        c.restore();
+        int e = ink(accent, light), hi = light ? e : mix(accent, 0xFFFFFFFF, 0.55f);
+        p.setShader(new LinearGradient(x, 0, x + w, 0, new int[]{a(e, 0x4D), e, hi, e, a(e, 0x4D)}, new float[]{0, 0.25f, 0.5f, 0.75f, 1}, Shader.TileMode.CLAMP));
         c.drawRect(x, y, x + w, y + t, p);
         p.setShader(null);
     }
@@ -143,8 +228,11 @@ final class Avenue {
         private final boolean left;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
+        private final int color;
+        private final float s;
         Chevron(Context c, boolean left, int color, float s) {
             super(c);
+            this.color = color; this.s = s;
             this.left = left;
             p.setColor(color);
             p.setStyle(Paint.Style.STROKE);
@@ -153,7 +241,12 @@ final class Avenue {
             p.setStrokeJoin(Paint.Join.MITER);
         }
         @Override protected void onDraw(Canvas c) {
-            float cx = getWidth() / 2f, cy = getHeight() / 2f, h = getHeight() * 0.21f, w = h * 0.62f * (left ? -1 : 1);
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, b = Math.min(getWidth(), getHeight()) / 2f - 4 * s, h = b * 0.42f, w = h * 0.62f * (left ? -1 : 1);
+            p.setStrokeWidth(Math.max(1, s));
+            p.setColor(a(color, 0x80));
+            c.drawRect(cx - b, cy - b, cx + b, cy + b, p);
+            p.setStrokeWidth(2.2f * s);
+            p.setColor(color);
             path.reset();
             path.moveTo(cx - w, cy - h);
             path.lineTo(cx + w, cy);
@@ -235,7 +328,18 @@ final class Avenue {
         p.setStrokeWidth(Math.max(1, r * 0.010f));
         p.setColor(light ? 0x40000000 : 0x40FFFFFF);
         RF.set(cx - r, cy - r, cx + r, cy + r);
+        c.drawArc(RF, 0, 360, false, p);
+        p.setColor(light ? 0x73000000 : 0x8CFFFFFF);
         c.drawArc(RF, A0, SW, false, p);
+        float ri = r * 0.79f;
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFFFFFFFF);
+        p.setShader(new LinearGradient(0, cy - ri, 0, cy + ri, light ? new int[]{0xFFFFFFFF, 0xFFE4E7EA} : new int[]{0xFF2A2F36, 0xFF0C0E12}, null, Shader.TileMode.CLAMP));
+        c.drawCircle(cx, cy, ri, p);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setColor(light ? 0x59000000 : 0x73FFFFFF);
+        c.drawCircle(cx, cy, ri, p);
         if (frac > 0.002f) {
             p.setStrokeWidth(Math.max(2, r * 0.026f));
             p.setColor(acc);
@@ -259,14 +363,14 @@ final class Avenue {
             int marks = Math.round(max / 20f), every = marks > 8 ? 2 : 1;
             for (int i = 0; i <= marks; i += every) {
                 double an = Math.toRadians(A0 + SW * i / marks);
-                c.drawText(String.valueOf(i * 20), cx + (float) Math.cos(an) * r * 0.69f, cy + (float) Math.sin(an) * r * 0.69f + r * 0.04f, p);
+                c.drawText(String.valueOf(i * 20), cx + (float) Math.cos(an) * r * 0.64f, cy + (float) Math.sin(an) * r * 0.64f + r * 0.04f, p);
             }
             double an = Math.toRadians(A0 + SW * frac);
             float cs = (float) Math.cos(an), sn = (float) Math.sin(an);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(Math.max(2, r * 0.028f));
             p.setColor(acc);
-            c.drawLine(cx + cs * r * 0.44f, cy + sn * r * 0.44f, cx + cs * r * 0.94f, cy + sn * r * 0.94f, p);
+            c.drawLine(cx + cs * r * 0.50f, cy + sn * r * 0.50f, cx + cs * r * 0.94f, cy + sn * r * 0.94f, p);
             p.setStyle(Paint.Style.FILL);
         }
         boolean small = mode == 1;
@@ -304,9 +408,14 @@ final class Avenue {
             rect(c, m, 3.6f * u, 3 * u, 2 * u, muted); rect(c, m + 5 * u, 3.6f * u, 3 * u, 2 * u, muted);
             rect(c, w - m - 7 * u, 3.6f * u, 7 * u, 2 * u, muted);
             rect(c, 0, th - 0.4f * u, w, Math.max(1, 0.4f * u), light ? 0x33000000 : 0x40FFFFFF);
-            float top = th + m, bot = h - dh - m, mx = m, my, mw, mh, px, py, pw, ph;
-            if (portrait) { px = m; py = top; pw = w - 2 * m; ph = (bot - top) * 0.44f; my = py + ph + m; mw = pw; mh = bot - my; }
-            else { my = top; mw = w * 0.52f; mh = bot - top; px = mx + mw + m; py = top; pw = w - m - px; ph = mh; }
+            float top = th + m, bot = h - dh - m - 1.5f * u, mx = m, my, mw, mh, px, py, pw, ph, qx, qy, qw, qh, g = 3.5f * u, pk = Math.max(0.6f, u * 0.45f);
+            if (portrait) { py = qy = top; px = m; pw = qw = (w - 2 * m - g) / 2; ph = qh = (bot - top) * 0.40f; qx = px + pw + g; my = py + ph + g; mw = w - 2 * m; mh = bot - my; }
+            else { my = top; mw = w * 0.56f; mh = bot - top; px = qx = mx + mw + g; py = top; pw = qw = w - m - px; ph = mh * 0.60f; qy = py + ph + g; qh = mh - ph - g; }
+            panel(c, p, mx, my, mw, mh, accent, light, pk);
+            panel(c, p, px, py, pw, ph, accent, light, pk);
+            panel(c, p, qx, qy, qw, qh, accent, light, pk);
+            rect(c, mx + mw / 2 - 7 * u, my + 2.4f * u, 14 * u, 2 * u, text);
+            my += 6.5f * u; mh -= 6.5f * u + GLOW * pk;
             rect(c, mx, my, mw, mh, light ? 0xFFDCE3DE : 0xFF1C2126);
             c.save();
             c.clipRect(mx, my, mx + mw, my + mh);
@@ -320,14 +429,13 @@ final class Avenue {
             c.drawLine(mx + mw * 0.36f, my + mh, mx + mw * 0.31f, my + mh * 0.60f, p);
             c.drawLine(mx + mw * 0.31f, my + mh * 0.60f, mx + mw, my + mh * 0.38f, p);
             c.restore();
-            boolean side = pw > ph * 1.5f;
-            float r = side ? Math.min(ph * 0.42f, pw * 0.22f) : Math.min(pw * 0.40f, ph * 0.29f), gx = side ? px + pw * 0.25f : px + pw / 2, gy = side ? py + ph * 0.52f : py + r + 3 * u;
-            gauge(c, p, gx, gy, r, 0.36f, 200, "72", "km/h", 2, accent, text, muted, light);
-            float bx = side ? px + pw * 0.54f : px, bw = side ? pw * 0.46f : pw, by = side ? py + ph * 0.30f : gy + r + 1 * u;
-            rect(c, bx + bw * 0.25f, by, bw * 0.5f, 2.6f * u, text);
-            rect(c, bx + bw * 0.33f, by + 4.6f * u, bw * 0.34f, 1.8f * u, muted);
-            float kw = (bw - 2 * 1.5f * u) / 3, ky = by + 10 * u;
-            for (int i = 0; i < 3; i++) rect(c, bx + i * (kw + 1.5f * u), ky, kw, 8 * u, light ? 0xFFF7F8F9 : 0xFF26292D);
+            float r = Math.min(pw * 0.40f, ph * 0.40f);
+            gauge(c, p, px + pw / 2, py + ph * 0.50f, r, 0.36f, 200, "72", "km/h", 2, accent, text, muted, light);
+            rect(c, qx + 2 * u, qy + 3 * u, Math.min(8 * u, qh * 0.4f), Math.min(8 * u, qh * 0.4f), muted);
+            rect(c, qx + 13 * u, qy + 4 * u, qw * 0.45f, 2.4f * u, text);
+            rect(c, qx + 13 * u, qy + 8 * u, qw * 0.30f, 1.8f * u, muted);
+            float kw = (qw - 7 * u) / 3, kh = Math.min(7 * u, qh * 0.3f), ky = qy + qh - kh - 3 * u;
+            for (int i = 0; i < 3; i++) rect(c, qx + 2 * u + i * (kw + 1.5f * u), ky, kw, kh, light ? 0xFFFFFFFF : 0xFF3A4048);
             bar(c, p, 0, h - dh, w, dh, 6, accent, light, Math.max(1, u * 0.7f));
             for (int i = 0; i < 6; i++) { p.setStyle(Paint.Style.FILL); p.setColor(text); float s = 3.6f * u, x = w * (i + 0.5f) / 6; c.drawRect(x - s / 2, h - dh / 2 - s / 2, x + s / 2, h - dh / 2 + s / 2, p); }
             c.restore();
