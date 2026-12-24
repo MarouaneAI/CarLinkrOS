@@ -2451,3 +2451,4 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	{} temasında oynatıcı hız göstergesinin altındadır
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Aracının fotoğrafını eklemediğin sürece görünen araba (karttaki «Fotoğrafın» düğmesi).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Boyutunu ve sol alt köşedeki yerini geri getirir. Harita üzerinde sürüklenebilir ve tutamağıyla büyütülüp küçültülebilir
+Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Aracının fabrika çıkışı radyosu gibi: solda harita, sağda hız, müzik, araç ve bakım paneli, altta ise senin renginde tam genişlikte bir çubuk.

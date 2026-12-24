@@ -2450,3 +2450,4 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	В теме {} плеер находится под спидометром
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Машина, которая показывается, пока вы не добавите фото своего автомобиля (кнопка «Ваше фото» на карточке).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Возвращает исходный размер и левый нижний угол. На карте его можно перетаскивать и менять размер за ручку
+Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Как штатная магнитола вашего автомобиля: слева карта, справа панель со скоростью, музыкой, автомобилем и обслуживанием, а внизу полоса во всю ширину вашего цвета.

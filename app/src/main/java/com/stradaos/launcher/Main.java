@@ -10608,14 +10608,14 @@ public class Main extends Activity {
     private View avCarPage(float w, float h) {
         FrameLayout p = new FrameLayout(this);
         boolean side = w > h * 1.5f;
-        float ih = side ? h : h - 118, iw = side ? w * 0.52f : w;
+        float ih = side ? h : h - 88, iw = side ? w * 0.52f : w;
         Bitmap photo = CarPhoto.load(this);
         boolean cut = false;
         if (photo != null) {
             try { cut = CarPhoto.hasTransparency(photo); } catch (Throwable ignored) { }
             if (!cut) photo = CarPhoto.cardCrop(photo, (int) (iw * s), (int) (ih * s), Avenue.R * s);
         }
-        View car = new Arco.Car(this, photo, cut, Carbono.car(prefs.getString("carb_car", "silver")), LIGHT, RED);
+        View car = new Arco.Car(this, photo, cut, Carbono.car(prefs.getString("carb_car", "silver")), LIGHT, LIGHT ? 0xFF8A8F96 : 0xFF565C66);
         car.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_VEHICLE); } });
         car.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { photoMenu(); return true; } });
         place(p, car, 0, 0, iw, ih);
@@ -10686,6 +10686,14 @@ public class Main extends Activity {
         }
         float rh = Math.max(58, Math.min(78, avMaintH / 5));
         int n = Math.min(items.size(), (int) (avMaintH / rh));
+        if (n * rh + 60 <= avMaintH) {
+            TextView add = tv("Toca para agregar uno", 14, TEXT, true);
+            add.setGravity(Gravity.CENTER);
+            add.setSingleLine(true);
+            add.setBackgroundDrawable(Avenue.key(LIGHT, RED, s));
+            add.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_MAINT); } });
+            place(avMaintBox, add, 0, avMaintH - 48, avMaintW, 48);
+        }
         for (int k = 0; k < n; k++) {
             float f = (float) items.get(k)[0];
             final int idx = (int) items.get(k)[1];

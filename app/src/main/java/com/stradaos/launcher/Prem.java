@@ -46,6 +46,8 @@ final class Prem {
     /** CarLinkr: eigen themanamen; de interne id's blijven gelijk, zodat instellingen en back-ups blijven werken. */
     static String name(String id) { return Avenue.ID.equals(id) ? "Avenue" : Arco.ID.equals(id) ? "Orbit" : Cobalto.ID.equals(id) ? "Metro" : Faro.ID.equals(id) ? "Route" : Carbono.ID.equals(id) ? "Track" : Cards.ID.equals(id) ? "Tiles" : Cockpit.ID.equals(id) ? "Pilot" : Mirage.ID.equals(id) ? "Frost" : Cristal.ID.equals(id) ? "Clear" : "Skyline"; }
     static String desc(String id) {
+        if (Avenue.ID.equals(id))
+            return "Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.";
         if (Arco.ID.equals(id))
             return "Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.";
         if (Cristal.ID.equals(id))

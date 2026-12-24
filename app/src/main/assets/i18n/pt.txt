@@ -2452,3 +2452,4 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Com {} o player fica abaixo do velocímetro
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	O carro que aparece enquanto você não coloca a foto do seu veículo (botão «Sua foto» do cartão).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Volta ao tamanho original e ao canto inferior esquerdo. Sobre o mapa ele pode ser arrastado e aumentado ou diminuído pela alça
+Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Como o rádio de fábrica do teu carro: mapa à esquerda, um painel com velocidade, música, veículo e manutenção à direita, e uma barra a toda a largura em baixo com a tua cor.
