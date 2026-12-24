@@ -3633,7 +3633,7 @@ public class Main extends Activity {
         boolean hasPanel = nBtn > 0 || wx;
         final float panelY = hasPanel ? mapH - 96 : mapH, panelW = mapW - 24 - insL - insR;
         final FrameLayout panel = new FrameLayout(this);
-        panel.setBackground(round(faroT ? Faro.glass(LIGHT) : (CARD & 0x00FFFFFF) | 0xEB000000, 16));
+        panel.setBackground(round(faroT ? Faro.glass(LIGHT) : (CARD & 0x00FFFFFF) | 0xEB000000, premium && Prem.avenue() ? Avenue.R : 16));
         place(card, panel, 12 + insL, panelY, panelW, 84);
         if (!hasPanel) panel.setVisibility(View.GONE);
 
@@ -3756,7 +3756,7 @@ public class Main extends Activity {
         // Android Auto / CarPlay plegables: una flechita los esconde para ver todo el mapa (Druids07, idea de Andrés).
         // Tocar o deslizar la flechita hacia arriba los muestra; hacia abajo (o deslizar los botones) los esconde.
         final FrameLayout handle = new FrameLayout(this);
-        handle.setBackground(round(faroT ? Faro.glass(LIGHT) : (CARD & 0x00FFFFFF) | 0xEB000000, 11));
+        handle.setBackground(round(faroT ? Faro.glass(LIGHT) : (CARD & 0x00FFFFFF) | 0xEB000000, premium && Prem.avenue() ? Avenue.R : 11));
         final ImageView chev = icon("chevron_right", 18);
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s));
         clp.gravity = Gravity.CENTER;
@@ -10447,7 +10447,7 @@ public class Main extends Activity {
         place(board, timeTv, W / 2 - 60, 0, 120, cbTopH);
         place(board, new Avenue.Rule(this, Avenue.line(LIGHT)), 0, cbTopH - 1, W, 1);
         obdShortDate = true;
-        obdBarAttach(board, new View[]{left}, timeTv, Float.NaN, 0, cbTopH, false);
+        obdBarAttach(board, new View[]{left}, null, W / 2 - 32 * Math.max(1, FONT), 0, cbTopH, false);   // hasta la hora, que va centrada
     }
 
     /** Android Auto y CarPlay: dos teclas rectangulares debajo del mapa. */
@@ -10579,7 +10579,8 @@ public class Main extends Activity {
             FrameLayout q = new FrameLayout(this);
             float qh = avQH - AV_HEAD - 4 - 12;
             place(board, q, avQX + in, avQY + AV_HEAD + 4, avQW - 2 * in, qh);
-            avPlayer(q, 0, Math.max(0, (qh - AV_PL) / 2), avQW - 2 * in, AV_PL);
+            if (qh > AV_PL + 60) avPlayer(q, 0, 6, avQW - 2 * in, qh - 10);
+            else avPlayer(q, 0, Math.max(0, (qh - AV_PL) / 2), avQW - 2 * in, AV_PL);
             avBadge(avQX, avQY, "music_note");
         }
     }
@@ -10611,14 +10612,17 @@ public class Main extends Activity {
     }
 
     private void avPlayer(FrameLayout p, float x, float y, float w, float h) {
+        // alto de sobra (vertical): carátula grande y textos centrados debajo
+        final boolean tall = h > AV_PL + 60;
+        final float art = tall ? Math.min(w * 0.72f, h - 54 - 22 - 42 - 18) : 50, ty = tall ? y + art + 6 : y - 2;
         View area = new View(this);
         area.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         area.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
-        place(p, area, x, y, w, 54);
+        place(p, area, x, y, w, tall ? art + 60 : 54);
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         playerArt.setTile(LIGHT ? 0x14000000 : 0x1FFFFFFF);
         playerArt.setTileCorner(0.03f);
-        place(p, playerArt, x, y, 50, 50);
+        place(p, playerArt, tall ? x + (w - art) / 2 : x, y, art, art);
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
         t.setGravity(Gravity.CENTER_VERTICAL);
@@ -10629,16 +10633,17 @@ public class Main extends Activity {
         artistTv.setSingleLine(true);
         artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         artistTv.setPadding(0, (int) (3 * s), 0, 0);
+        if (tall) { trackTv.setGravity(Gravity.CENTER); artistTv.setGravity(Gravity.CENTER); }
         t.addView(trackTv, new LinearLayout.LayoutParams(-1, -2));
         t.addView(artistTv, new LinearLayout.LayoutParams(-1, -2));
-        place(p, t, x + 62, y - 2, w - 62, 54);
+        if (tall) place(p, t, x, ty, w, 54); else place(p, t, x + 62, ty, w - 62, 54);
         sourceTv = tv("", 10, MUTED, true);
         faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), TEXT);
-        place(p, faroBar, x, y + 57, w - 84, 18);
+        place(p, faroBar, x, ty + 59, w - 84, 18);
         timePosTv = tv("", 11, MUTED, false);
         timePosTv.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         timePosTv.setSingleLine(true);
-        place(p, timePosTv, x + w - 80, y + 56, 80, 20);
+        place(p, timePosTv, x + w - 80, ty + 58, 80, 20);
         float gap = 8, bw = (w - 2 * gap) / 3, by = y + h - 42;
         for (int i = 0; i < 3; i++) {
             FrameLayout b = new FrameLayout(this);
@@ -10677,7 +10682,9 @@ public class Main extends Activity {
         carTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         carTv.setGravity(Gravity.CENTER_VERTICAL);
         float btn = 118;
-        place(p, carTv, x, y, side ? tw : tw - btn - 10, 30);
+        float nw = side ? tw : tw - btn - 10, need = carTv.getPaint().measureText(carTv.getText().toString()) + 2;
+        if (need > nw * s) carTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, carTv.getTextSize() * Math.max(0.68f, nw * s / need));
+        place(p, carTv, x, y, nw, 30);
         LinearLayout info = new LinearLayout(this);
         info.setGravity(Gravity.CENTER_VERTICAL);
         String plate = prefs.getString("plate", "");
