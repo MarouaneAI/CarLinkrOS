@@ -11141,16 +11141,28 @@ public class Main extends Activity {
         clp.leftMargin = (int) (8 * s);
         nameRow.addView(chip, clp);
         if (tag.length() == 0) chip.setVisibility(View.GONE);
-        if (prefs.getString("plate", "").length() > 0) {   // CarLinkr: het kenteken als plaatje
-            chip.setVisibility(View.GONE);
-            nameRow.addView(plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 18), clp);
-        }
+        // CarLinkr: het kenteken als plaatje op de regel eronder; naast de naam is er geen ruimte
+        boolean plate = prefs.getString("plate", "").length() > 0;
+        if (plate) chip.setVisibility(View.GONE);
         chipTv = chip;
         float btnW = 96;
         place(card, nameRow, p, 14, arCarW - 2 * p - btnW - 6, 26);
         float odo = odoKm();
         float textB = 44;
-        if (odo > 1) {
+        if (plate) {
+            LinearLayout pr = new LinearLayout(this);
+            pr.setGravity(Gravity.CENTER_VERTICAL);
+            pr.addView(plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 18));
+            if (odo > 1) {
+                TextView ot = tv("", 13, MUTED, false);
+                ot.setText(I18n.integer(Math.round(toUnit(odo))) + " " + unit());
+                ot.setPadding((int) (10 * s), 0, 0, 0);
+                pr.addView(ot);
+            }
+            float rh = Math.max(20, 17 * FONT);
+            place(card, pr, p, 44, arCarW - 2 * p - btnW - 6, rh);
+            textB = 44 + rh + 4;
+        } else if (odo > 1) {
             TextView ot = tv("", 13, MUTED, false);
             ot.setText(I18n.t("Odómetro") + " " + I18n.integer(Math.round(toUnit(odo))) + " " + unit());
             place(card, ot, p, 42, arCarW - 2 * p, 17 * FONT);
