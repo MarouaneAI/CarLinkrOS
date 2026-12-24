@@ -11,13 +11,17 @@ final class FgNote {
     private static final String CHANNEL = "pantalla";
 
     static Notification build(Context c, String title, String text) {
+        return build(c, CHANNEL, I18n.t("Música de la pantalla"), title, text);
+    }
+
+    static Notification build(Context c, String id, String name, String title, String text) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm.getNotificationChannel(CHANNEL) == null) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL, I18n.t("Música de la pantalla"), NotificationManager.IMPORTANCE_MIN);
+        if (nm.getNotificationChannel(id) == null) {
+            NotificationChannel ch = new NotificationChannel(id, name, NotificationManager.IMPORTANCE_MIN);
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
         }
-        return new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_launcher)
+        return new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_launcher)
             .setContentTitle(title).setContentText(text).setOngoing(true).build();
     }
 }

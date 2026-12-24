@@ -523,9 +523,8 @@ public class Main extends Activity {
         h.removeCallbacks(aaWait);
         try { if (mediaWatcher != null) mediaWatcher.stop(); } catch (Throwable ignored) { }
         try { if (hcn != null) hcn.stop(); } catch (Throwable ignored) { }
-        try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
-        odoRunning = false;
-        if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
+        Odo.onChange = null;
+        Odo.flush(prefs);
         Nav.shutdownTts();
         try { LinkServer.stop(); } catch (Throwable ignored) { }
         Guard.stopWatchdog();
@@ -546,7 +545,7 @@ public class Main extends Activity {
         if (videoCard != null) videoCard.onResume();
         Obd.addListener(obdWatch);
         obdEnsure("de vuelta en CarLinkrOS", true);
-        try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras CarLinkrOS estaba detrás
+        try { Odo.obd(this); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras CarLinkrOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
         immersive();
         if (SDK >= 23 && !askedPerms) {
@@ -728,8 +727,6 @@ public class Main extends Activity {
         if (req == REQ_BACKUP_W) { h.post(new Runnable() { public void run() { backupSave0(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_BACKUP_R) { h.post(new Runnable() { public void run() { backupRestore0(); } }); return; }
         if (req != 77 && req != 78) return;
-        try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
-        odoRunning = false;
         startOdo();
         stopGps();
         startGps();
@@ -884,7 +881,7 @@ public class Main extends Activity {
                 else if ("obd-elegir".equals(v)) obdDialogs().pickAdapter();
                 else if ("obd-usb".equals(v)) obdDialogs().pickUsb();
                 else if (v.startsWith("obd-addr:")) obdDialogs().choose(v.substring(9), "Prueba " + v.substring(9));
-                else if (v.startsWith("obd-vel-demo:")) { obdSpeedDemo = v.endsWith("1"); showSpeed(); }
+                else if (v.startsWith("obd-vel-demo:")) { obdSpeedDemo = Odo.demoCounts = v.endsWith("1"); showSpeed(); }
                 // 2.35: tarjeta del centro. centro:solo (solo mapa) | centro:mapa / centro:video (carrusel en esa página)
                 else if (v.startsWith("centro:")) {
                     String c = v.substring(7);
@@ -1460,24 +1457,23 @@ public class Main extends Activity {
                 else if ("odo-sim".equals(v)) {
                     // 300 posiciones a 25 m una de otra, una por segundo (90 km/h): deben sumar 7,5 km
                     float before = odoKm();
-                    odoLast = null;
+                    Odo.forget();
                     long t0 = System.currentTimeMillis();
                     float expect = 0;
                     Location prev = null;
                     for (int i = 0; i <= 300; i++) {
                         Location l = new Location(LocationManager.GPS_PROVIDER);
                         l.setLatitude(4.6 + i * 25 / 111320.0); l.setLongitude(-74.08); l.setTime(t0 + i * 1000L);
-                        odoStep(l);
+                        Odo.step(Main.this, l);
                         if (prev != null) expect += prev.distanceTo(l) / 1000f;
                         prev = l;
                     }
                     // un salto imposible (50 km en 1 s) no debe sumarse
                     Location j = new Location(LocationManager.GPS_PROVIDER);
                     j.setLatitude(5.05); j.setLongitude(-74.08); j.setTime(t0 + 301000L);
-                    odoStep(j);
-                    prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
-                    odoPending = 0;
-                    updateOilBadge();
+                    Odo.step(Main.this, j);
+                    Odo.flush(prefs);
+                    Odo.forget();
                     float got = odoKm() - before;
                     Guard.log("PRUEBA odo-sim: ok=" + (Math.abs(got - expect) < 0.05f && expect > 7) + " sumo=" + got + " esperado=" + expect);
                 }
@@ -2433,11 +2429,8 @@ public class Main extends Activity {
     private TextView oilValTv, oilLblTv;
     private ImageView oilIc;
     private View oilBar, oilBarBg;
-    private Location odoLast;
-    private float odoPending;
-    private long odoSavedAt;
 
-    private float odoKm() { return prefs.getFloat("odo_base_km", 0) + prefs.getFloat("odo_gps_m", 0) / 1000f; }
+    private float odoKm() { return Odo.km(prefs); }
     private boolean oilOn() { return prefs.getBoolean("oil_on", false); }
     private float oilNextKm() { return prefs.getFloat("oil_last_km", 0) + prefs.getFloat("oil_interval_km", 5000); }
     // Unidad de los mantenimientos (aceite, tareas, kilometraje del tablero). Todo se guarda en km; esto es lo que se
@@ -2457,94 +2450,26 @@ public class Main extends Activity {
         return I18n.integer(Math.round(toUnit(km))) + " " + unit();
     }
 
-    /** Distancia medida por el GPS (también con CarLinkrOS detrás de otras apps). */
-    private final LocationListener odoListener = new LocationListener() {
-        public void onLocationChanged(Location l) {
-            try { odoStep(l); } catch (Throwable ignored) { }
-        }
-        public void onStatusChanged(String p, int st, Bundle e) { }
-        public void onProviderEnabled(String p) { }
-        public void onProviderDisabled(String p) { }
-    };
-
-    private void odoStep(Location l) {
-        if (!validLoc(l)) return;
-        if (!odoNeeded()) return;
-        // con el escáner OBD entregando la velocidad, la distancia la pone el escáner (#52): el GPS no suma, pero
-        // sigue la posición para no sumar de golpe el tramo recorrido cuando el escáner se desconecte
-        if (obdDistOn()) { odoLast = l; return; }
-        if (l.hasAccuracy() && l.getAccuracy() > 40) return;
-        if (odoLast == null) { odoLast = l; return; }
-        float d = odoLast.distanceTo(l);
-        float dt = Math.max(1, (l.getTime() - odoLast.getTime()) / 1000f);
-        if (d < 20) return;                                 // ruido del GPS con el carro quieto
-        if (d / dt > 70) { odoLast = l; return; }           // salto imposible (> 250 km/h): se descarta
-        odoLast = l;
-        odoAdd(d);
-    }
-
-    /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
-    private void odoAdd(float d) {
-        odoPending += d;
-        long now = SystemClock.elapsedRealtime();
-        if (odoPending >= 200 || now - odoSavedAt > 60000) {
-            prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
-            odoPending = 0;
-            odoSavedAt = now;
-            updateOilBadge();
-        }
-    }
-
-    private boolean odoRunning;
-
-    /** El auto simulado no cuenta para el kilometraje ni la velocidad (salvo el ajuste de prueba). */
-    private boolean obdDemoAddr() {
-        return "demo".equals(prefs.getString("obd_addr", "demo")) && !obdSpeedDemo
-            && !(getPackageName().endsWith(".debug") && prefs.getBoolean("obd_speed_demo", false));
-    }
-
-    /** El escáner está entregando la velocidad ahora (última lectura dentro de Obd.DIST_GAP_MS, #120). */
-    private boolean obdDistOn() {
-        return obdOn() && Obd.status == Obd.LIVE && Obd.SPEED.has()
-            && SystemClock.elapsedRealtime() - Obd.SPEED.at <= Obd.DIST_GAP_MS && !obdDemoAddr();
-    }
-
-    /** El odómetro del auto llegó por el escáner hace poco (PID A6): el kilometraje es el del tablero, no estimado. */
-    private boolean odoFromCar() {
-        return obdOn() && Obd.ODO.has() && Obd.ODO.value > 0 && SystemClock.elapsedRealtime() - Obd.ODO.at < 120000
-            && !obdDemoAddr();
-    }
-
-    /**
-     * #52: kilometraje con el escáner OBD, sin internet. Si el auto entrega su odómetro (PID A6) se toma tal cual;
-     * si no, se suma lo recorrido con la velocidad del escáner (la misma que usa el tablero, así que se aleja menos
-     * del odómetro real que el GPS). Se llama con cada lectura del escáner y al volver a CarLinkrOS.
-     */
-    private void odoFromObd() {
-        double m = Obd.takeDistance();
-        if (!obdOn() || obdDemoAddr()) return;
-        if (odoFromCar()) {
-            float km = Obd.ODO.value;
-            if (Math.abs(km - prefs.getFloat("odo_base_km", -1)) >= 0.1f || prefs.getFloat("odo_gps_m", 0) != 0 || odoPending != 0) {
-                odoPending = 0;
-                prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).apply();
-                updateOilBadge();
-            }
-            return;
-        }
-        if (m > 0 && odoNeeded()) odoAdd((float) m);
-    }
-
-    /** Solo escucha el GPS en segundo plano si el recordatorio está activo. */
+    /** El kilometraje lo cuenta Odo, con un servicio que sigue detrás de otras apps (CarPlay, Waze). */
     private void startOdo() {
-        boolean want = odoNeeded();
-        if (want == odoRunning) return;
-        try {
-            if (want) lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 10, odoListener);
-            else lm.removeUpdates(odoListener);
-            odoRunning = want;
-        } catch (Throwable ignored) { }
-        odoLast = null;
+        Odo.onChange = odoChanged;
+        OdoService.sync(this);
+    }
+    private final Runnable odoChanged = new Runnable() { public void run() {
+        if (isFinishing()) return;
+        updateOilBadge();
+        TextView v = odoRowTv;
+        if (v != null && v.getWindowToken() != null) v.setText("≈ " + fmtDist(odoKm()));
+    }};
+    /** Ajustes → Mantenimientos → Kilometraje actual: el número sube solo mientras se maneja. */
+    private TextView odoRowTv;
+    private static TextView valueTv(View v, String start) {
+        if (v instanceof TextView) return ((TextView) v).getText().toString().startsWith(start) ? (TextView) v : null;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
+            TextView t = valueTv(((ViewGroup) v).getChildAt(i), start);
+            if (t != null) return t;
+        }
+        return null;
     }
 
     private void buildOilBadge(FrameLayout box, float oy, float ox) {
@@ -2660,7 +2585,7 @@ public class Main extends Activity {
     private void oilMenu() {
         if (!oilOn()) { oilSetup(); return; }
         float left = oilNextKm() - odoKm();
-        String head = (odoFromCar() ? I18n.t("Kilometraje del auto (escáner OBD)") + ": " : I18n.t("Kilometraje estimado") + ": ≈ ")
+        String head = (Odo.fromCar(this) ? I18n.t("Kilometraje del auto (escáner OBD)") + ": " : I18n.t("Kilometraje estimado") + ": ≈ ")
             + fmtDist(odoKm()) + "\n"
             + I18n.t("Último cambio") + ": " + fmtDist(prefs.getFloat("oil_last_km", 0)) + "\n"
             + I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm())
@@ -2763,7 +2688,7 @@ public class Main extends Activity {
     private void askOdo(final Runnable next) {
         askNumber(I18n.t("Kilometraje actual del tablero") + " (" + unit() + ")", prefs.contains("odo_base_km") ? toUnit(odoKm()) : -1, new NumCb() { public void on(float v) {
             prefs.edit().putFloat("odo_base_km", fromUnit(v)).putFloat("odo_gps_m", 0).apply();
-            odoPending = 0;
+            Odo.drop();
             updateOilBadge();
             if (next != null) next.run(); else if (settingsView != null) showSettings(settingsCat);
         }});
@@ -2784,7 +2709,7 @@ public class Main extends Activity {
         askNumber(I18n.t("Kilometraje del tablero al hacer el cambio") + " (" + unit() + ")", toUnit(odoKm()), new NumCb() { public void on(float v) {
             float km = fromUnit(v);
             prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).putFloat("oil_last_km", km).putFloat("oil_snooze_km", 0).apply();
-            odoPending = 0;
+            Odo.drop();
             updateOilBadge();
             toast(I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm()));
             if (settingsView != null) showSettings(settingsCat);
@@ -2802,7 +2727,7 @@ public class Main extends Activity {
         if (now < oilNextKm() || now < prefs.getFloat("oil_snooze_km", 0)) return false;
         oilDlg = new TB(this, dlg())
             .setTitle("Es hora del cambio de aceite")
-            .setMessage(I18n.t((odoFromCar() ? "El kilometraje del auto es " : "El kilometraje estimado es ≈ ") + fmtDist(now) + " y ya toca el cambio de aceite (cada " + fmtDist(prefs.getFloat("oil_interval_km", 5000)) + ").")
+            .setMessage(I18n.t((Odo.fromCar(this) ? "El kilometraje del auto es " : "El kilometraje estimado es ≈ ") + fmtDist(now) + " y ya toca el cambio de aceite (cada " + fmtDist(prefs.getFloat("oil_interval_km", 5000)) + ").")
                 + "\n\n" + I18n.t("¿Ya lo hiciste?"))
             .setPositiveButton("Ya lo hice", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { oilDone(); } })
             .setNegativeButton("Aún no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
@@ -2908,13 +2833,6 @@ public class Main extends Activity {
         String t = o.optString("t", "");
         for (String[] tp : MAINT_TEMPLATES) if (tp[0].equals(t)) return I18n.t(tp[1]);
         return I18n.t("Mantenimiento");
-    }
-
-    /** El odómetro estimado se necesita para el aceite o para alguna tarea por kilómetros. */
-    private boolean odoNeeded() {
-        if (oilOn()) return true;
-        for (org.json.JSONObject o : maint()) if (o.optDouble("km", 0) > 0) return true;
-        return false;
     }
 
     private double taskKmLeft(org.json.JSONObject o) { return o.optDouble("lkm", 0) + o.optDouble("km", 0) - odoKm(); }
@@ -3292,7 +3210,7 @@ public class Main extends Activity {
                 try { o.put("lkm", km); } catch (Throwable ignored) { }
                 // de paso corrige el kilometraje estimado con el real del tablero
                 prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).apply();
-                odoPending = 0;
+                Odo.drop();
                 save.run();
             }});
         } else save.run();
@@ -14202,7 +14120,7 @@ public class Main extends Activity {
     private float obdKmh() {
         if (!obdOn() || !prefs.getBoolean("obd_speed", true) || Obd.status != Obd.LIVE || !Obd.SPEED.has()) return Float.NaN;
         if (SystemClock.elapsedRealtime() - Obd.SPEED.at > 3000) return Float.NaN;
-        if (obdDemoAddr()) return Float.NaN;
+        if (Odo.demoAddr(this)) return Float.NaN;
         return Obd.SPEED.value;
     }
     private boolean obdSpeedDemo;
@@ -14215,7 +14133,7 @@ public class Main extends Activity {
     private float obdRpm() {
         if (!prefs.getBoolean("speedo_rpm", false) || !obdOn() || Obd.status != Obd.LIVE || !Obd.RPM.has()) return Float.NaN;
         if (SystemClock.elapsedRealtime() - Obd.RPM.at > 3000) return Float.NaN;
-        if (obdDemoAddr()) return Float.NaN;   // el auto simulado no cuenta, igual que la velocidad
+        if (Odo.demoAddr(this)) return Float.NaN;   // el auto simulado no cuenta, igual que la velocidad
         return Obd.RPM.value;
     }
 
@@ -17225,6 +17143,7 @@ public class Main extends Activity {
         else
             rowIc(k, "speed", "Kilometraje del tablero", "Escríbelo una vez y CarLinkrOS le suma lo que recorras con el GPS", I18n.t("Configurar"),
                 new Runnable() { public void run() { askOilUnit(new Runnable() { public void run() { askOdo(null); } }); } });
+        odoRowTv = valueTv(k, "≈ ");
         LinearLayout o = section(body, "Cambio de aceite");
         toggle(o, "Recordatorio de cambio de aceite", "Avisa cuando toca el cambio", oilOn(), new IntCb() { public void on(int i) {
             if (i == 1 && !prefs.contains("odo_base_km")) { oilSetup(); return; }
@@ -18888,8 +18807,7 @@ public class Main extends Activity {
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         applyThemeNow();
         applyAccent();
-        try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
-        odoRunning = false;
+        Odo.drop();
         startOdo();
         weatherAt = 0;
         rebuild();
@@ -21569,7 +21487,7 @@ public class Main extends Activity {
     /** Alertas graves: abren el panel aunque se esté en otra cosa (una vez por alerta); también avisa a las ventanas. */
     private final Obd.Listener obdWatch = new Obd.Listener() { public void onObd() {
         if (obdDlg != null) obdDlg.onObd();
-        try { odoFromObd(); } catch (Throwable ignored) { }
+        try { Odo.obd(Main.this); } catch (Throwable ignored) { }
         if (speedFromObd || !Float.isNaN(obdKmh())) showSpeed();   // velocímetro del inicio con la velocidad del escáner
         showRpm();
         crTickObd();
