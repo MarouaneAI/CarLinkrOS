@@ -72,7 +72,7 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
         <service android:name="com.stradaos.launcher.ObdService" android:exported="false"/>
         <!-- CarLinkr 1.3.0: kilometerteller, ook achter andere apps -->
-        <service android:name="com.stradaos.launcher.OdoService" android:exported="false"/>
+        <service android:name="com.stradaos.launcher.OdoService" android:exported="false" android:foregroundServiceType="location"/>
         <!-- 2.49 (#127, #128): la música USB de las pantallas FYT (com.syu.music) avisa al launcher por este servicio -->
         <service android:name="com.stradaos.launcher.FytMusicService" android:exported="true">
             <intent-filter>

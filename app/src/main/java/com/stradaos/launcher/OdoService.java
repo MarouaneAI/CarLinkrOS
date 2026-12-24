@@ -18,9 +18,17 @@ public class OdoService extends Service implements Obd.Listener {
     private static long failedAt = -60000;
 
     /** Zet de dienst aan of uit, naar wat er nu nodig is. */
-    static void sync(Context c) {
+    static void sync(Context c) { sync(c, false); }
+
+    /**
+     * Met het startscherm in beeld opnieuw starten, ook als hij al loopt: Android 11+ geeft een dienst die vanaf het
+     * aanzetten draait geen GPS als de locatie op "alleen tijdens gebruik" staat, tot hij vanuit een zichtbare app start.
+     */
+    static void renew(Context c) { sync(c, true); }
+
+    private static void sync(Context c, boolean visible) {
         boolean want = Odo.needed(Odo.prefs(c)) && Odo.allowed(c);
-        if (want == on || (want && android.os.SystemClock.elapsedRealtime() - failedAt < 60000)) return;
+        if ((want == on && !(want && visible)) || (want && android.os.SystemClock.elapsedRealtime() - failedAt < 60000)) return;
         try {
             Intent i = new Intent(c, OdoService.class);
             if (!want) c.stopService(i);

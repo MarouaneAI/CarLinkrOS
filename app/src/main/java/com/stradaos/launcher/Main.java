@@ -222,6 +222,8 @@ public class Main extends Activity {
         migrateOrSetup();
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
         testHook(getIntent());
+        // CarLinkr: vóór applyTheme, anders start de app rond schemering een minuut lang met de vaste uren
+        if (prefs.contains("sun_lat")) { sunLat = prefs.getFloat("sun_lat", 0); sunLon = prefs.getFloat("sun_lon", 0); }
         applyTheme();
         applyAccent();
         // escáner OBD-II: si está encendido y elegido, el monitor arranca con CarLinkrOS (alertas aunque no se mire)
@@ -251,7 +253,6 @@ public class Main extends Activity {
             if (!validLoc(ll)) ll = savedLoc();
             if (validLoc(ll)) { wLat = ll.getLatitude(); wLon = ll.getLongitude(); }
         } catch (Throwable ignored) { }
-        if (prefs.contains("sun_lat")) { sunLat = prefs.getFloat("sun_lat", 0); sunLon = prefs.getFloat("sun_lon", 0); }
         if (!Double.isNaN(wLat)) sunSpot(wLat, wLon);
         appsLocale = getResources().getConfiguration().locale;
         loadApps();
@@ -541,6 +542,7 @@ public class Main extends Activity {
         if (Trial.theme(this) != null) { h.removeCallbacks(trialTick); h.post(trialTick); }   // 2.51
         trialPollNow();   // 2.51: volvió del navegador o del celular con la prueba pedida
         resumed = true;
+        OdoService.renew(this);   // CarLinkr
         h.removeCallbacks(frontClear);
         h.postDelayed(frontClear, FRONT_CLEAR);
         front = true;
