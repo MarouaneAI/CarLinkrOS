@@ -88,11 +88,18 @@ final class Odo {
         if (l.hasAccuracy() && l.getAccuracy() > 40) return;
         if (last == null) { last = l; return; }
         float d = last.distanceTo(l);
-        float dt = Math.max(1, (l.getTime() - last.getTime()) / 1000f);
+        float dt = Math.max(1, secs(last, l));
         if (d < 20) return;                              // ruis van de GPS terwijl de auto stilstaat
         if (d / dt > 70) { last = l; return; }           // onmogelijke sprong (> 250 km/u)
         last = l;
         add(p, d);
+    }
+
+    /** Seconden tussen twee plekken, los van de klok: die verspringt als het scherm hem na het starten gelijkzet. */
+    private static float secs(Location a, Location b) {
+        if (Build.VERSION.SDK_INT >= 17 && a.getElapsedRealtimeNanos() > 0 && b.getElapsedRealtimeNanos() > 0)
+            return (b.getElapsedRealtimeNanos() - a.getElapsedRealtimeNanos()) / 1e9f;
+        return (b.getTime() - a.getTime()) / 1000f;
     }
 
     /** Telt meters op; opslaan om de 100 m of 30 s, want bij contact uit valt de stroom zomaar weg. */
