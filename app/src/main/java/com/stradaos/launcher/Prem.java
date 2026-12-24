@@ -10,10 +10,10 @@ import android.graphics.Canvas;
 final class Prem {
     private Prem() { }
 
-    static final String[] IDS = {Aurora.ID, Cobalto.ID, Arco.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID, Mirage.ID, Cristal.ID};
+    static final String[] IDS = {Aurora.ID, Cobalto.ID, Arco.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID, Mirage.ID, Cristal.ID, Avenue.ID};
     static String style = Aurora.ID;
 
-    static boolean known(String id) { return Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id) || Mirage.ID.equals(id) || Cristal.ID.equals(id) || Arco.ID.equals(id); }
+    static boolean known(String id) { return Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id) || Mirage.ID.equals(id) || Cristal.ID.equals(id) || Arco.ID.equals(id) || Avenue.ID.equals(id); }
 
     /** Temas premium que se regalan a todos (lanzamiento de la 2.24). Los que vengan después se desbloquean con una donación (Fase 3). */
     static boolean free(String id) { return known(id); }   // CarLinkr: alle thema's vrij (ook Arco uit 2.55)
@@ -33,17 +33,18 @@ final class Prem {
     static boolean cockpit() { return Cockpit.ID.equals(style); }
     /** Arco (2.55, #88): el velocímetro en arco que se desliza al mapa; usa las piezas de la familia Faro como Sport Cockpit. */
     static boolean arco() { return Arco.ID.equals(style); }
+    static boolean avenue() { return Avenue.ID.equals(style); }
     /** Mirage Glass (2.46): vidrio sobre un fondo elegido; no es de la familia Faro (arma todo con sus propias piezas). */
     static boolean mirage() { return Mirage.ID.equals(style); }
     /** Cristal (2.53): el mapa a pantalla completa con vidrio líquido encima; también arma todo con sus piezas. */
     static boolean cristal() { return Cristal.ID.equals(style); }
     /** Faro, Carbono, Premium Cards y Sport Cockpit comparten el mapa limpio y las piezas de las tarjetas. */
-    static boolean faroFam() { return faro() || carb() || cards() || cockpit() || arco(); }
+    static boolean faroFam() { return faro() || carb() || cards() || cockpit() || arco() || avenue(); }
     /** Solo Aurora tiene «Solo mapa» (Cobalto y Faro son fijos). */
     static boolean mapOnlyOk() { return Aurora.ID.equals(style); }
 
     /** CarLinkr: eigen themanamen; de interne id's blijven gelijk, zodat instellingen en back-ups blijven werken. */
-    static String name(String id) { return Arco.ID.equals(id) ? "Orbit" : Cobalto.ID.equals(id) ? "Metro" : Faro.ID.equals(id) ? "Route" : Carbono.ID.equals(id) ? "Track" : Cards.ID.equals(id) ? "Tiles" : Cockpit.ID.equals(id) ? "Pilot" : Mirage.ID.equals(id) ? "Frost" : Cristal.ID.equals(id) ? "Clear" : "Skyline"; }
+    static String name(String id) { return Avenue.ID.equals(id) ? "Avenue" : Arco.ID.equals(id) ? "Orbit" : Cobalto.ID.equals(id) ? "Metro" : Faro.ID.equals(id) ? "Route" : Carbono.ID.equals(id) ? "Track" : Cards.ID.equals(id) ? "Tiles" : Cockpit.ID.equals(id) ? "Pilot" : Mirage.ID.equals(id) ? "Frost" : Cristal.ID.equals(id) ? "Clear" : "Skyline"; }
     static String desc(String id) {
         if (Arco.ID.equals(id))
             return "Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.";
@@ -107,14 +108,15 @@ final class Prem {
             return b;
         }
         Canvas c = new Canvas(b);
-        if (arco()) Arco.paint(c, bw, bh, light, accent);
+        if (avenue()) Avenue.paint(c, bw, bh, light, accent);
+        else if (arco()) Arco.paint(c, bw, bh, light, accent);
         else if (cockpit()) Cockpit.paint(c, bw, bh, light, accent);
         else if (cards()) Cards.paint(c, bw, bh, light, accent);
         else if (carb()) Carbono.paint(c, bw, bh, light, accent);
         else if (faro()) Faro.paint(c, bw, bh, light, accent);
         else if (cob()) Cobalto.paint(c, bw, bh, light, accent);
         else Aurora.paint(c, bw, bh, light, accent);
-        if (arco()) { /* liso */ }
+        if (arco() || avenue()) { /* liso */ }
         else if (cockpit()) Aurora.grain(b, Cockpit.grain(light));
         else if (cards()) Aurora.grain(b, Cards.grain(light));
         else if (carb()) Carbono.texture(b, light);

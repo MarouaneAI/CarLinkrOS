@@ -94,7 +94,12 @@ public class FaroGauge extends View {
         postInvalidateOnAnimation();
     }
 
-    private int progColor() { return light ? text : cLight; }
+    /** Avenue: anillo con rayas en el color de acento (0 = el de siempre). */
+    private int ticks;
+    private final Paint pTick = new Paint(Paint.ANTI_ALIAS_FLAG);
+    void setTicks(int accent) { ticks = accent; invalidate(); }
+
+    private int progColor() { return ticks != 0 ? Avenue.ink(ticks, light) : light ? text : cLight; }
 
     @Override
     protected void onDraw(Canvas c) {
@@ -129,7 +134,7 @@ public class FaroGauge extends View {
         float w = getWidth(), h = getHeight(), cx = w / 2f, cy = h / 2f, d = Math.min(w, h);
         if (d <= 0) return;
         // brillo detrás del velocímetro en el modo claro (como la referencia)
-        if (light) {
+        if (light && ticks == 0) {
             pBg.setShader(new RadialGradient(cx, cy, d / 2f, new int[]{0xD9FFFFFF, 0x66FFFFFF, 0x00FFFFFF},
                 new float[]{0f, 0.6f, 1f}, Shader.TileMode.CLAMP));
             c.drawCircle(cx, cy, d / 2f, pBg);
@@ -138,6 +143,12 @@ public class FaroGauge extends View {
         String num = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
         String unit = mph ? "mph" : "km/h";
         if (mode == 0) { drawDigital(c, w, h, cx, cy, d, frac, num, unit); return; }
+        if (ticks != 0) {
+            float tr = d / 2f * 0.96f;
+            Avenue.gauge(c, pTick, cx, cy, tr, frac, max, num, unit, mode, ticks, text, muted, light);
+            drawLimit(c, cx + tr * 0.72f, cy + tr * 0.74f, tr * 0.18f);
+            return;
+        }
 
         float r = d / 2f * 0.80f;
         rect.set(cx - r, cy - r, cx + r, cy + r);
@@ -222,7 +233,7 @@ public class FaroGauge extends View {
         c.drawLine(x0, y, x1, y, pTrack);
         if (frac > 0.005f) {
             pProg.setShader(null);
-            pProg.setColor(light ? text : cMid);
+            pProg.setColor(ticks != 0 ? Avenue.ink(ticks, light) : light ? text : cMid);
             pProg.setStrokeWidth(Math.max(2f, d * 0.024f));
             c.drawLine(x0, y, x0 + lw * frac, y, pProg);
         }
