@@ -2451,3 +2451,5 @@ El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto�
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	恢复它的大小并放回左下角。在地图上可以拖动它，并用把手放大或缩小
 Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	如同原车收音机：左侧是地图，右侧面板显示车速、音乐、车辆和保养，底部是采用你所选颜色的通栏。
 Video	视频
+Vencida	已过期
+Vence el {}	到期日：{}
