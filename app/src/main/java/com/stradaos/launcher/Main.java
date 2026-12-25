@@ -20374,8 +20374,8 @@ public class Main extends Activity {
         chkRow(a, odo ? CK_OK : CK_FIX, "Kilometraje", odo ? "≈ " + fmtOdo(odoKm()) : "Todavía sin escribir",
             odo ? "En orden" : "Completar", new Runnable() { public void run() { askOdo(null); } });
         if (obdOn()) {
-            final boolean live = Obd.status == Obd.LIVE;
-            chkRow(a, live ? CK_OK : CK_FIX, "Escáner OBD-II", live ? "Conectado con el carro" : "Configurado, pero sin conexión. Enciende el contacto",
+            final boolean demo = "demo".equals(obdAddr()), live = !demo && Obd.status == Obd.LIVE;
+            chkRow(a, live ? CK_OK : CK_FIX, "Escáner OBD-II", live ? "Conectado con el carro" : demo ? "Auto simulado" : "Configurado, pero sin conexión. Enciende el contacto",
                 live ? "En orden" : "Revisar", new Runnable() { public void run() { settingsSub = "obd"; showSettings(C_VEHICLE); } });
         }
 
