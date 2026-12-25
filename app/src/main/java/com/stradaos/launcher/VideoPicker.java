@@ -397,7 +397,7 @@ class VideoPicker extends LinearLayout {
             if (sb.length() > 0) sb.insert(0, "  ›  ");
             sb.insert(0, k.label);
         }
-        crumb.setText(n.parent == null ? I18n.t("Almacenamientos") : sb.toString());
+        crumb.setText(n.parent == null ? I18n.t("Almacenamientos") : Priv.on ? "…" : sb.toString());
         if (rows.isEmpty()) { msg.setText(I18n.t("No hay videos en esta carpeta")); msg.setVisibility(VISIBLE); }
         else msg.setVisibility(GONE);
         // al subir, queda a la vista la carpeta de donde venía; al entrar, el video que suena
@@ -456,7 +456,7 @@ class VideoPicker extends LinearLayout {
             Node n = (Node) o;
             hd.thumb.setIcon(n.kind == 0 ? Thumb.FOLDER : n.kind == 1 ? Thumb.MEMORY : Thumb.USB);
             thumbs.cancel(hd.thumb);
-            hd.name.setText(n.label);
+            hd.name.setText(Priv.on ? n.kind == 1 ? I18n.t("Memoria de la pantalla") : n.kind == 0 ? Priv.name("", "Carpeta", p + 1) : I18n.t("Memoria USB") : n.label);
             hd.name.setTextColor(Main.TEXT);
             hd.sub.setText(n.total == 0 ? I18n.t("Sin videos") : n.total + " " + I18n.t("videos"));
             hd.arrow.setVisibility(VISIBLE);
@@ -466,7 +466,7 @@ class VideoPicker extends LinearLayout {
             hd.thumb.setIcon(Thumb.FILM);
             hd.thumb.setPlaying(now);
             thumbs.request(f, hd.thumb);
-            hd.name.setText(f.getName());
+            hd.name.setText(Priv.name(f.getName(), "Archivo", p + 1));
             hd.name.setTextColor(now ? Main.RED : Main.TEXT);
             hd.sub.setText(now ? I18n.t("Reproduciendo") : size(f.length()));
             hd.sub.setTextColor(Main.MUTED);

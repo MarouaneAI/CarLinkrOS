@@ -2559,3 +2559,10 @@ Ideas que combinan con tu pantalla	Pomysły pasujące do Twojego ekranu
 CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS liczy przejechane kilometry
 Modo privacidad activado	Tryb prywatności włączony
 Modo privacidad desactivado	Tryb prywatności wyłączony
+Apaga el modo privacidad para usar esto	Wyłącz tryb prywatności, aby tego użyć
+Canción de ejemplo	Przykładowy utwór
+Artista de ejemplo	Przykładowy wykonawca
+Archivo	Plik
+Carpeta	Folder
+Dispositivo	Urządzenie
+CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS pokazuje przykładowe dane zamiast twoich. Zapisane dane się nie zmieniają, a nawigacja działa dalej.\n\nDotknij ikony oka po prawej, aby ukryć ją na zdjęciu.\n\nCarLinkrOS nie może ukryć tego, co pokazują CarPlay, Android Auto, kamera, ekran telefonu i inne aplikacje. Sprawdź też, czy na zdjęciu twojego auta nie widać prawdziwej tablicy.

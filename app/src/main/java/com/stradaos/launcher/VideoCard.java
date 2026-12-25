@@ -560,7 +560,7 @@ public class VideoCard extends FrameLayout {
         if (list.isEmpty()) return;
         at = (i + list.size()) % list.size();
         File f = list.get(at);
-        title.setText((at + 1) + "/" + list.size() + " · " + f.getName());
+        title.setText((at + 1) + "/" + list.size() + (Priv.on ? "" : " · " + f.getName()));
         controls(true);
         prefs.edit().putString("video_last", f.getAbsolutePath()).putInt("video_pos", 0).apply();
         tries = 0;
@@ -764,7 +764,7 @@ public class VideoCard extends FrameLayout {
         }
         String d = detail();
         title.setText(I18n.t("No se puede reproducir aquí") + ": " + name());
-        showProblem(I18n.t("No se puede reproducir aquí") + ": " + name() + (d.length() > 0 ? "\n" + d : ""));
+        showProblem(I18n.t("No se puede reproducir aquí") + ": " + (Priv.on ? "" : name()) + (d.length() > 0 ? "\n" + d : ""));
         if (failStreak >= list.size()) {
             // ninguno abre: no se sigue dando vueltas
             VideoLog.log(I18n.t("Ningún video de la lista se pudo abrir"));

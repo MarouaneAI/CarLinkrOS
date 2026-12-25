@@ -2543,3 +2543,10 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	Video
 Modo privacidad activado	Privacymodus aan
 Modo privacidad desactivado	Privacymodus uit
+Apaga el modo privacidad para usar esto	Zet de privacymodus uit om dit te gebruiken
+Canción de ejemplo	Voorbeeldnummer
+Artista de ejemplo	Voorbeeldartiest
+Archivo	Bestand
+Carpeta	Map
+Dispositivo	Apparaat
+CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS toont voorbeeldgegevens in plaats van die van jou. Je opgeslagen gegevens veranderen niet en de navigatie blijft werken.\n\nTik op het oogje rechts in beeld om het te verbergen voor een foto.\n\nWat CarPlay, Android Auto, de camera, de gespiegelde telefoon en andere apps tonen, kan CarLinkrOS niet verbergen. Kijk ook of het echte kenteken op de foto van je auto staat.

@@ -245,6 +245,7 @@ public class Main extends Activity {
         };
         root.setBackgroundColor(BG);
         setContentView(root);
+        Priv.badge(this);
         // Versión Play (targetSdk 36): desde Android 15 la ventana va siempre de borde a borde; el inicio no se mete
         // debajo de la barra de navegación (si no se ocultó) ni del recorte de la cámara
         if (Canal.PLAY && SDK >= 35) try { Bars.edgeToEdge(this); } catch (Throwable ignored) { }
@@ -2459,6 +2460,16 @@ public class Main extends Activity {
         if ("km".equals(u)) return false;
         return useMph();
     }
+    /** CarLinkr: kilometerstand om te tonen; in de privacymodus een voorbeeldstand met dezelfde onderlinge afstanden. */
+    private float odoShown(float km) { return Priv.on ? Math.max(0, km - odoKm() + 87500) : km; }
+    private String fmtOdo(float km) { return fmtDist(odoShown(km)); }
+
+    /** CarLinkr: in de privacymodus staan er voorbeelden in beeld; echte gegevens bekijken of wijzigen kan dan niet. */
+    private boolean privLocked() {
+        if (Priv.on) toast("Apaga el modo privacidad para usar esto");
+        return Priv.on;
+    }
+
     private String fmtDist(float km) {
         return I18n.integer(Math.round(toUnit(km))) + " " + unit();
     }
@@ -2472,7 +2483,7 @@ public class Main extends Activity {
         if (isFinishing()) return;
         updateOilBadge();
         TextView v = odoRowTv;
-        if (v != null && v.getWindowToken() != null) v.setText("≈ " + fmtDist(odoKm()));
+        if (v != null && v.getWindowToken() != null) v.setText("≈ " + fmtOdo(odoKm()));
     }};
     /** Ajustes → Mantenimientos → Kilometraje actual: el número sube solo mientras se maneja. */
     private TextView odoRowTv;
@@ -2599,9 +2610,9 @@ public class Main extends Activity {
         if (!oilOn()) { oilSetup(); return; }
         float left = oilNextKm() - odoKm();
         String head = (Odo.fromCar(this) ? I18n.t("Kilometraje del auto (escáner OBD)") + ": " : I18n.t("Kilometraje estimado") + ": ≈ ")
-            + fmtDist(odoKm()) + "\n"
-            + I18n.t("Último cambio") + ": " + fmtDist(prefs.getFloat("oil_last_km", 0)) + "\n"
-            + I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm())
+            + fmtOdo(odoKm()) + "\n"
+            + I18n.t("Último cambio") + ": " + fmtOdo(prefs.getFloat("oil_last_km", 0)) + "\n"
+            + I18n.t("Próximo cambio") + ": " + fmtOdo(oilNextKm())
             + "\n" + (Math.round(toUnit(left)) > 0 ? I18n.t("Faltan " + fmtDist(left)) : I18n.t("¡Ya toca!"));
         LinearLayout ht = new LinearLayout(this);
         ht.setOrientation(LinearLayout.VERTICAL);
@@ -2630,6 +2641,7 @@ public class Main extends Activity {
 
     /** Primera vez: kilometraje actual, cada cuánto y cuándo fue el último cambio. */
     private void oilSetup() {
+        if (privLocked()) return;
         new TB(this, dlg())
             .setTitle("Recordatorio de cambio de aceite")
             .setMessage("CarLinkrOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y CarLinkrOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.")
@@ -2640,7 +2652,7 @@ public class Main extends Activity {
                             askLast(new Runnable() { public void run() {
                                 prefs.edit().putBoolean("oil_on", true).apply();
                                 updateOilBadge();
-                                toast(I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm()));
+                                toast(I18n.t("Próximo cambio") + ": " + fmtOdo(oilNextKm()));
                                 if (settingsView != null) showSettings(settingsCat);
                             }});
                         }});
@@ -2671,6 +2683,7 @@ public class Main extends Activity {
 
     /** Kilometraje del último cambio de aceite, sin tocar el kilometraje actual. Avisa si queda por encima del actual. */
     private void askLast(final Runnable next) {
+        if (privLocked()) { if (next != null) next.run(); return; }
         float def = prefs.contains("oil_last_km") ? toUnit(prefs.getFloat("oil_last_km", 0)) : toUnit(odoKm());
         askNumber(I18n.t("¿A cuántos " + unit() + " fue el último cambio de aceite?"), def, new NumCb() { public void on(float v) {
             saveLast(fromUnit(v), next);
@@ -2683,7 +2696,7 @@ public class Main extends Activity {
             updateOilBadge();
             if (next != null) next.run();
             else {
-                toast(I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm()));
+                toast(I18n.t("Próximo cambio") + ": " + fmtOdo(oilNextKm()));
                 if (settingsView != null) showSettings(settingsCat);
             }
         }};
@@ -2691,7 +2704,7 @@ public class Main extends Activity {
         if (prefs.contains("odo_base_km") && km > odoKm() + 100) {
             new TB(Main.this, dlg())
                 .setTitle("Revisa el último cambio")
-                .setMessage(I18n.t("El último cambio (" + fmtDist(km) + ") queda por encima del kilometraje actual (" + fmtDist(odoKm()) + "). ¿Lo escribiste en otra unidad?"))
+                .setMessage(I18n.t("El último cambio (" + fmtDist(km) + ") queda por encima del kilometraje actual (" + fmtOdo(odoKm()) + "). ¿Lo escribiste en otra unidad?"))
                 .setPositiveButton("Corregir", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { askLast(next); } })
                 .setNegativeButton("Guardar igual", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { save.run(); } })
                 .show();
@@ -2699,6 +2712,7 @@ public class Main extends Activity {
     }
 
     private void askOdo(final Runnable next) {
+        if (privLocked()) { if (next != null) next.run(); return; }
         askNumber(I18n.t("Kilometraje actual del tablero") + " (" + unit() + ")", prefs.contains("odo_base_km") ? toUnit(odoKm()) : -1, new NumCb() { public void on(float v) {
             prefs.edit().putFloat("odo_base_km", fromUnit(v)).putFloat("odo_gps_m", 0).apply();
             Odo.drop();
@@ -2719,12 +2733,13 @@ public class Main extends Activity {
 
     /** «Ya lo hice»: confirma el kilometraje real y reinicia el conteo. */
     private void oilDone() {
+        if (privLocked()) return;
         askNumber(I18n.t("Kilometraje del tablero al hacer el cambio") + " (" + unit() + ")", toUnit(odoKm()), new NumCb() { public void on(float v) {
             float km = fromUnit(v);
             prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).putFloat("oil_last_km", km).putFloat("oil_snooze_km", 0).apply();
             Odo.drop();
             updateOilBadge();
-            toast(I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm()));
+            toast(I18n.t("Próximo cambio") + ": " + fmtOdo(oilNextKm()));
             if (settingsView != null) showSettings(settingsCat);
         }});
     }
@@ -2734,13 +2749,14 @@ public class Main extends Activity {
     private static boolean oilLater;   // cerró el aviso sin elegir: se vuelve a mostrar la próxima vez que abra CarLinkrOS
 
     private boolean oilAlert() {
+        if (Priv.on) return false;   // CarLinkr: geen herinnering midden in een foto; komt vanzelf na het uitzetten
         if (oilLater || (oilDlg != null && oilDlg.isShowing())) return false;
         if (!oilOn() || !prefs.contains("odo_base_km")) return false;
         float now = odoKm();
         if (now < oilNextKm() || now < prefs.getFloat("oil_snooze_km", 0)) return false;
         oilDlg = new TB(this, dlg())
             .setTitle("Es hora del cambio de aceite")
-            .setMessage(I18n.t((Odo.fromCar(this) ? "El kilometraje del auto es " : "El kilometraje estimado es ≈ ") + fmtDist(now) + " y ya toca el cambio de aceite (cada " + fmtDist(prefs.getFloat("oil_interval_km", 5000)) + ").")
+            .setMessage(I18n.t((Odo.fromCar(this) ? "El kilometraje del auto es " : "El kilometraje estimado es ≈ ") + fmtOdo(now) + " y ya toca el cambio de aceite (cada " + fmtDist(prefs.getFloat("oil_interval_km", 5000)) + ").")
                 + "\n\n" + I18n.t("¿Ya lo hiciste?"))
             .setPositiveButton("Ya lo hice", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { oilDone(); } })
             .setNegativeButton("Aún no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
@@ -2850,7 +2866,7 @@ public class Main extends Activity {
 
     private double taskKmLeft(org.json.JSONObject o) { return o.optDouble("lkm", 0) + o.optDouble("km", 0) - odoKm(); }
     private double taskDaysLeft(org.json.JSONObject o) {
-        if (o.optBoolean("apk")) return (o.optLong("ad", 0) - System.currentTimeMillis()) / 86400000d;   // CarLinkr: tot de APK-vervaldatum
+        if (o.optBoolean("apk")) return (Priv.apk(o.optLong("ad", 0)) - System.currentTimeMillis()) / 86400000d;   // CarLinkr: tot de APK-vervaldatum
         return (o.optLong("ld", 0) + taskDays(o) * 86400000d - System.currentTimeMillis()) / 86400000d;
     }
 
@@ -2914,7 +2930,7 @@ public class Main extends Activity {
     }
 
     private String taskEvery(org.json.JSONObject o) {
-        if (o.optBoolean("apk")) return I18n.t("Vence el {}").replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(o.optLong("ad", 0))));
+        if (o.optBoolean("apk")) return I18n.t("Vence el {}").replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(Priv.apk(o.optLong("ad", 0)))));
         double km = o.optDouble("km", 0);
         String a = km > 0 ? I18n.t("Cada " + fmtDist((float) km)) : "";
         long tn = taskTimeN(o);
@@ -2983,6 +2999,7 @@ public class Main extends Activity {
 
     /** Aviso en el inicio cuando toca una tarea. «Aún no»: otra vez en 100 km o en 7 días. */
     private boolean maintAlert() {
+        if (Priv.on) return false;
         if (maintLater || oilLater || (oilDlg != null && oilDlg.isShowing())) return false;
         final List<org.json.JSONObject> l = maint();
         long now = System.currentTimeMillis();
@@ -2996,7 +3013,7 @@ public class Main extends Activity {
                 oilDlg = new TB(this, dlg())
                     .setTitle(dl > 0 ? I18n.t("La APK vence pronto") : I18n.t("La APK está vencida"))
                     .setMessage(I18n.t(dl > 0 ? "Tu APK vence el {}. Pide a tiempo una cita para la inspección." : "Tu APK venció el {}.")
-                            .replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(o.optLong("ad", 0)))))
+                            .replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(Priv.apk(o.optLong("ad", 0))))))
                     .setPositiveButton("Ya pasó la inspección", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { taskDone(idx, null); } })
                     .setNegativeButton("Recordar más tarde", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                         try {
@@ -3077,6 +3094,7 @@ public class Main extends Activity {
 
     /** Cada cuánto: por km, por tiempo o lo que llegue primero; después, la última vez. idx = -1 si es nueva. */
     private void taskSchedule(final org.json.JSONObject o, final int idx) {
+        if (privLocked()) return;
         final double km0 = o.optDouble("km", 0), mo0 = taskDays(o);
         final long n0 = taskTimeN(o);
         final char u0 = taskUnit(o);
@@ -3152,7 +3170,7 @@ public class Main extends Activity {
         final org.json.JSONObject o = l.get(idx);
         if (o.optBoolean("apk")) { apkMenu(); return; }
         StringBuilder head = new StringBuilder(taskEvery(o));
-        if (o.optDouble("km", 0) > 0) head.append("\n").append(I18n.t("Última vez")).append(": ").append(fmtDist((float) o.optDouble("lkm", 0)));
+        if (o.optDouble("km", 0) > 0) head.append("\n").append(I18n.t("Última vez")).append(": ").append(fmtOdo((float) o.optDouble("lkm", 0)));
         if (taskDays(o) > 0 && o.optLong("ld", 0) > 0)
             head.append(o.optDouble("km", 0) > 0 ? " · " : "\n" + I18n.t("Última vez") + ": ").append(I18n.sdf("d MMM yyyy").format(new Date(o.optLong("ld", 0))));
         head.append("\n").append(taskFrac(o) <= 0 ? I18n.t("¡Ya toca!") : I18n.t("Faltan " + taskLeftText(o)));
@@ -3205,6 +3223,7 @@ public class Main extends Activity {
 
     /** «Ya lo hice»: si va por km confirma el kilometraje; la fecha es hoy. */
     private void taskDone(final int idx, final Runnable next) {
+        if (privLocked()) return;
         final List<org.json.JSONObject> l = maint();
         if (idx < 0 || idx >= l.size()) return;
         final org.json.JSONObject o = l.get(idx);
@@ -4195,6 +4214,7 @@ public class Main extends Activity {
     }
 
     private void showMapDiag() {
+        if (privLocked()) return;
         new TB(this, dlg()).diag().setTitle("Diagnóstico del mapa").setMessage(mapDiag()).setPositiveButton("OK", null).show();
     }
 
@@ -4303,7 +4323,7 @@ public class Main extends Activity {
         if (navEtaTv != null) {
             String eta = Nav.fmtEta(this, Nav.remDurS, Nav.remDistM, mph);
             if ("map".equals(r.source) && r.offline) eta = eta + " · " + I18n.t("aproximada");
-            int dMin = (int) Math.round(Nav.trafficDelayS / 60.0);
+            int dMin = Priv.on ? 0 : (int) Math.round(Nav.trafficDelayS / 60.0);
             if (dMin >= 1) {
                 eta = eta + " (+" + dMin + " min)";
                 navEtaTv.setTextColor(dMin >= 8 ? RED : 0xFFF5A623);
@@ -10708,7 +10728,7 @@ public class Main extends Activity {
         if (has) info.addView(plateView(plate, !Rdw.isNl(prefs), 18), new LinearLayout.LayoutParams(-2, -2));
         float odo = odoKm();
         if (odo > 1) {
-            TextView o = tv((has ? "" : I18n.t("Odómetro") + "  ") + I18n.integer(Math.round(toUnit(odo))) + " " + unit(), 14, has ? MUTED : TEXT, false);
+            TextView o = tv((has ? "" : I18n.t("Odómetro") + "  ") + I18n.integer(Math.round(toUnit(odoShown(odo)))) + " " + unit(), 14, has ? MUTED : TEXT, false);
             o.setSingleLine(true);
             o.setPadding(has ? (int) (14 * s) : 0, 0, 0, 0);
             info.addView(o, new LinearLayout.LayoutParams(-2, -2));
@@ -11732,7 +11752,7 @@ public class Main extends Activity {
             pr.addView(plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 18));
             if (odo > 1) {
                 TextView ot = tv("", 13, MUTED, false);
-                ot.setText(I18n.integer(Math.round(toUnit(odo))) + " " + unit());
+                ot.setText(I18n.integer(Math.round(toUnit(odoShown(odo)))) + " " + unit());
                 ot.setPadding((int) (10 * s), 0, 0, 0);
                 pr.addView(ot);
             }
@@ -11741,7 +11761,7 @@ public class Main extends Activity {
             textB = 44 + rh + 4;
         } else if (odo > 1) {
             TextView ot = tv("", 13, MUTED, false);
-            ot.setText(I18n.t("Odómetro") + " " + I18n.integer(Math.round(toUnit(odo))) + " " + unit());
+            ot.setText(I18n.t("Odómetro") + " " + I18n.integer(Math.round(toUnit(odoShown(odo)))) + " " + unit());
             place(card, ot, p, 42, arCarW - 2 * p, 17 * FONT);
             textB = 42 + 17 * FONT + 4;
         }
@@ -14168,7 +14188,7 @@ public class Main extends Activity {
                 if (places == null) { toast(error != null ? error : "No se pudo buscar"); return; }
                 if (places.isEmpty()) { toast("No se encontraron resultados"); return; }
                 String pfx = I18n.t(insertActive || asStop ? "Elegir parada" : "Resultados");
-                showSearchResults(pfx + ": " + q, places, insertActive, asStop);
+                showSearchResults(Priv.on ? pfx : pfx + ": " + q, places, insertActive, asStop);
             }
         });
     }
@@ -14200,9 +14220,9 @@ public class Main extends Activity {
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setPadding((int) (22 * s), (int) (12 * s), (int) (22 * s), (int) (12 * s));
                 TextView t = tv("", 16, TEXT, true);
-                t.setText(p.name);
+                t.setText(Priv.on ? I18n.t("Lugar") + " " + (pos + 1) : p.name);
                 row.addView(t);
-                if (p.sub != null && p.sub.length() > 0) {
+                if (!Priv.on && p.sub != null && p.sub.length() > 0) {
                     TextView sub = tv("", 13, MUTED, false);
                     sub.setText(p.sub);
                     sub.setPadding(0, (int) (2 * s), 0, 0);
@@ -14302,9 +14322,9 @@ public class Main extends Activity {
                 t.setText(I18n.t("Ruta") + " " + (pos + 1) + (pos == 0 ? " · " + I18n.t("Más rápida") : ""));
                 row.addView(t);
                 String detail = Nav.fmtEta(Main.this, rt.totalDurS, rt.totalDistM, mph);
-                int dMin = (int) Math.round(rt.trafficDelayS / 60.0);
+                int dMin = Priv.on ? 0 : (int) Math.round(rt.trafficDelayS / 60.0);
                 if (dMin >= 1) detail += " (+" + dMin + " min)";
-                if (!rt.incidents.isEmpty()) {
+                if (!Priv.on && !rt.incidents.isEmpty()) {
                     detail += " · " + rt.incidents.size() + " " + I18n.t(rt.incidents.size() == 1 ? "incidente" : "incidentes");
                 }
                 TextView sub = tv("", 13, MUTED, false);
@@ -15382,6 +15402,7 @@ public class Main extends Activity {
     }
 
     private void showPlayerDiag() {
+        if (privLocked()) return;
         String msg = "Fuente: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
                 + "\nPista: " + curTitle + " — " + curArtist
                 + "\nCarátula: " + (curArt != null ? curArt.getWidth() + "x" + curArt.getHeight() : "no")
@@ -15486,7 +15507,7 @@ public class Main extends Activity {
         items.add(I18n.t("Memoria de la pantalla") + "\n" + new File(Backup.primary(), "CarLinkrDiag").getAbsolutePath());
         for (File u : Backup.removable(this)) {
             roots.add(u);
-            items.add(I18n.t("Memoria USB") + "  ·  " + u.getName() + "\n" + new File(u, "CarLinkrDiag").getAbsolutePath());
+            items.add(I18n.t("Memoria USB") + (Priv.on ? "" : "  ·  " + u.getName() + "\n" + new File(u, "CarLinkrDiag").getAbsolutePath()));
         }
         // selector de archivos de Android (4.4+); en Android 10+ es el único camino a una carpeta a la vista sin permisos
         Intent doc = null;
@@ -15618,6 +15639,12 @@ public class Main extends Activity {
             if (faroBar != null) faroBar.set(-1);
             if (crWave != null) crWave.set(0);
             if (cdPosTv != null) { cdPosTv.setText(""); cdDurTv.setText(""); }
+        } else if (Priv.on) {   // CarLinkr: voorbeeldnummer, zonder de echte hoes
+            trackTv.setText(I18n.t("Canción de ejemplo"));
+            artistTv.setText(I18n.t("Artista de ejemplo"));
+            sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
+            playerArt.setArt(null);
+            updateProgress();
         } else {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
@@ -15670,6 +15697,7 @@ public class Main extends Activity {
      * con la canción que suena. También queda en CarLinkrDiag/caratulas.txt para pedírsela a quien no le funcione.
      */
     private void testCovers() {
+        if (privLocked()) return;
         toast("Probando…");
         final String ar = curArtist, ti = curTitle;
         final String head = "Fuente: " + (curSource != null ? curSource : "—") + "\nPista: " + (ti != null ? ti : "—") + " — " + (ar != null ? ar : "—")
@@ -15803,6 +15831,7 @@ public class Main extends Activity {
     }
 
     private void editText(final String key, String title, String def) {
+        if (("user_name".equals(key) || "city_manual".equals(key)) && privLocked()) return;
         final android.widget.EditText et = field();
         et.setSingleLine(true);
         et.setText(prefs.getString(key, def));
@@ -15969,6 +15998,7 @@ public class Main extends Activity {
     }
 
     private void ask(final String key, String title, String def, final Runnable next) {
+        if ("user_name".equals(key) && privLocked()) { next.run(); return; }
         final android.widget.EditText et = field();
         et.setSingleLine(true);
         et.setText(prefs.getString(key, I18n.t(def)));   // CarLinkr: voorgevulde tekst in de taal van de app (was altijd Spaans)
@@ -16124,7 +16154,7 @@ public class Main extends Activity {
                 }
                 final int n = Math.min(found.size(), 80);
                 String[] names = new String[n];
-                for (int i = 0; i < n; i++) names[i] = found.get(i).getName() + "  ·  " + found.get(i).getParentFile().getName();
+                for (int i = 0; i < n; i++) names[i] = Priv.on ? Priv.name("", "Archivo", i + 1) : found.get(i).getName() + "  ·  " + found.get(i).getParentFile().getName();
                 new TB(Main.this, dlg())
                     .setTitle("Elige la foto")
                     .setItems(names, new DialogInterface.OnClickListener() {
@@ -17772,7 +17802,7 @@ public class Main extends Activity {
     private void catMaint(LinearLayout body) {
         LinearLayout k = section(body, "Kilometraje");
         if (prefs.contains("odo_base_km"))
-            rowIc(k, "speed", "Kilometraje actual", "Estimado con el GPS. Corrígelo con el del tablero cuando quieras", "≈ " + fmtDist(odoKm()),
+            rowIc(k, "speed", "Kilometraje actual", "Estimado con el GPS. Corrígelo con el del tablero cuando quieras", "≈ " + fmtOdo(odoKm()),
                 new Runnable() { public void run() { askOdo(null); } });
         else
             rowIc(k, "speed", "Kilometraje del tablero", "Escríbelo una vez y CarLinkrOS le suma lo que recorras con el GPS", I18n.t("Configurar"),
@@ -17785,8 +17815,8 @@ public class Main extends Activity {
         }});
         if (oilOn()) {
             row(o, "Cada cuánto", null, fmtDist(prefs.getFloat("oil_interval_km", 5000)), new Runnable() { public void run() { askInterval(null); } });
-            row(o, "Último cambio", "Kilometraje del tablero cuando se hizo", fmtDist(prefs.getFloat("oil_last_km", 0)), new Runnable() { public void run() { askLast(null); } });
-            row(o, "Próximo cambio", null, fmtDist(oilNextKm()), new Runnable() { public void run() { oilMenu(); } });
+            row(o, "Último cambio", "Kilometraje del tablero cuando se hizo", fmtOdo(prefs.getFloat("oil_last_km", 0)), new Runnable() { public void run() { askLast(null); } });
+            row(o, "Próximo cambio", null, fmtOdo(oilNextKm()), new Runnable() { public void run() { oilMenu(); } });
             row(o, "Ya hice el cambio de aceite", null, null, new Runnable() { public void run() { oilDone(); } });
         }
         addIcon(o, 0, "oil_barrel");
@@ -18377,7 +18407,7 @@ public class Main extends Activity {
         if (vid) {
             String vd = prefs.getString("video_dir", "");
             row(mo, "Carpeta de videos", Canal.PLAY && Store.saf() ? "Toca para elegir la carpeta de tus videos (en la memoria o en una USB)" : "Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB",
-                vd.length() == 0 ? I18n.t("Todas") : Canal.PLAY && DocFile.isDoc(vd) ? Store.pretty(vd) : new File(vd).getName(),
+                vd.length() == 0 ? I18n.t("Todas") : Priv.on ? Priv.name("", "Carpeta", 1) : Canal.PLAY && DocFile.isDoc(vd) ? Store.pretty(vd) : new File(vd).getName(),
                 new Runnable() { public void run() { pickVideoDir(); } });
             segmented(mo, "Video en movimiento", "Sobre 5 km/h. La ley prohíbe ver video mientras se conduce",
                 new String[]{"Preguntar", "Tapar siempre"}, "cover".equals(prefs.getString("video_moving", "ask")) ? 1 : 0, new IntCb() { public void on(int i) {
@@ -18495,7 +18525,7 @@ public class Main extends Activity {
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
         row(off, "Archivo del mapa", "Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet",
-            mf.length() == 0 ? "Ninguno" : LiveMapView.fileMap != null ? LiveMapView.fileMap.name : "Error",
+            mf.length() == 0 ? "Ninguno" : LiveMapView.fileMap != null ? Priv.name(LiveMapView.fileMap.name, "Archivo", 1) : "Error",
             new Runnable() { public void run() { pickMapFile(); } });
         if (mf.length() > 0) {
             row(off, LiveMapView.fileMap != null ? LiveMapView.fileMap.describe() : I18n.t("No se pudo abrir: " + LiveMapView.fileErr),
@@ -18720,7 +18750,7 @@ public class Main extends Activity {
         final File f = new File(mf);
         File dir = MapDownload.folder(this);
         boolean ours = !doc && f.getParentFile() != null && f.getParentFile().equals(dir);
-        String title = LiveMapView.fileMap != null ? LiveMapView.fileMap.name : doc ? Store.name(Uri.parse(mf)) : f.getName();
+        String title = Priv.on ? Priv.name("", "Archivo", 1) : LiveMapView.fileMap != null ? LiveMapView.fileMap.name : doc ? Store.name(Uri.parse(mf)) : f.getName();
         android.app.AlertDialog.Builder b = new TB(this, dlg()).setTitle(title)
             .setMessage(ours ? "Este mapa lo descargó CarLinkrOS. Puedes dejar de usarlo o borrarlo para liberar espacio." : "Puedes dejar de usar este mapa (el archivo no se borra).")
             .setPositiveButton("Dejar de usarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
@@ -18747,7 +18777,7 @@ public class Main extends Activity {
             toast(I18n.t("Descarga en pausa") + ": " + MapDownload.error);
         } else if (MapDownload.finishedOk && LiveMapView.fileMap != null) {
             MapDownload.finishedOk = false;
-            toast("Mapa descargado y listo: " + LiveMapView.fileMap.file.getName());
+            toast("Mapa descargado y listo: " + Priv.name(LiveMapView.fileMap.file.getName(), "Archivo", 1));
             rebuild();
             if (settingsView != null) showSettings(settingsCat);
             return;
@@ -18809,6 +18839,7 @@ public class Main extends Activity {
      * CarLinkrDiag/video.txt.
      */
     private void showVideoDiag() {
+        if (privLocked()) return;
         String log = VideoLog.text();
         String msg = VideoLog.device()
                 + "\n\n" + I18n.t("Decodificadores de video") + ":\n" + VideoLog.decoders()
@@ -18849,7 +18880,7 @@ public class Main extends Activity {
                 final boolean canRemove = saf && !trees.isEmpty();
                 String[] items = new String[keys.size() + (saf ? 2 : 1) + (canRemove ? 1 : 0)];
                 items[0] = I18n.t("Todas") + "  ·  " + found.size() + " " + I18n.t("videos");
-                for (int i = 0; i < keys.size(); i++) items[i + 1] = saf ? Store.pretty(keys.get(i)) + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos")
+                for (int i = 0; i < keys.size(); i++) items[i + 1] = Priv.on ? Priv.name("", "Carpeta", i + 1) + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos") : saf ? Store.pretty(keys.get(i)) + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos")
                     : new File(keys.get(i)).getName() + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos") + "\n" + keys.get(i);
                 if (saf) items[keys.size() + 1] = I18n.t("Agregar carpeta…");
                 if (canRemove) items[keys.size() + 2] = I18n.t("Quitar una carpeta…");
@@ -18895,7 +18926,7 @@ public class Main extends Activity {
         String[] items = new String[found.size() + (saf ? 1 : 0)];
         for (int i = 0; i < found.size(); i++) {
             File f = found.get(i);
-            items[i] = f.getName() + "  ·  " + (f.length() / (1024 * 1024)) + " MB\n" + f.getParent();
+            items[i] = Priv.name(f.getName(), "Archivo", i + 1) + "  ·  " + (f.length() / (1024 * 1024)) + " MB" + (Priv.on ? "" : "\n" + f.getParent());
         }
         if (saf) items[items.length - 1] = I18n.t("Buscar el archivo…");
         new TB(this, dlg()).setTitle("Elige el mapa")
@@ -18964,11 +18995,11 @@ public class Main extends Activity {
      */
     private void removeVideoTree(final java.util.List<DocFile> trees) {
         String[] names = new String[trees.size()];
-        for (int i = 0; i < trees.size(); i++) names[i] = trees.get(i).getName();
+        for (int i = 0; i < trees.size(); i++) names[i] = Priv.name(trees.get(i).getName(), "Carpeta", i + 1);
         new TB(this, dlg()).setTitle("Quitar una carpeta…")
             .setItems(names, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 final DocFile t = trees.get(w);
-                new TB(Main.this, dlg()).setTitle(t.getName())
+                new TB(Main.this, dlg()).setTitle(Priv.name(t.getName(), "Carpeta", w + 1))
                     .setMessage("CarLinkrOS dejará de ver los videos de esta carpeta. Los videos no se borran.")
                     .setPositiveButton("Quitar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d2, int w2) {
                         String key = DocFile.key(t.tree);
@@ -19295,7 +19326,7 @@ public class Main extends Activity {
         items.add(I18n.t("Memoria de la pantalla") + "\n" + new File(Backup.primary(), "CarLinkrOS").getAbsolutePath());
         for (File u : Backup.removable(this)) {
             roots.add(u);
-            items.add(I18n.t("Memoria USB") + "  ·  " + u.getName() + "\n" + u.getAbsolutePath());
+            items.add(I18n.t("Memoria USB") + (Priv.on ? "" : "  ·  " + u.getName() + "\n" + u.getAbsolutePath()));
         }
         final Intent doc = backupDocIntent(true);
         if (doc != null) items.add(I18n.t("Elegir otra carpeta…"));
@@ -19396,7 +19427,7 @@ public class Main extends Activity {
         java.text.DateFormat df = I18n.sdf("d MMM yyyy, HH:mm");
         for (Backup.Info i : found) {
             items.add(df.format(new Date(i.created)) + "  ·  CarLinkrOS " + i.version
-                + (Backup.AUTO.equals(i.file.getName()) ? "  ·  " + I18n.t("automática") : "") + "\n" + i.file.getParent());
+                + (Backup.AUTO.equals(i.file.getName()) ? "  ·  " + I18n.t("automática") : "") + (Priv.on ? "" : "\n" + i.file.getParent()));
         }
         if (doc != null) items.add(I18n.t("Buscar el archivo…"));
         new TB(this, dlg()).raw().wide()
@@ -20214,7 +20245,7 @@ public class Main extends Activity {
         diagLine(b, f && fyt.canType > 0, "Caja CAN", f && fyt.canType > 0 ? "" + fyt.canType : f && fyt.canType == 0 ? "sin caja CAN" : "no disponible en esta pantalla");
         diagLine(b, f && fyt.hasVolt(), "Tensión de la batería", f && fyt.hasVolt() ? fyt.voltDeci / 10f + " V" : "no disponible en esta pantalla");
         diagLine(b, f && fyt.hasTemp(), "Temperatura exterior", f && fyt.hasTemp() ? fyt.tempDeci / 10f + " °C" : "no disponible en esta pantalla");
-        diagLine(b, prefs.contains("odo_base_km"), "Kilometraje", prefs.contains("odo_base_km") ? "≈ " + fmtDist(odoKm()) : "no configurado");
+        diagLine(b, prefs.contains("odo_base_km"), "Kilometraje", prefs.contains("odo_base_km") ? "≈ " + fmtOdo(odoKm()) : "no configurado");
         diagLine(b, isDefaultHome(), "Pantalla de inicio predeterminada", isDefaultHome() ? "Sí" : "No");
         diagLine(b, Guard.read(this) == null, "Registro de fallos", Guard.read(this) == null ? "Sin fallos" : "hay fallos guardados");
         TextView v = tv(b.toString().trim(), 15, TEXT, false);
@@ -20368,10 +20399,15 @@ public class Main extends Activity {
     private void setPrivacy(boolean on) {
         prefs.edit().putBoolean(Priv.KEY, on).apply();
         Priv.on = on;
+        Priv.badgeHidden = false;
+        Priv.badge(this);
         roadDemo = false;
         LiveMapView.privacyChanged(this);
         rebuild();
-        toast(on ? "Modo privacidad activado" : "Modo privacidad desactivado");
+        if (!on) { toast("Modo privacidad desactivado"); return; }
+        new TB(this, dlg()).setTitle("Modo privacidad activado")
+            .setMessage("CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.")
+            .setPositiveButton("OK", null).show();
     }
 
     /** Versie, Android, scherm en kenteken: staat al in het WhatsApp-bericht, dan hoeft CarLinkr het niet na te vragen. */
@@ -20448,6 +20484,7 @@ public class Main extends Activity {
     }
 
     private void apkPickDate(long def) {
+        if (privLocked()) return;
         pickDate(I18n.t("Fecha de vencimiento de la APK"), def > 0 ? def : System.currentTimeMillis() + 365L * 86400000L, new LongCb() { public void on(long v) {
             setApk(v);
             rebuild();
@@ -20457,13 +20494,14 @@ public class Main extends Activity {
 
     private void apkMenu() {
         final long ad = apkDate();
-        String msg = ad > 0 ? I18n.t("Vence el {}").replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(ad))) : I18n.t("Sin fecha");
+        String msg = ad > 0 ? I18n.t("Vence el {}").replace("{}", I18n.sdf("d MMMM yyyy").format(new Date(Priv.apk(ad)))) : I18n.t("Sin fecha");
         if (Rdw.hasData(prefs) && Rdw.apkMs(prefs) > 0) msg += "\n" + I18n.t("La fecha viene de la RDW y se actualiza sola cuando hay internet.");
         new TB(this, dlg())
             .setTitle("APK")
             .setMessage(msg)
             .setPositiveButton("Cambiar la fecha", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { apkPickDate(ad); } })
             .setNeutralButton(ad > 0 ? "Quitar" : null, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (privLocked()) return;
                 setApk(0); rebuild(); if (settingsView != null) showSettings(settingsCat);
             }})
             .setNegativeButton("Cerrar", null)
@@ -20475,7 +20513,7 @@ public class Main extends Activity {
         LinearLayout c = section(body, "Placa");
         final String pl = prefs.getString("plate", "");
         final boolean nl = Rdw.isNl(prefs);
-        row(c, "Placa", nl ? I18n.t("Países Bajos") : I18n.t("Bélgica"), pl.length() > 0 ? Priv.plate(pl) : I18n.t("Sin placa"), new Runnable() { public void run() {
+        row(c, "Placa", nl ? I18n.t("Países Bajos") : I18n.t("Bélgica"), pl.length() > 0 ? Priv.plate(pl, !nl) : I18n.t("Sin placa"), new Runnable() { public void run() {
             plateDialog(false, new Runnable() { public void run() { rebuild(); showSettings(settingsCat); } });
         }});
         if (pl.length() > 0) {
@@ -20502,11 +20540,12 @@ public class Main extends Activity {
         }
         long ad = apkDate();
         row(c, "APK", nl && pl.length() > 0 ? I18n.t("Aviso un mes antes del vencimiento") : I18n.t("Escribe la fecha y te avisamos un mes antes"),
-            ad > 0 ? I18n.sdf("d MMM yyyy").format(new Date(ad)) : I18n.t("Sin fecha"), new Runnable() { public void run() { apkMenu(); } });
+            ad > 0 ? I18n.sdf("d MMM yyyy").format(new Date(Priv.apk(ad))) : I18n.t("Sin fecha"), new Runnable() { public void run() { apkMenu(); } });
     }
 
     /** Kenteken invullen met de keuze Nederland / België; in de wizard met "Overslaan". */
     private void plateDialog(final boolean wizard, final Runnable next) {
+        if (privLocked()) { if (wizard) next.run(); return; }
         final String[] cc = {Rdw.isNl(prefs) ? "nl" : "be"};
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -20619,7 +20658,7 @@ public class Main extends Activity {
         strip.setBackground(sb);
         pl.addView(strip, new LinearLayout.LayoutParams((int) (hp * 0.38f), (int) (hp - 2 * st)));
         TextView t = new TextView(this);
-        t.setText(Priv.plate(plate));
+        t.setText(Priv.plate(plate, be));
         t.setTextColor(be ? 0xFFC8102E : 0xFF111111);
         t.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
         t.setTextSize(TypedValue.COMPLEX_UNIT_PX, hp * 0.66f);
@@ -22032,10 +22071,10 @@ public class Main extends Activity {
                 txt.setOrientation(LinearLayout.VERTICAL);
                 txt.setPadding((int) (14 * s), 0, 0, 0);
                 TextView name = tv("", 16, TEXT, false);
-                name.setText(f.getName());   // nombres de archivo: no se traducen
+                name.setText(Priv.name(f.getName(), "Archivo", p + 1));   // nombres de archivo: no se traducen
                 txt.addView(name);
                 TextView where = tv("", 12, MUTED, false);
-                where.setText(f.getParentFile() != null ? f.getParentFile().getName() : "");
+                where.setText(!Priv.on && f.getParentFile() != null ? f.getParentFile().getName() : "");
                 where.setPadding(0, (int) (4 * s), 0, 0);
                 txt.addView(where);
                 row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));

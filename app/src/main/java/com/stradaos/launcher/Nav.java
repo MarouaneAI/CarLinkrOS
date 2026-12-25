@@ -2438,6 +2438,7 @@ public class Nav {
     }
 
     public static String fmtEta(Context c, double durSec, double distM, boolean mph) {
+        if (Priv.on) { durSec = 720; distM = 6000; }   // CarLinkr: voorbeeldrit in de privacymodus
         if (c != null && c.getSharedPreferences("launcher", 0).getBoolean("nav_eta_clock", false)) {
             return fmtClockEta(c, durSec) + " · " + fmtStepDist(distM, mph);
         }

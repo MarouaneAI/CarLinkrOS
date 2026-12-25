@@ -135,7 +135,10 @@ public class LiveMapView extends View {
         synchronized (VIEWS) {
             for (java.lang.ref.WeakReference<LiveMapView> r : VIEWS) {
                 LiveMapView v = r.get();
-                if (v != null) v.zoom = Math.min(v.zoom, v.maxZoom());
+                if (v == null) continue;
+                v.zoom = Math.min(v.zoom, v.maxZoom());
+                v.follow();
+                if (!Double.isNaN(v.rLat)) v.setPosition(v.rLat, v.rLon, v.rBr, v.rKmh);
             }
         }
         redrawAll();
@@ -959,7 +962,14 @@ public class LiveMapView extends View {
         return Math.abs(((tBr - dBr) % 360 + 540) % 360 - 180) < 0.33f;
     }
 
+    /** CarLinkr: laatste echte positie; in de privacymodus kijkt de kaart naar de voorbeeldplek en deze is er om terug te keren. */
+    private double rLat = Double.NaN, rLon = Double.NaN;
+    private float rBr = Float.NaN, rKmh;
+
     public void setPosition(double la, double lo, float br, float speedKmh) {
+        rLat = la; rLon = lo; rKmh = speedKmh;
+        if (!Float.isNaN(br)) rBr = br;
+        if (Priv.on) { la = Priv.LAT; lo = Priv.LON; br = 0; speedKmh = 0; }
         long now = SystemClock.uptimeMillis();
         step(now);
         boolean snap = Double.isNaN(dLat) || now - lastFixAt > 5000
@@ -1673,7 +1683,7 @@ public class LiveMapView extends View {
                 else { drawOld(c, fm, fx, fy, lv, cx, cy, w, h, rot || tilted, 1f - t); fading = true; }
             }
             drawRoute(c, fx, fy, cx, cy, ts, n);
-            if (!Double.isNaN(pinLat)) drawPin(c, mapX(pinLon, fx, cx, ts, n), mapY(pinLat, fy, cy, ts, n), mapBr);
+            if (!Priv.on && !Double.isNaN(pinLat)) drawPin(c, mapX(pinLon, fx, cx, ts, n), mapY(pinLat, fy, cy, ts, n), mapBr);
             // volviendo al carro: la flecha en su sitio del mapa, dentro del giro (apunta según el rumbo)
             if (bk > 0) {   // dentro del lienzo inclinado: ya va acostada, no se aplasta otra vez
                 markerInMap = true;
@@ -2305,6 +2315,7 @@ public class LiveMapView extends View {
     }
 
     private void drawRoute(Canvas c, double fx, double fy, float cx, float cy, float ts, int n) {
+        if (Priv.on) return;
         java.util.List<Nav.Route> alts = Nav.altRoutes;
         if (alts != null && alts.size() > 1) {
             routeBack.setColor(Main.MAP_LIGHT ? 0x554A5568 : 0x779AA2B1);

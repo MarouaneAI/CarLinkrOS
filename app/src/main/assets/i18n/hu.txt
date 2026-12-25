@@ -2565,3 +2565,10 @@ Ideas que combinan con tu pantalla	Ötletek, amelyek illenek a képernyődhöz
 CarLinkrOS cuenta los kilómetros que recorres	A CarLinkrOS számolja a megtett kilométereket
 Modo privacidad activado	Adatvédelmi mód be
 Modo privacidad desactivado	Adatvédelmi mód ki
+Apaga el modo privacidad para usar esto	Ehhez kapcsold ki az adatvédelmi módot
+Canción de ejemplo	Példa dal
+Artista de ejemplo	Példa előadó
+Archivo	Fájl
+Carpeta	Mappa
+Dispositivo	Eszköz
+CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	A CarLinkrOS a saját adataid helyett példaadatokat mutat. A mentett adataid nem változnak, és a navigáció tovább működik.\n\nKoppints a jobb oldali szem ikonra, hogy ne látszódjon a fotón.\n\nA CarLinkrOS nem tudja elrejteni, amit a CarPlay, az Android Auto, a kamera, a tükrözött telefon és más alkalmazások mutatnak. Nézd meg azt is, hogy látszik-e a valódi rendszám az autód fotóján.

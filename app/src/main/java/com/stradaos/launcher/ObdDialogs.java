@@ -69,7 +69,7 @@ class ObdDialogs {
         SharedPreferences p = Obd.prefs(c);
         String addr = p.getString("obd_addr", null);
         if (addr == null) return I18n.t("Sin elegir");
-        return "demo".equals(addr) ? I18n.t("Auto simulado") : p.getString("obd_name", addr);
+        return "demo".equals(addr) ? I18n.t("Auto simulado") : Priv.on ? "OBD-II" : p.getString("obd_name", addr);
     }
 
     void pickAdapter() {
@@ -88,7 +88,7 @@ class ObdDialogs {
         final List<android.hardware.usb.UsbDevice> usbs = UsbSerial.find(a);
         final int nUsb = usbs.size();
         String[] labels = new String[nBt + nUsb + 4];
-        for (int i = 0; i < nBt; i++) labels[i] = "Bluetooth · " + opts.get(i)[1];
+        for (int i = 0; i < nBt; i++) labels[i] = "Bluetooth · " + Priv.name(opts.get(i)[1], "Dispositivo", i + 1);
         for (int i = 0; i < nUsb; i++) labels[nBt + i] = "USB · " + UsbSerial.label(usbs.get(i));
         final int base = nBt + nUsb;
         labels[base] = I18n.t("Buscar escáneres Bluetooth cercanos");
@@ -218,7 +218,7 @@ class ObdDialogs {
         String[] labels = new String[list.size()];
         for (int i = 0; i < list.size(); i++) {
             BluetoothDevice d = list.get(i);
-            labels[i] = (looksObd(name(d)) ? "★ " : "") + name(d) + (d.getBondState() == BluetoothDevice.BOND_BONDED ? "  · " + I18n.t("emparejado") : "");
+            labels[i] = (looksObd(name(d)) ? "★ " : "") + Priv.name(name(d), "Dispositivo", i + 1) + (d.getBondState() == BluetoothDevice.BOND_BONDED ? "  · " + I18n.t("emparejado") : "");
         }
         TB b = (TB) tb().raw().wide()
             .setTitle(I18n.t(finished ? (list.isEmpty() ? "No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?" : "Elige tu escáner")
@@ -577,6 +577,7 @@ class ObdDialogs {
     }
 
     void showLog() {
+        if (Priv.on) { android.widget.Toast.makeText(a, I18n.t("Apaga el modo privacidad para usar esto"), android.widget.Toast.LENGTH_SHORT).show(); return; }
         StringBuilder b = new StringBuilder();
         b.append(I18n.t("Escáner")).append(": ").append(Obd.adapterInfo.length() > 0 ? Obd.adapterInfo : "—").append('\n');
         synchronized (Obd.LOG) { for (String l : Obd.LOG) b.append(l).append('\n'); }
