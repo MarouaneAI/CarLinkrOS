@@ -406,6 +406,11 @@ final class Avenue {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
         Thumb(Context c, float scale, boolean portrait, boolean light, int accent) { super(c); k = scale; this.portrait = portrait; this.light = light; this.accent = accent; }
 
+        @Override protected void onMeasure(int wSpec, int hSpec) {
+            int w = MeasureSpec.getSize(wSpec);
+            setMeasuredDimension(w, (int) (w * (portrait ? 1.42f : 0.586f)));
+        }
+
         private void rect(Canvas c, float x, float y, float w, float h, int col) { p.setShader(null); p.setStyle(Paint.Style.FILL); p.setColor(col); c.drawRect(x, y, x + w, y + h, p); }
 
         @Override protected void onDraw(Canvas c) {
