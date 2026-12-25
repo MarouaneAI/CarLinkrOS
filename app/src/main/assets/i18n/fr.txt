@@ -2587,3 +2587,55 @@ Archivo	Fichier
 Carpeta	Dossier
 Dispositivo	Appareil
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS affiche des données d’exemple à la place des tiennes. Tes données enregistrées ne changent pas et la navigation continue de fonctionner.\n\nTouche l’icône en forme d’œil, à droite, pour la masquer le temps d’une photo.\n\nCarLinkrOS ne peut pas masquer ce qu’affichent CarPlay, Android Auto, la caméra, le téléphone dupliqué et les autres applis. Vérifie aussi si la vraie plaque est visible sur la photo de ta voiture.
+Control de instalación	Contrôle d'installation
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Vérifiez tout après la pose de l'écran et corrigez sur place ce qui manque
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Passez la marche arrière : l'image de la caméra apparaît-elle, puis disparaît-elle ensuite ?
+Sonido	Son
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Mettez de la musique et réglez le volume : tous les haut-parleurs fonctionnent-ils ?
+Micrófono	Microphone
+Haz una llamada de prueba: ¿te escuchan bien?	Passez un appel test : vous entend-on bien ?
+Botones del volante	Commandes au volant
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Testez le volume et les titres suivant et précédent depuis le volant.
+Resumen	Résumé
+Se comprueba solo	Vérifié automatiquement
+Permiso de ubicación	Autorisation de localisation
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS n'a pas l'autorisation de localisation
+La ubicación de la pantalla está apagada	La localisation de l'écran est désactivée
+Los kilómetros se siguen contando con otra app abierta	Les kilomètres continuent d'être comptés avec une autre app ouverte
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Choisissez « Toujours autoriser » pour compter les kilomètres avec une autre app ouverte
+En orden	En ordre
+Arreglar	Corriger
+Permisos → Ubicación → Permitir todo el tiempo	Autorisations → Position → Toujours autoriser
+Señal GPS	Signal GPS
+La pantalla recibe la posición	L'écran reçoit la position
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Recherche de satellites. Sortez la voiture ; cela peut prendre quelques minutes
+Reintentar	Réessayer
+Buscando satélites	Recherche de satellites
+CarLinkrOS se abre solo al encender	CarLinkrOS s'ouvre tout seul au démarrage
+Al encender aparece el menú de fábrica	Le menu d'usine s'affiche au démarrage
+Instalar actualizaciones	Installer les mises à jour
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS peut installer ses mises à jour
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS ne peut pas encore installer de mises à jour
+Permitir	Autoriser
+Todavía sin escribir	Pas encore renseigné
+Sin datos del RDW: revisa la placa y la conexión a internet	Pas de données RDW : vérifiez la plaque et la connexion internet
+Datos del vehículo recibidos del RDW	Données du véhicule reçues du RDW
+Escrita	Renseignée
+Completar	Renseigner
+Conectado con el carro	Connecté à la voiture
+Configurado, pero sin conexión. Enciende el contacto	Configuré, mais non connecté. Mettez le contact
+Pruébalo tú mismo	À tester vous-même
+Funciona	Fonctionne
+No aplica	Sans objet
+Opcional	Facultatif
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Non connecté. Nécessaire seulement pour la météo, le RDW et les mises à jour
+Bluetooth	Bluetooth
+Encendido	Activé
+Apagado, o la pantalla usa su propia app de Bluetooth	Désactivé, ou l'écran utilise sa propre app Bluetooth
+Sin configurar. Solo si el cliente tiene uno	Non configuré. Seulement si le client en a un
+{} en orden	{} en ordre
+Todo está listo para entregar el carro	Tout est prêt pour rendre la voiture
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Les points restants ont un point d'exclamation. Touchez-les pour les corriger
+Terminar después	Terminer plus tard
+Abrir la cámara	Ouvrir la caméra
+Todavía no	Pas encore

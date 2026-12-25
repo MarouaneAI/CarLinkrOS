@@ -2587,3 +2587,55 @@ Archivo	File
 Carpeta	Cartella
 Dispositivo	Dispositivo
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS mostra dati di esempio al posto dei tuoi. I dati salvati non cambiano e la navigazione continua a funzionare.\n\nTocca l’icona dell’occhio a destra per nasconderla in una foto.\n\nCarLinkrOS non può nascondere ciò che mostrano CarPlay, Android Auto, la telecamera, il telefono duplicato e le altre app. Controlla anche se nella foto della tua auto si vede la targa reale.
+Control de instalación	Controllo installazione
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Controlla tutto dopo il montaggio dello schermo e sistema subito ciò che manca
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Inserisci la retromarcia: l'immagine della telecamera appare e scompare quando la togli?
+Sonido	Audio
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Metti della musica e cambia il volume: funzionano tutti gli altoparlanti?
+Micrófono	Microfono
+Haz una llamada de prueba: ¿te escuchan bien?	Fai una chiamata di prova: ti sentono bene?
+Botones del volante	Comandi al volante
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Prova dal volante il volume e il brano successivo e precedente.
+Resumen	Riepilogo
+Se comprueba solo	Controllato in automatico
+Permiso de ubicación	Autorizzazione alla posizione
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS non ha l'autorizzazione alla posizione
+La ubicación de la pantalla está apagada	La posizione dello schermo è disattivata
+Los kilómetros se siguen contando con otra app abierta	I chilometri continuano a essere contati con un'altra app aperta
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Scegli «Consenti sempre» per contare i chilometri anche con un'altra app aperta
+En orden	A posto
+Arreglar	Risolvi
+Permisos → Ubicación → Permitir todo el tiempo	Autorizzazioni → Posizione → Consenti sempre
+Señal GPS	Segnale GPS
+La pantalla recibe la posición	Lo schermo riceve la posizione
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Ricerca dei satelliti. Porta l'auto all'aperto; può richiedere qualche minuto
+Reintentar	Riprova
+Buscando satélites	Ricerca dei satelliti
+CarLinkrOS se abre solo al encender	CarLinkrOS si apre da solo all'accensione
+Al encender aparece el menú de fábrica	All'accensione appare il menu di fabbrica
+Instalar actualizaciones	Installare aggiornamenti
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS può installare i suoi aggiornamenti
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS non può ancora installare aggiornamenti
+Permitir	Consenti
+Todavía sin escribir	Non ancora inserito
+Sin datos del RDW: revisa la placa y la conexión a internet	Nessun dato RDW: controlla la targa e la connessione internet
+Datos del vehículo recibidos del RDW	Dati del veicolo ricevuti dall'RDW
+Escrita	Inserita
+Completar	Inserisci
+Conectado con el carro	Connesso all'auto
+Configurado, pero sin conexión. Enciende el contacto	Configurato, ma non connesso. Accendi il quadro
+Pruébalo tú mismo	Da provare di persona
+Funciona	Funziona
+No aplica	Non presente
+Opcional	Facoltativo
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Non connesso. Serve solo per meteo, RDW e aggiornamenti
+Bluetooth	Bluetooth
+Encendido	Attivo
+Apagado, o la pantalla usa su propia app de Bluetooth	Spento, oppure lo schermo usa la propria app Bluetooth
+Sin configurar. Solo si el cliente tiene uno	Non configurato. Solo se il cliente ne ha uno
+{} en orden	{} a posto
+Todo está listo para entregar el carro	È tutto pronto per consegnare l'auto
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Ciò che manca ha un punto esclamativo. Toccalo per sistemarlo
+Terminar después	Finisci dopo
+Abrir la cámara	Apri la telecamera
+Todavía no	Non ancora

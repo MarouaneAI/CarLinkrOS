@@ -1158,7 +1158,7 @@ public class Obd {
 
     /** Resumen de una línea para la notificación. */
     static String summary() {
-        if (status != LIVE) return I18n.t(statusMsg);
+        if (status != LIVE) return Priv.msg(I18n.t(statusMsg));
         StringBuilder b = new StringBuilder();
         for (Sensor s : new Sensor[]{COOLANT, VOLT, RPM}) if (s.has()) {
             if (b.length() > 0) b.append(" · ");

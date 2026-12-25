@@ -2550,3 +2550,55 @@ Archivo	Bestand
 Carpeta	Map
 Dispositivo	Apparaat
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS toont voorbeeldgegevens in plaats van die van jou. Je opgeslagen gegevens veranderen niet en de navigatie blijft werken.\n\nTik op het oogje rechts in beeld om het te verbergen voor een foto.\n\nWat CarPlay, Android Auto, de camera, de gespiegelde telefoon en andere apps tonen, kan CarLinkrOS niet verbergen. Kijk ook of het echte kenteken op de foto van je auto staat.
+Control de instalación	Installatiecontrole
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Loop na het inbouwen alles na en zet meteen recht wat nog niet goed staat
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Zet de auto in zijn achteruit: verschijnt het camerabeeld en verdwijnt het daarna weer?
+Sonido	Geluid
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Zet muziek aan en verander het volume: doen alle speakers het?
+Micrófono	Microfoon
+Haz una llamada de prueba: ¿te escuchan bien?	Bel iemand als test: ben je goed te verstaan?
+Botones del volante	Stuurknoppen
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Test het volume en het volgende en vorige nummer vanaf het stuur.
+Resumen	Overzicht
+Se comprueba solo	Controleert de app zelf
+Permiso de ubicación	Locatietoestemming
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS heeft geen toestemming voor je locatie
+La ubicación de la pantalla está apagada	Locatie staat uit op de headunit
+Los kilómetros se siguen contando con otra app abierta	Kilometers tellen door als er een andere app open is
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Kies ‘Altijd toestaan’, dan tellen kilometers door als er een andere app open is
+En orden	In orde
+Arreglar	Oplossen
+Permisos → Ubicación → Permitir todo el tiempo	Rechten → Locatie → Altijd toestaan
+Señal GPS	GPS-ontvangst
+La pantalla recibe la posición	De headunit ontvangt de positie
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Zoekt naar satellieten. Zet de auto buiten; dit kan een paar minuten duren
+Reintentar	Opnieuw
+Buscando satélites	Zoekt naar satellieten
+CarLinkrOS se abre solo al encender	CarLinkrOS opent vanzelf bij het aanzetten
+Al encender aparece el menú de fábrica	Bij het aanzetten verschijnt het fabrieksmenu
+Instalar actualizaciones	Updates installeren
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS mag zijn updates installeren
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS mag nog geen updates installeren
+Permitir	Toestaan
+Todavía sin escribir	Nog niet ingevuld
+Sin datos del RDW: revisa la placa y la conexión a internet	Geen gegevens van de RDW: controleer het kenteken en de internetverbinding
+Datos del vehículo recibidos del RDW	Voertuiggegevens ontvangen van de RDW
+Escrita	Ingevuld
+Completar	Invullen
+Conectado con el carro	Verbonden met de auto
+Configurado, pero sin conexión. Enciende el contacto	Ingesteld, maar geen verbinding. Zet het contact aan
+Pruébalo tú mismo	Test je zelf
+Funciona	Werkt
+No aplica	N.v.t.
+Opcional	Optioneel
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Geen verbinding. Alleen nodig voor het weer, de RDW en updates
+Bluetooth	Bluetooth
+Encendido	Staat aan
+Apagado, o la pantalla usa su propia app de Bluetooth	Staat uit, of de headunit gebruikt zijn eigen Bluetooth-app
+Sin configurar. Solo si el cliente tiene uno	Niet ingesteld. Alleen als de klant er een heeft
+{} en orden	{} in orde
+Todo está listo para entregar el carro	Alles is klaar om de auto op te leveren
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Wat nog moet, heeft een uitroepteken. Tik erop om het op te lossen
+Terminar después	Later afronden
+Abrir la cámara	Camera openen
+Todavía no	Nog niet

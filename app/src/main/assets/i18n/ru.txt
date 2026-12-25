@@ -2588,3 +2588,55 @@ Archivo	Файл
 Carpeta	Папка
 Dispositivo	Устройство
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS показывает примеры вместо ваших данных. Сохранённые данные не меняются, навигация продолжает работать.\n\nНажмите на значок глаза справа, чтобы скрыть его для фото.\n\nCarLinkrOS не может скрыть то, что показывают CarPlay, Android Auto, камера, экран телефона и другие приложения. Проверьте также, не виден ли настоящий номер на фото вашего автомобиля.
+Control de instalación	Проверка установки
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Проверьте всё после установки экрана и сразу исправьте недостающее
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Включите заднюю передачу: появляется ли изображение с камеры и исчезает ли потом?
+Sonido	Звук
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Включите музыку и измените громкость: работают ли все динамики?
+Micrófono	Микрофон
+Haz una llamada de prueba: ¿te escuchan bien?	Сделайте пробный звонок: вас хорошо слышно?
+Botones del volante	Кнопки на руле
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Проверьте с руля громкость, следующий и предыдущий трек.
+Resumen	Сводка
+Se comprueba solo	Проверяется автоматически
+Permiso de ubicación	Доступ к геолокации
+CarLinkrOS no tiene permiso de ubicación	У CarLinkrOS нет доступа к геолокации
+La ubicación de la pantalla está apagada	Геолокация на экране выключена
+Los kilómetros se siguen contando con otra app abierta	Километры считаются и при открытом другом приложении
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Выберите «Разрешить всегда», чтобы километры считались и при открытом другом приложении
+En orden	В порядке
+Arreglar	Исправить
+Permisos → Ubicación → Permitir todo el tiempo	Разрешения → Местоположение → Разрешить всегда
+Señal GPS	Сигнал GPS
+La pantalla recibe la posición	Экран получает координаты
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Поиск спутников. Поставьте машину на улицу; это может занять несколько минут
+Reintentar	Повторить
+Buscando satélites	Поиск спутников
+CarLinkrOS se abre solo al encender	CarLinkrOS открывается сам при включении
+Al encender aparece el menú de fábrica	При включении появляется заводское меню
+Instalar actualizaciones	Установка обновлений
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS может устанавливать свои обновления
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS пока не может устанавливать обновления
+Permitir	Разрешить
+Todavía sin escribir	Ещё не заполнено
+Sin datos del RDW: revisa la placa y la conexión a internet	Нет данных RDW: проверьте номер и подключение к интернету
+Datos del vehículo recibidos del RDW	Данные автомобиля получены от RDW
+Escrita	Заполнено
+Completar	Заполнить
+Conectado con el carro	Подключено к автомобилю
+Configurado, pero sin conexión. Enciende el contacto	Настроен, но нет связи. Включите зажигание
+Pruébalo tú mismo	Проверьте сами
+Funciona	Работает
+No aplica	Не требуется
+Opcional	Необязательно
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Нет подключения. Нужно только для погоды, RDW и обновлений
+Bluetooth	Bluetooth
+Encendido	Включено
+Apagado, o la pantalla usa su propia app de Bluetooth	Выключен, или экран использует своё приложение Bluetooth
+Sin configurar. Solo si el cliente tiene uno	Не настроен. Только если он есть у клиента
+{} en orden	{} в порядке
+Todo está listo para entregar el carro	Всё готово к выдаче автомобиля
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Незавершённое отмечено восклицательным знаком. Нажмите, чтобы исправить
+Terminar después	Закончить позже
+Abrir la cámara	Открыть камеру
+Todavía no	Ещё нет

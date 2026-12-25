@@ -2587,3 +2587,55 @@ Archivo	Datei
 Carpeta	Ordner
 Dispositivo	Gerät
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS zeigt Beispieldaten statt deiner eigenen. Deine gespeicherten Daten bleiben unverändert und die Navigation funktioniert weiter.\n\nTippe rechts auf das Augensymbol, um es für ein Foto auszublenden.\n\nWas CarPlay, Android Auto, die Kamera, das gespiegelte Handy und andere Apps zeigen, kann CarLinkrOS nicht verbergen. Prüfe auch, ob auf dem Foto deines Autos das echte Kennzeichen zu sehen ist.
+Control de instalación	Einbauprüfung
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Nach dem Einbau alles durchgehen und Fehlendes gleich dort beheben
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Rückwärtsgang einlegen: Erscheint das Kamerabild und verschwindet es danach wieder?
+Sonido	Ton
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Musik abspielen und Lautstärke ändern: Funktionieren alle Lautsprecher?
+Micrófono	Mikrofon
+Haz una llamada de prueba: ¿te escuchan bien?	Testanruf machen: Versteht man dich gut?
+Botones del volante	Lenkradtasten
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Lautstärke sowie nächsten und vorherigen Titel am Lenkrad testen.
+Resumen	Übersicht
+Se comprueba solo	Wird automatisch geprüft
+Permiso de ubicación	Standortberechtigung
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS hat keine Standortberechtigung
+La ubicación de la pantalla está apagada	Der Standort ist am Gerät ausgeschaltet
+Los kilómetros se siguen contando con otra app abierta	Kilometer werden auch bei geöffneter anderer App weitergezählt
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	«Immer zulassen» wählen, damit Kilometer auch bei geöffneter anderer App zählen
+En orden	In Ordnung
+Arreglar	Beheben
+Permisos → Ubicación → Permitir todo el tiempo	Berechtigungen → Standort → Immer zulassen
+Señal GPS	GPS-Empfang
+La pantalla recibe la posición	Das Gerät empfängt die Position
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Satelliten werden gesucht. Auto ins Freie stellen; das kann einige Minuten dauern
+Reintentar	Erneut versuchen
+Buscando satélites	Satelliten werden gesucht
+CarLinkrOS se abre solo al encender	CarLinkrOS öffnet sich beim Einschalten von selbst
+Al encender aparece el menú de fábrica	Beim Einschalten erscheint das Werksmenü
+Instalar actualizaciones	Updates installieren
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS kann seine Updates installieren
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS kann noch keine Updates installieren
+Permitir	Zulassen
+Todavía sin escribir	Noch nicht eingetragen
+Sin datos del RDW: revisa la placa y la conexión a internet	Keine RDW-Daten: Kennzeichen und Internetverbindung prüfen
+Datos del vehículo recibidos del RDW	Fahrzeugdaten vom RDW erhalten
+Escrita	Eingetragen
+Completar	Eintragen
+Conectado con el carro	Mit dem Auto verbunden
+Configurado, pero sin conexión. Enciende el contacto	Eingerichtet, aber nicht verbunden. Zündung einschalten
+Pruébalo tú mismo	Selbst testen
+Funciona	Funktioniert
+No aplica	Nicht vorhanden
+Opcional	Optional
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Nicht verbunden. Nur für Wetter, RDW und Updates nötig
+Bluetooth	Bluetooth
+Encendido	Eingeschaltet
+Apagado, o la pantalla usa su propia app de Bluetooth	Aus, oder das Gerät nutzt seine eigene Bluetooth-App
+Sin configurar. Solo si el cliente tiene uno	Nicht eingerichtet. Nur wenn der Kunde einen hat
+{} en orden	{} in Ordnung
+Todo está listo para entregar el carro	Alles bereit für die Fahrzeugübergabe
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Offene Punkte haben ein Ausrufezeichen. Zum Beheben antippen
+Terminar después	Später fertigstellen
+Abrir la cámara	Kamera öffnen
+Todavía no	Noch nicht

@@ -865,6 +865,7 @@ public class Main extends Activity {
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
                 else if ("cajon".equals(v)) openDrawer();
+                else if ("nav-buscar".equals(v)) openNavSearch();
                 else if ("cajon-tamano".equals(v)) { openDrawer(); drawerSize(); }
                 // 2.41 (PR #82): editor de íconos de la primera app del cajón, e íconos propios de prueba a todas
                 else if ("icono-editor".equals(v)) { List<ResolveInfo> l = iconTestApps(); if (!l.isEmpty()) editIcon(l.get(0)); }
@@ -1590,6 +1591,7 @@ public class Main extends Activity {
         if (ppanel != null && ppanel.isOpen()) { if (ppanel.isExpanded()) ppanel.setExpanded(false); else ppanel.close(); return; }
         if (settingsView != null) {
             if (settingsSub != null && settingsCat == C_VEHICLE) { settingsBack(); return; }
+            if (settingsCat == C_CHECK) { showSettings(C_SYS); return; }
             closeSettings(); return;
         }
         closeDrawer(); // es la pantalla de inicio: atrás no la cierra
@@ -17028,10 +17030,10 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Control de instalación"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "fact_check"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11;
+        C_STYLE = 11, C_CHECK = 12;   // C_CHECK (CarLinkr) no está en la barra lateral: se abre desde Sistema
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · CarLinkrOS
     static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
@@ -17045,6 +17047,7 @@ public class Main extends Activity {
 
     private void closeSettings() {
         settingsCat = -1;
+        h.removeCallbacks(chkTick);
         styleTab = -1;
         styleFlip.clear();
         settingsSub = null;
@@ -17073,6 +17076,8 @@ public class Main extends Activity {
                 : settingsPendingY >= 0 ? settingsPendingY : settingsScroll.getScrollY();
         settingsPendingY = keepY > 0 ? keepY : -1;
         settingsCat = cat;
+        final int side0 = cat == C_CHECK ? C_SYS : cat;
+        h.removeCallbacks(chkTick);
         if (settingsView != null) root.removeView(settingsView);
         settingsView = new FrameLayout(this);
         settingsView.setBackgroundColor(BG);
@@ -17089,7 +17094,7 @@ public class Main extends Activity {
         plp.gravity = Gravity.CENTER;
         settingsView.addView(panel, plp);
 
-        if (vertical) settingsTabs(panel, cat);
+        if (vertical) settingsTabs(panel, side0);
         else {
         // barra lateral
         LinearLayout side = new LinearLayout(this);
@@ -17113,7 +17118,7 @@ public class Main extends Activity {
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
             final int idx = i;
-            boolean sel = i == cat;
+            boolean sel = i == side0;
             String grp = catGroup(i);
             if (grp != null) {
                 TextView gt = tv("", 10.5f, MUTED, true);
@@ -17191,6 +17196,7 @@ public class Main extends Activity {
             case C_SYS: catSystem(body); break;
             case C_ABOUT: catAbout(body); break;
             case C_STYLE: catStyle(body); break;
+            case C_CHECK: catCheck(body); break;
         }
     }
 
@@ -19286,6 +19292,7 @@ public class Main extends Activity {
             openSystemSettings();
         }});
         row(c, "Asistente de configuración inicial", "Nombre, vehículo, color y foto", null, new Runnable() { public void run() { closeSettings(); wizard(); } });
+        row(c, "Control de instalación", "Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte", null, new Runnable() { public void run() { showSettings(C_CHECK); } });
         LinearLayout k = section(body, "Compatibilidad");
         row(k, "Qué funciona en esta pantalla", "Cada función, desde qué Android sirve y su estado aquí", null, new Runnable() { public void run() { showCompat(); } });
         LinearLayout d = section(body, "Soporte");
@@ -20261,6 +20268,179 @@ public class Main extends Activity {
             }})
             .setNegativeButton(I18n.t("Cerrar"), null)
             .show();
+    }
+
+    // ───────────────────────── CarLinkr: installatiecontrole ─────────────────────────
+    // Eén scherm om na het inbouwen na te lopen. Wat de app zelf kan zien, controleert hij zelf; de rest vink je af (chk_*).
+
+    static final int CK_OK = 0, CK_FIX = 1, CK_NA = 2;   // in orde · nog doen · telt niet mee
+    private static final String[][] CK_HAND = {
+        {"chk_cam", "Cámara de reversa", "Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?"},
+        {"chk_snd", "Sonido", "Pon música y mueve el volumen: ¿suenan todos los parlantes?"},
+        {"chk_mic", "Micrófono", "Haz una llamada de prueba: ¿te escuchan bien?"},
+        {"chk_swc", "Botones del volante", "Prueba el volumen y la canción siguiente y anterior desde el volante."}};
+    private String chkSig = "";
+    private int chkOk, chkAll;
+
+    /** Con la página abierta: se vuelve a dibujar solo cuando cambia algún estado (llega el GPS, se da un permiso…). */
+    private final Runnable chkTick = new Runnable() { public void run() {
+        if (settingsView == null || settingsCat != C_CHECK) return;
+        if (!chkSig.equals(chkSign())) showSettings(C_CHECK);
+        else h.postDelayed(this, 1500);
+    }};
+
+    private boolean bgLocation() {
+        try { return SDK < 29 || checkSelfPermission("android.permission.ACCESS_BACKGROUND_LOCATION") == PackageManager.PERMISSION_GRANTED; }
+        catch (Throwable e) { return true; }
+    }
+
+    private int plateState() {   // 0 = bien, 1 = falta, 2 = placa holandesa sin datos del RDW
+        String pl = prefs.getString("plate", "").trim();
+        return pl.length() == 0 ? 1 : Rdw.isNl(prefs) && !Rdw.hasData(prefs) ? 2 : 0;
+    }
+
+    private boolean btOn() {
+        try { android.bluetooth.BluetoothAdapter a = android.bluetooth.BluetoothAdapter.getDefaultAdapter(); return a != null && a.isEnabled(); }
+        catch (Throwable e) { return false; }
+    }
+
+    private String chkSign() {
+        return gpsState() + "," + bgLocation() + "," + gpsFixNow() + "," + isDefaultHome() + "," + (Canal.PLAY || Modern.installAllowed(this)) + "," + plateState()
+            + "," + prefs.contains("odo_base_km") + "," + Rdw.online(this) + "," + btOn() + "," + obdOn() + "," + (Obd.status == Obd.LIVE);
+    }
+
+    private void chkRow(LinearLayout card, int st, String title, String sub, String action, final Runnable run) {
+        if (st != CK_NA) { chkAll++; if (st == CK_OK) chkOk++; }
+        LinearLayout r = rowBase(card, title, sub);
+        TextView b = tv("", 14, st == CK_NA ? SOFT : Color.WHITE, true);
+        b.setText(st == CK_OK ? "✓" : st == CK_FIX ? "!" : "–");
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(0, 0, 0, 0);
+        b.setBackground(round(st == CK_OK ? 0xFF2E9E5B : st == CK_FIX ? 0xFFD07A00 : BTN, 13));
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams((int) (26 * s), (int) (26 * s));
+        bl.rightMargin = (int) (14 * s);
+        r.addView(b, 0, bl);
+        if (action != null) {
+            boolean fix = st == CK_FIX;
+            TextView v = tv(action, 13, fix ? RED : MUTED, fix);
+            v.setGravity(Gravity.CENTER);
+            v.setSingleLine(false);
+            v.setMaxWidth((int) (190 * s));
+            if (fix) v.setBackground(round(RED_DARK, 15));
+            v.setPadding((int) (14 * s), (int) (8 * s), (int) (14 * s), (int) (8 * s));
+            r.addView(v);
+        }
+        if (run != null) r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { run.run(); } });
+    }
+
+    private void catCheck(LinearLayout body) {
+        chkOk = chkAll = 0;
+        LinearLayout top = section(body, "Resumen");
+        LinearLayout a = section(body, "Se comprueba solo");
+        final int gs = gpsState();
+        final boolean bg = bgLocation();
+        chkRow(a, gs == 0 && bg ? CK_OK : CK_FIX, "Permiso de ubicación",
+            gs == 1 ? "CarLinkrOS no tiene permiso de ubicación" : gs == 2 ? "La ubicación de la pantalla está apagada"
+                : bg ? "Los kilómetros se siguen contando con otra app abierta" : "Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta",
+            gs == 0 && bg ? "En orden" : "Arreglar", gs == 0 && bg ? null : new Runnable() { public void run() {
+                if (gs != 0) { fixGps(); return; }
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    toast("Permisos → Ubicación → Permitir todo el tiempo");
+                } catch (Throwable e) { toast("No se pudo abrir el ajuste"); }
+            }});
+        final boolean fix = gpsFixNow();
+        chkRow(a, fix ? CK_OK : CK_FIX, "Señal GPS", fix ? "La pantalla recibe la posición" : "Buscando satélites. Pon el carro afuera; puede tardar unos minutos",
+            fix ? "En orden" : "Reintentar", fix ? null : new Runnable() { public void run() {
+                if (gpsState() != 0) { fixGps(); return; }
+                startGps();
+                toast("Buscando satélites");
+            }});
+        final boolean home = isDefaultHome();
+        chkRow(a, home ? CK_OK : CK_FIX, "Pantalla de inicio", home ? "CarLinkrOS se abre solo al encender" : "Al encender aparece el menú de fábrica",
+            home ? "En orden" : "Fijar ahora", home ? null : new Runnable() { public void run() { makeDefaultHome(); } });
+        if (!Canal.PLAY) {
+            final boolean up = Modern.installAllowed(this);
+            chkRow(a, up ? CK_OK : CK_FIX, "Instalar actualizaciones", up ? "CarLinkrOS puede instalar sus actualizaciones" : "CarLinkrOS todavía no puede instalar actualizaciones",
+                up ? "En orden" : "Permitir", up ? null : new Runnable() { public void run() { Modern.canInstall(Main.this); } });
+        }
+        final int ps = plateState();
+        chkRow(a, ps == 0 ? CK_OK : CK_FIX, "Placa", ps == 1 ? "Todavía sin escribir" : ps == 2 ? "Sin datos del RDW: revisa la placa y la conexión a internet"
+                : Rdw.isNl(prefs) ? "Datos del vehículo recibidos del RDW" : "Escrita",
+            ps == 0 ? "En orden" : ps == 1 ? "Completar" : "Revisar", new Runnable() { public void run() {
+                plateDialog(false, new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } });
+            }});
+        final boolean odo = prefs.contains("odo_base_km");
+        chkRow(a, odo ? CK_OK : CK_FIX, "Kilometraje", odo ? "≈ " + fmtOdo(odoKm()) : "Todavía sin escribir",
+            odo ? "En orden" : "Completar", new Runnable() { public void run() { askOdo(null); } });
+        if (obdOn()) {
+            final boolean live = Obd.status == Obd.LIVE;
+            chkRow(a, live ? CK_OK : CK_FIX, "Escáner OBD-II", live ? "Conectado con el carro" : "Configurado, pero sin conexión. Enciende el contacto",
+                live ? "En orden" : "Revisar", new Runnable() { public void run() { settingsSub = "obd"; showSettings(C_VEHICLE); } });
+        }
+
+        LinearLayout m = section(body, "Pruébalo tú mismo");
+        for (final String[] t : CK_HAND) {
+            int v = prefs.getInt(t[0], 0);   // 0 = sin probar, 1 = funciona, 2 = no aplica
+            chkRow(m, v == 1 ? CK_OK : v == 2 ? CK_NA : CK_FIX, t[1], t[2], v == 1 ? "Funciona" : v == 2 ? "No aplica" : "Probar",
+                new Runnable() { public void run() { chkHand(t); } });
+        }
+
+        LinearLayout o = section(body, "Opcional");
+        final boolean net = Rdw.online(this), bt = btOn();
+        chkRow(o, CK_NA, "Internet", net ? "Conectado" : "Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones", net ? null : "Abrir", net ? null : new Runnable() { public void run() {
+            openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } });
+        }});
+        chkRow(o, CK_NA, "Bluetooth", bt ? "Encendido" : "Apagado, o la pantalla usa su propia app de Bluetooth", null, null);
+        if (!obdOn()) chkRow(o, CK_NA, "Escáner OBD-II", "Sin configurar. Solo si el cliente tiene uno", "Abrir", new Runnable() { public void run() { settingsSub = "obd"; showSettings(C_VEHICLE); } });
+
+        final boolean done = chkOk == chkAll;
+        LinearLayout r = rowBase(top, I18n.t("{} en orden").replace("{}", chkOk + "/" + chkAll),
+            done ? "Todo está listo para entregar el carro" : "Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo");
+        TextView v = tv(done ? "Listo" : "Terminar después", 14, done ? Color.WHITE : SOFT, true);
+        v.setGravity(Gravity.CENTER);
+        v.setPadding((int) (18 * s), (int) (10 * s), (int) (18 * s), (int) (10 * s));
+        v.setBackground(round(done ? RED : BTN, 18));
+        v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { showSettings(C_SYS); } });
+        r.addView(v);
+
+        chkSig = chkSign();
+        h.removeCallbacks(chkTick);
+        h.postDelayed(chkTick, 1500);
+    }
+
+    /** Wat de app niet zelf kan zien: uitleg, eventueel een testknop, en dan afvinken. */
+    private void chkHand(final String[] t) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        int p = (int) (20 * s);
+        col.setPadding(p, p / 2, p, p / 2);
+        TextView msg = tv(t[2], 15, TEXT, false);
+        msg.setSingleLine(false);
+        col.addView(msg);
+        final boolean cam = "chk_cam".equals(t[0]);
+        if (cam || "chk_snd".equals(t[0])) {
+            TextView b = tv(cam ? "Abrir la cámara" : "Probar el pitido", 14, RED, true);
+            b.setGravity(Gravity.CENTER);
+            b.setPadding((int) (18 * s), (int) (10 * s), (int) (18 * s), (int) (10 * s));
+            b.setBackground(round(RED_DARK, 18));
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (cam) openSlot(2); else Beep.play(Main.this, Beep.TWO, 260); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+            lp.topMargin = (int) (14 * s);
+            col.addView(b, lp);
+        }
+        new TB(this, dlg()).setTitle(t[1]).setView(col)
+            .setPositiveButton("Funciona", chkSet(t[0], 1))
+            .setNegativeButton("Todavía no", chkSet(t[0], 0))
+            .setNeutralButton("No aplica", chkSet(t[0], 2))
+            .show();
+    }
+
+    private DialogInterface.OnClickListener chkSet(final String key, final int v) {
+        return new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            prefs.edit().putInt(key, v).apply();
+            if (settingsView != null && settingsCat == C_CHECK) showSettings(C_CHECK);
+        }};
     }
 
     private String screenPx() {
@@ -22511,7 +22691,7 @@ public class Main extends Activity {
     private String obdStateText() {
         if (!Obd.running()) return I18n.t(prefs.contains("obd_addr") ? "Apagado" : "Elige tu escáner");
         if (Obd.status == Obd.LIVE) return I18n.t("En vivo") + (Obd.vin != null && !Priv.on ? " · VIN " + Obd.vin : "");
-        if (Obd.statusMsg.length() > 0) return I18n.t(Obd.statusMsg);
+        if (Obd.statusMsg.length() > 0) return Priv.msg(I18n.t(Obd.statusMsg));
         return I18n.t("Conectando…");
     }
 

@@ -2591,3 +2591,55 @@ Archivo	File
 Carpeta	Folder
 Dispositivo	Device
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS shows sample data instead of yours. Your saved data stays the same and navigation keeps working.\n\nTap the eye icon on the right to hide it for a photo.\n\nCarLinkrOS cannot hide what CarPlay, Android Auto, the camera, the mirrored phone and other apps show. Also check whether your real plate is visible in your vehicle photo.
+Control de instalación	Installation check
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Go through everything after fitting the screen and fix what's missing right there
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Shift into reverse: does the camera image appear, and disappear when you shift out?
+Sonido	Sound
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Play music and change the volume: do all speakers work?
+Micrófono	Microphone
+Haz una llamada de prueba: ¿te escuchan bien?	Make a test call: can they hear you clearly?
+Botones del volante	Steering wheel buttons
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Test the volume and the next and previous track from the steering wheel.
+Resumen	Summary
+Se comprueba solo	Checked automatically
+Permiso de ubicación	Location permission
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS doesn't have location permission
+La ubicación de la pantalla está apagada	Location is turned off on the head unit
+Los kilómetros se siguen contando con otra app abierta	Distance keeps counting while another app is open
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Choose “Allow all the time” so distance keeps counting while another app is open
+En orden	OK
+Arreglar	Fix
+Permisos → Ubicación → Permitir todo el tiempo	Permissions → Location → Allow all the time
+Señal GPS	GPS signal
+La pantalla recibe la posición	The head unit is receiving its position
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Searching for satellites. Move the car outside; this can take a few minutes
+Reintentar	Try again
+Buscando satélites	Searching for satellites
+CarLinkrOS se abre solo al encender	CarLinkrOS opens by itself at start-up
+Al encender aparece el menú de fábrica	The factory menu appears at start-up
+Instalar actualizaciones	Install updates
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS can install its updates
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS can't install updates yet
+Permitir	Allow
+Todavía sin escribir	Not filled in yet
+Sin datos del RDW: revisa la placa y la conexión a internet	No RDW data: check the plate and the internet connection
+Datos del vehículo recibidos del RDW	Vehicle data received from the RDW
+Escrita	Filled in
+Completar	Fill in
+Conectado con el carro	Connected to the car
+Configurado, pero sin conexión. Enciende el contacto	Set up, but not connected. Switch on the ignition
+Pruébalo tú mismo	Test it yourself
+Funciona	Works
+No aplica	Not applicable
+Opcional	Optional
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Not connected. Only needed for weather, RDW and updates
+Bluetooth	Bluetooth
+Encendido	On
+Apagado, o la pantalla usa su propia app de Bluetooth	Off, or the head unit uses its own Bluetooth app
+Sin configurar. Solo si el cliente tiene uno	Not set up. Only if the customer has one
+{} en orden	{} OK
+Todo está listo para entregar el carro	Everything is ready to hand over the car
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Open items have an exclamation mark. Tap one to fix it
+Terminar después	Finish later
+Abrir la cámara	Open the camera
+Todavía no	Not yet

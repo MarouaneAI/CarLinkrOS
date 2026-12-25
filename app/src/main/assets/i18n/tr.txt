@@ -2589,3 +2589,55 @@ Archivo	Dosya
 Carpeta	Klasör
 Dispositivo	Cihaz
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS senin bilgilerin yerine örnek bilgiler gösterir. Kayıtlı bilgilerin değişmez ve navigasyon çalışmaya devam eder.\n\nFotoğrafta görünmemesi için sağdaki göz simgesine dokun.\n\nCarLinkrOS; CarPlay, Android Auto, kamera, yansıtılan telefon ve diğer uygulamaların gösterdiklerini gizleyemez. Aracının fotoğrafında gerçek plakanın görünüp görünmediğine de bak.
+Control de instalación	Montaj kontrolü
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Ekranı taktıktan sonra her şeyi gözden geçir ve eksikleri hemen orada düzelt
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Geri vitese tak: kamera görüntüsü geliyor ve vitesten çıkınca kayboluyor mu?
+Sonido	Ses
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Müzik aç ve sesi değiştir: tüm hoparlörler çalışıyor mu?
+Micrófono	Mikrofon
+Haz una llamada de prueba: ¿te escuchan bien?	Deneme araması yap: sesin net duyuluyor mu?
+Botones del volante	Direksiyon düğmeleri
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Direksiyondan sesi, sonraki ve önceki şarkıyı dene.
+Resumen	Özet
+Se comprueba solo	Otomatik kontrol edilir
+Permiso de ubicación	Konum izni
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS'un konum izni yok
+La ubicación de la pantalla está apagada	Ekranın konumu kapalı
+Los kilómetros se siguen contando con otra app abierta	Başka bir uygulama açıkken de kilometre sayılmaya devam eder
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Başka uygulama açıkken de saymak için “Her zaman izin ver”i seç
+En orden	Tamam
+Arreglar	Düzelt
+Permisos → Ubicación → Permitir todo el tiempo	İzinler → Konum → Her zaman izin ver
+Señal GPS	GPS sinyali
+La pantalla recibe la posición	Ekran konumu alıyor
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Uydular aranıyor. Arabayı açık alana çıkar; birkaç dakika sürebilir
+Reintentar	Tekrar dene
+Buscando satélites	Uydular aranıyor
+CarLinkrOS se abre solo al encender	CarLinkrOS açılışta kendiliğinden açılır
+Al encender aparece el menú de fábrica	Açılışta fabrika menüsü geliyor
+Instalar actualizaciones	Güncellemeleri yükleme
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS güncellemelerini yükleyebilir
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS henüz güncelleme yükleyemiyor
+Permitir	İzin ver
+Todavía sin escribir	Henüz girilmedi
+Sin datos del RDW: revisa la placa y la conexión a internet	RDW verisi yok: plakayı ve internet bağlantısını kontrol et
+Datos del vehículo recibidos del RDW	Araç bilgileri RDW'den alındı
+Escrita	Girildi
+Completar	Gir
+Conectado con el carro	Arabaya bağlı
+Configurado, pero sin conexión. Enciende el contacto	Ayarlı ama bağlı değil. Kontağı aç
+Pruébalo tú mismo	Kendin dene
+Funciona	Çalışıyor
+No aplica	Geçerli değil
+Opcional	İsteğe bağlı
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Bağlantı yok. Yalnızca hava durumu, RDW ve güncellemeler için gerekir
+Bluetooth	Bluetooth
+Encendido	Açık
+Apagado, o la pantalla usa su propia app de Bluetooth	Kapalı veya ekran kendi Bluetooth uygulamasını kullanıyor
+Sin configurar. Solo si el cliente tiene uno	Ayarlanmadı. Yalnızca müşteride varsa
+{} en orden	{} tamam
+Todo está listo para entregar el carro	Araba teslime hazır
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Eksiklerde ünlem işareti var. Düzeltmek için dokun
+Terminar después	Sonra bitir
+Abrir la cámara	Kamerayı aç
+Todavía no	Henüz değil

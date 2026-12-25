@@ -2587,3 +2587,55 @@ Archivo	ملف
 Carpeta	مجلد
 Dispositivo	جهاز
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	يعرض CarLinkrOS بيانات تجريبية بدلًا من بياناتك. لا تتغير بياناتك المحفوظة ويستمر عمل الملاحة.\n\nالمس رمز العين على اليمين لإخفائه عند التقاط صورة.\n\nلا يستطيع CarLinkrOS إخفاء ما يعرضه CarPlay وAndroid Auto والكاميرا والهاتف المعكوس والتطبيقات الأخرى. تحقق أيضًا مما إذا كانت اللوحة الحقيقية ظاهرة في صورة سيارتك.
+Control de instalación	فحص التركيب
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	راجع كل شيء بعد تركيب الشاشة وأصلح ما ينقص من هناك مباشرة
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	ضع ناقل الحركة على الرجوع للخلف: هل تظهر صورة الكاميرا وتختفي عند إخراجه؟
+Sonido	الصوت
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	شغّل الموسيقى وغيّر مستوى الصوت: هل تعمل كل السماعات؟
+Micrófono	الميكروفون
+Haz una llamada de prueba: ¿te escuchan bien?	أجرِ مكالمة تجريبية: هل يسمعونك جيدًا؟
+Botones del volante	أزرار المقود
+Prueba el volumen y la canción siguiente y anterior desde el volante.	جرّب مستوى الصوت والأغنية التالية والسابقة من المقود.
+Resumen	ملخص
+Se comprueba solo	يُفحص تلقائيًا
+Permiso de ubicación	إذن الموقع
+CarLinkrOS no tiene permiso de ubicación	ليس لدى CarLinkrOS إذن الموقع
+La ubicación de la pantalla está apagada	الموقع متوقف على الشاشة
+Los kilómetros se siguen contando con otra app abierta	يستمر عدّ الكيلومترات حتى مع فتح تطبيق آخر
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	اختر «السماح طوال الوقت» ليستمر عدّ الكيلومترات مع فتح تطبيق آخر
+En orden	سليم
+Arreglar	إصلاح
+Permisos → Ubicación → Permitir todo el tiempo	الأذونات ← الموقع ← السماح طوال الوقت
+Señal GPS	إشارة GPS
+La pantalla recibe la posición	الشاشة تستقبل الموقع
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	جارٍ البحث عن الأقمار الصناعية. أخرج السيارة إلى مكان مفتوح؛ قد يستغرق ذلك بضع دقائق
+Reintentar	إعادة المحاولة
+Buscando satélites	جارٍ البحث عن الأقمار الصناعية
+CarLinkrOS se abre solo al encender	يفتح CarLinkrOS تلقائيًا عند التشغيل
+Al encender aparece el menú de fábrica	تظهر قائمة المصنع عند التشغيل
+Instalar actualizaciones	تثبيت التحديثات
+CarLinkrOS puede instalar sus actualizaciones	يمكن لـ CarLinkrOS تثبيت تحديثاته
+CarLinkrOS todavía no puede instalar actualizaciones	لا يمكن لـ CarLinkrOS تثبيت التحديثات بعد
+Permitir	سماح
+Todavía sin escribir	لم يُدخل بعد
+Sin datos del RDW: revisa la placa y la conexión a internet	لا توجد بيانات من RDW: تحقق من اللوحة والاتصال بالإنترنت
+Datos del vehículo recibidos del RDW	تم استلام بيانات السيارة من RDW
+Escrita	تم الإدخال
+Completar	إدخال
+Conectado con el carro	متصل بالسيارة
+Configurado, pero sin conexión. Enciende el contacto	تم الإعداد لكن بلا اتصال. شغّل مفتاح التشغيل
+Pruébalo tú mismo	جرّبه بنفسك
+Funciona	يعمل
+No aplica	لا ينطبق
+Opcional	اختياري
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	غير متصل. مطلوب فقط للطقس وRDW والتحديثات
+Bluetooth	بلوتوث
+Encendido	مشغّل
+Apagado, o la pantalla usa su propia app de Bluetooth	متوقف، أو أن الشاشة تستخدم تطبيق البلوتوث الخاص بها
+Sin configurar. Solo si el cliente tiene uno	غير مُعد. فقط إذا كان لدى العميل واحد
+{} en orden	{} سليم
+Todo está listo para entregar el carro	كل شيء جاهز لتسليم السيارة
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	ما ينقص عليه علامة تعجب. اضغط عليه لإصلاحه
+Terminar después	إكمال لاحقًا
+Abrir la cámara	فتح الكاميرا
+Todavía no	ليس بعد

@@ -21,6 +21,11 @@ final class Priv {
         return on || n == null || n.city == null || n.city.length() == 0 ? null : n.city;
     }
 
+    /** Melding van de scanner: in de privacymodus zonder Bluetooth- of netwerkadres. */
+    static String msg(String m) {
+        return !on || m == null ? m : m.replaceAll("(?i)[0-9a-f]{2}([:-][0-9a-f]{2}){5}|/?\\d{1,3}(\\.\\d{1,3}){3}(:\\d+)?", "•••");
+    }
+
     /** Kenteken om te tonen: in de privacymodus een voorbeeld in de vorm van het gekozen land. */
     static String plate(String pl, boolean be) { return !on ? Rdw.fmt(pl) : be ? "1-ABC-123" : "AB-123-C"; }
 

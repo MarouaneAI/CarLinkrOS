@@ -2587,3 +2587,55 @@ Archivo	文件
 Carpeta	文件夹
 Dispositivo	设备
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS 会显示示例数据,而不是您的数据。已保存的数据不会改变,导航继续工作。\n\n点按右侧的眼睛图标,拍照时即可将其隐藏。\n\nCarLinkrOS 无法隐藏 CarPlay、Android Auto、摄像头、手机镜像和其他应用显示的内容。另请检查车辆照片中是否能看到真实车牌。
+Control de instalación	安装检查
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	装好屏幕后逐项检查，缺什么当场处理
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	挂倒挡：摄像头画面是否出现，退出倒挡后是否消失？
+Sonido	声音
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	播放音乐并调节音量：所有扬声器都响吗？
+Micrófono	麦克风
+Haz una llamada de prueba: ¿te escuchan bien?	打个测试电话：对方听得清楚吗？
+Botones del volante	方向盘按键
+Prueba el volumen y la canción siguiente y anterior desde el volante.	用方向盘按键测试音量、下一首和上一首。
+Resumen	概览
+Se comprueba solo	自动检查
+Permiso de ubicación	定位权限
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS 没有定位权限
+La ubicación de la pantalla está apagada	主机的定位已关闭
+Los kilómetros se siguen contando con otra app abierta	打开其他应用时仍会继续累计里程
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	选择“始终允许”，这样打开其他应用时也会继续累计里程
+En orden	正常
+Arreglar	修复
+Permisos → Ubicación → Permitir todo el tiempo	权限 → 位置信息 → 始终允许
+Señal GPS	GPS 信号
+La pantalla recibe la posición	主机已收到位置
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	正在搜索卫星。请把车停到室外，可能需要几分钟
+Reintentar	重试
+Buscando satélites	正在搜索卫星
+CarLinkrOS se abre solo al encender	开机时自动打开 CarLinkrOS
+Al encender aparece el menú de fábrica	开机时显示原厂菜单
+Instalar actualizaciones	安装更新
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS 可以安装更新
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS 还不能安装更新
+Permitir	允许
+Todavía sin escribir	尚未填写
+Sin datos del RDW: revisa la placa y la conexión a internet	没有 RDW 数据：请检查车牌和网络连接
+Datos del vehículo recibidos del RDW	已从 RDW 获取车辆数据
+Escrita	已填写
+Completar	填写
+Conectado con el carro	已连接车辆
+Configurado, pero sin conexión. Enciende el contacto	已设置但未连接。请打开点火开关
+Pruébalo tú mismo	自行测试
+Funciona	正常工作
+No aplica	不适用
+Opcional	可选
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	未连接。仅天气、RDW 和更新需要
+Bluetooth	蓝牙
+Encendido	已开启
+Apagado, o la pantalla usa su propia app de Bluetooth	已关闭，或主机使用自带的蓝牙应用
+Sin configurar. Solo si el cliente tiene uno	未设置。仅在客户有时需要
+{} en orden	{} 正常
+Todo está listo para entregar el carro	一切就绪，可以交车
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	未完成的项目带有感叹号，点按即可处理
+Terminar después	稍后完成
+Abrir la cámara	打开摄像头
+Todavía no	还没有

@@ -2572,3 +2572,55 @@ Archivo	Fájl
 Carpeta	Mappa
 Dispositivo	Eszköz
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	A CarLinkrOS a saját adataid helyett példaadatokat mutat. A mentett adataid nem változnak, és a navigáció tovább működik.\n\nKoppints a jobb oldali szem ikonra, hogy ne látszódjon a fotón.\n\nA CarLinkrOS nem tudja elrejteni, amit a CarPlay, az Android Auto, a kamera, a tükrözött telefon és más alkalmazások mutatnak. Nézd meg azt is, hogy látszik-e a valódi rendszám az autód fotóján.
+Control de instalación	Beszerelés ellenőrzése
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Beszerelés után nézz át mindent, és ami hiányzik, ott helyben javítsd
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Kapcsolj hátramenetbe: megjelenik a kamera képe, majd eltűnik, ha kiveszed?
+Sonido	Hang
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Indíts zenét, és állítsd a hangerőt: minden hangszóró szól?
+Micrófono	Mikrofon
+Haz una llamada de prueba: ¿te escuchan bien?	Indíts próbahívást: jól hallanak?
+Botones del volante	Kormánygombok
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Próbáld ki a kormányról a hangerőt, valamint a következő és előző számot.
+Resumen	Összegzés
+Se comprueba solo	Automatikusan ellenőrizve
+Permiso de ubicación	Helymeghatározási engedély
+CarLinkrOS no tiene permiso de ubicación	A CarLinkrOS nem kapott helymeghatározási engedélyt
+La ubicación de la pantalla está apagada	A kijelzőn ki van kapcsolva a helymeghatározás
+Los kilómetros se siguen contando con otra app abierta	A kilométerek más megnyitott alkalmazás mellett is számolódnak
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Válaszd a „Mindig engedélyezett” lehetőséget, hogy más alkalmazás mellett is számoljon
+En orden	Rendben
+Arreglar	Javítás
+Permisos → Ubicación → Permitir todo el tiempo	Engedélyek → Hely → Mindig engedélyezett
+Señal GPS	GPS-jel
+La pantalla recibe la posición	A kijelző megkapja a pozíciót
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Műholdak keresése. Állj ki az autóval a szabadba; ez néhány percig tarthat
+Reintentar	Újra
+Buscando satélites	Műholdak keresése
+CarLinkrOS se abre solo al encender	A CarLinkrOS bekapcsoláskor magától megnyílik
+Al encender aparece el menú de fábrica	Bekapcsoláskor a gyári menü jelenik meg
+Instalar actualizaciones	Frissítések telepítése
+CarLinkrOS puede instalar sus actualizaciones	A CarLinkrOS telepítheti a frissítéseit
+CarLinkrOS todavía no puede instalar actualizaciones	A CarLinkrOS még nem telepíthet frissítéseket
+Permitir	Engedélyezés
+Todavía sin escribir	Még nincs megadva
+Sin datos del RDW: revisa la placa y la conexión a internet	Nincs RDW-adat: ellenőrizd a rendszámot és az internetkapcsolatot
+Datos del vehículo recibidos del RDW	A járműadatok megérkeztek az RDW-től
+Escrita	Megadva
+Completar	Megadás
+Conectado con el carro	Kapcsolódva az autóhoz
+Configurado, pero sin conexión. Enciende el contacto	Beállítva, de nincs kapcsolat. Add rá a gyújtást
+Pruébalo tú mismo	Próbáld ki te
+Funciona	Működik
+No aplica	Nincs ilyen
+Opcional	Választható
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Nincs kapcsolat. Csak az időjáráshoz, az RDW-hez és a frissítésekhez kell
+Bluetooth	Bluetooth
+Encendido	Bekapcsolva
+Apagado, o la pantalla usa su propia app de Bluetooth	Kikapcsolva, vagy a kijelző saját Bluetooth-alkalmazást használ
+Sin configurar. Solo si el cliente tiene uno	Nincs beállítva. Csak ha az ügyfélnek van
+{} en orden	{} rendben
+Todo está listo para entregar el carro	Minden készen áll az autó átadására
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	A hiányzó pontoknál felkiáltójel van. Koppints rá a javításhoz
+Terminar después	Befejezés később
+Abrir la cámara	Kamera megnyitása
+Todavía no	Még nem

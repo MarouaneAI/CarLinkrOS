@@ -2566,3 +2566,55 @@ Archivo	Plik
 Carpeta	Folder
 Dispositivo	Urządzenie
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS pokazuje przykładowe dane zamiast twoich. Zapisane dane się nie zmieniają, a nawigacja działa dalej.\n\nDotknij ikony oka po prawej, aby ukryć ją na zdjęciu.\n\nCarLinkrOS nie może ukryć tego, co pokazują CarPlay, Android Auto, kamera, ekran telefonu i inne aplikacje. Sprawdź też, czy na zdjęciu twojego auta nie widać prawdziwej tablicy.
+Control de instalación	Kontrola montażu
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Po montażu ekranu sprawdź wszystko i od razu popraw to, czego brakuje
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Włącz bieg wsteczny: czy obraz z kamery się pojawia i znika po jego wyłączeniu?
+Sonido	Dźwięk
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Włącz muzykę i zmień głośność: czy grają wszystkie głośniki?
+Micrófono	Mikrofon
+Haz una llamada de prueba: ¿te escuchan bien?	Zadzwoń na próbę: czy dobrze cię słychać?
+Botones del volante	Przyciski na kierownicy
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Sprawdź z kierownicy głośność oraz następny i poprzedni utwór.
+Resumen	Podsumowanie
+Se comprueba solo	Sprawdzane automatycznie
+Permiso de ubicación	Uprawnienie do lokalizacji
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS nie ma uprawnienia do lokalizacji
+La ubicación de la pantalla está apagada	Lokalizacja na ekranie jest wyłączona
+Los kilómetros se siguen contando con otra app abierta	Kilometry są liczone także przy otwartej innej aplikacji
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Wybierz „Zawsze zezwalaj”, aby liczyć kilometry także przy otwartej innej aplikacji
+En orden	W porządku
+Arreglar	Napraw
+Permisos → Ubicación → Permitir todo el tiempo	Uprawnienia → Lokalizacja → Zawsze zezwalaj
+Señal GPS	Sygnał GPS
+La pantalla recibe la posición	Ekran odbiera pozycję
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Szukanie satelitów. Wystaw auto na zewnątrz; może to potrwać kilka minut
+Reintentar	Ponów
+Buscando satélites	Szukanie satelitów
+CarLinkrOS se abre solo al encender	CarLinkrOS otwiera się sam po włączeniu
+Al encender aparece el menú de fábrica	Po włączeniu pojawia się menu fabryczne
+Instalar actualizaciones	Instalowanie aktualizacji
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS może instalować swoje aktualizacje
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS nie może jeszcze instalować aktualizacji
+Permitir	Zezwól
+Todavía sin escribir	Jeszcze nie wpisano
+Sin datos del RDW: revisa la placa y la conexión a internet	Brak danych RDW: sprawdź tablicę i połączenie z internetem
+Datos del vehículo recibidos del RDW	Otrzymano dane pojazdu z RDW
+Escrita	Wpisano
+Completar	Wpisz
+Conectado con el carro	Połączono z autem
+Configurado, pero sin conexión. Enciende el contacto	Skonfigurowany, ale bez połączenia. Włącz zapłon
+Pruébalo tú mismo	Sprawdź samodzielnie
+Funciona	Działa
+No aplica	Nie dotyczy
+Opcional	Opcjonalne
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Brak połączenia. Potrzebne tylko do pogody, RDW i aktualizacji
+Bluetooth	Bluetooth
+Encendido	Włączony
+Apagado, o la pantalla usa su propia app de Bluetooth	Wyłączony lub ekran używa własnej aplikacji Bluetooth
+Sin configurar. Solo si el cliente tiene uno	Nieskonfigurowany. Tylko jeśli klient go ma
+{} en orden	{} w porządku
+Todo está listo para entregar el carro	Wszystko gotowe do wydania auta
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Braki mają wykrzyknik. Dotknij, aby naprawić
+Terminar después	Dokończ później
+Abrir la cámara	Otwórz kamerę
+Todavía no	Jeszcze nie

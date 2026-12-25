@@ -2587,3 +2587,55 @@ Archivo	Fail
 Carpeta	Folder
 Dispositivo	Peranti
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	CarLinkrOS memaparkan data contoh menggantikan data anda. Data yang disimpan tidak berubah dan navigasi terus berfungsi.\n\nKetik ikon mata di sebelah kanan untuk menyembunyikannya semasa mengambil gambar.\n\nCarLinkrOS tidak dapat menyembunyikan paparan CarPlay, Android Auto, kamera, telefon yang dicerminkan dan aplikasi lain. Semak juga sama ada nombor plat sebenar kelihatan dalam gambar kereta anda.
+Control de instalación	Semakan pemasangan
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Semak semuanya selepas memasang skrin dan betulkan terus apa yang belum siap
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Masuk gear undur: adakah imej kamera muncul dan hilang apabila gear dikeluarkan?
+Sonido	Bunyi
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Mainkan muzik dan ubah kelantangan: adakah semua pembesar suara berfungsi?
+Micrófono	Mikrofon
+Haz una llamada de prueba: ¿te escuchan bien?	Buat panggilan ujian: adakah suara anda jelas didengar?
+Botones del volante	Butang stereng
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Uji kelantangan serta lagu seterusnya dan sebelumnya dari stereng.
+Resumen	Ringkasan
+Se comprueba solo	Disemak secara automatik
+Permiso de ubicación	Kebenaran lokasi
+CarLinkrOS no tiene permiso de ubicación	CarLinkrOS tiada kebenaran lokasi
+La ubicación de la pantalla está apagada	Lokasi pada skrin dimatikan
+Los kilómetros se siguen contando con otra app abierta	Kilometer terus dikira walaupun app lain dibuka
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Pilih “Benarkan sepanjang masa” supaya kilometer terus dikira semasa app lain dibuka
+En orden	Baik
+Arreglar	Betulkan
+Permisos → Ubicación → Permitir todo el tiempo	Kebenaran → Lokasi → Benarkan sepanjang masa
+Señal GPS	Isyarat GPS
+La pantalla recibe la posición	Skrin menerima kedudukan
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Mencari satelit. Letakkan kereta di luar; ini mungkin mengambil beberapa minit
+Reintentar	Cuba lagi
+Buscando satélites	Mencari satelit
+CarLinkrOS se abre solo al encender	CarLinkrOS dibuka sendiri apabila dihidupkan
+Al encender aparece el menú de fábrica	Menu asal kilang muncul apabila dihidupkan
+Instalar actualizaciones	Pasang kemas kini
+CarLinkrOS puede instalar sus actualizaciones	CarLinkrOS boleh memasang kemas kininya
+CarLinkrOS todavía no puede instalar actualizaciones	CarLinkrOS belum boleh memasang kemas kini
+Permitir	Benarkan
+Todavía sin escribir	Belum diisi
+Sin datos del RDW: revisa la placa y la conexión a internet	Tiada data RDW: semak nombor plat dan sambungan internet
+Datos del vehículo recibidos del RDW	Data kenderaan diterima daripada RDW
+Escrita	Sudah diisi
+Completar	Isi
+Conectado con el carro	Disambungkan ke kereta
+Configurado, pero sin conexión. Enciende el contacto	Sudah disediakan, tetapi tidak bersambung. Hidupkan suis enjin
+Pruébalo tú mismo	Uji sendiri
+Funciona	Berfungsi
+No aplica	Tidak berkaitan
+Opcional	Pilihan
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Tidak bersambung. Hanya perlu untuk cuaca, RDW dan kemas kini
+Bluetooth	Bluetooth
+Encendido	Dihidupkan
+Apagado, o la pantalla usa su propia app de Bluetooth	Dimatikan, atau skrin menggunakan app Bluetooth sendiri
+Sin configurar. Solo si el cliente tiene uno	Belum disediakan. Hanya jika pelanggan memilikinya
+{} en orden	{} baik
+Todo está listo para entregar el carro	Semuanya sedia untuk menyerahkan kereta
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Perkara yang belum siap mempunyai tanda seru. Ketik untuk membetulkannya
+Terminar después	Selesaikan nanti
+Abrir la cámara	Buka kamera
+Todavía no	Belum

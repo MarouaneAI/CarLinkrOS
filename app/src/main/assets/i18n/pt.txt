@@ -2590,3 +2590,55 @@ Archivo	Arquivo
 Carpeta	Pasta
 Dispositivo	Dispositivo
 CarLinkrOS muestra datos de ejemplo en lugar de los tuyos. Tus datos guardados no cambian y la navegación sigue funcionando.\n\nToca el icono del ojo, a la derecha, para que no salga en la foto.\n\nCarLinkrOS no puede ocultar lo que muestran CarPlay, Android Auto, la cámara, el teléfono duplicado y otras apps. Mira también si se ve la placa real en la foto de tu vehículo.	O CarLinkrOS mostra dados de exemplo no lugar dos seus. Seus dados salvos não mudam e a navegação continua funcionando.\n\nToque no ícone do olho, à direita, para que ele não apareça na foto.\n\nO CarLinkrOS não consegue ocultar o que é mostrado pelo CarPlay, Android Auto, câmera, telefone espelhado e outros apps. Veja também se a placa real aparece na foto do seu veículo.
+Control de instalación	Verificação da instalação
+Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte	Confira tudo depois de instalar a tela e corrija ali mesmo o que faltar
+Pon la reversa: ¿aparece la imagen de la cámara y desaparece al quitarla?	Engate a ré: a imagem da câmera aparece e some ao desengatar?
+Sonido	Som
+Pon música y mueve el volumen: ¿suenan todos los parlantes?	Toque música e mexa no volume: todos os alto-falantes funcionam?
+Micrófono	Microfone
+Haz una llamada de prueba: ¿te escuchan bien?	Faça uma ligação de teste: ouvem você bem?
+Botones del volante	Botões do volante
+Prueba el volumen y la canción siguiente y anterior desde el volante.	Teste pelo volante o volume e a música seguinte e anterior.
+Resumen	Resumo
+Se comprueba solo	Verificado automaticamente
+Permiso de ubicación	Permissão de localização
+CarLinkrOS no tiene permiso de ubicación	O CarLinkrOS não tem permissão de localização
+La ubicación de la pantalla está apagada	A localização da tela está desligada
+Los kilómetros se siguen contando con otra app abierta	Os quilômetros continuam sendo contados com outro app aberto
+Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta	Escolha “Permitir o tempo todo” para continuar contando os quilômetros com outro app aberto
+En orden	Em ordem
+Arreglar	Corrigir
+Permisos → Ubicación → Permitir todo el tiempo	Permissões → Localização → Permitir o tempo todo
+Señal GPS	Sinal de GPS
+La pantalla recibe la posición	A tela recebe a posição
+Buscando satélites. Pon el carro afuera; puede tardar unos minutos	Procurando satélites. Deixe o carro ao ar livre; pode levar alguns minutos
+Reintentar	Tentar de novo
+Buscando satélites	Procurando satélites
+CarLinkrOS se abre solo al encender	O CarLinkrOS abre sozinho ao ligar
+Al encender aparece el menú de fábrica	Ao ligar aparece o menu de fábrica
+Instalar actualizaciones	Instalar atualizações
+CarLinkrOS puede instalar sus actualizaciones	O CarLinkrOS pode instalar suas atualizações
+CarLinkrOS todavía no puede instalar actualizaciones	O CarLinkrOS ainda não pode instalar atualizações
+Permitir	Permitir
+Todavía sin escribir	Ainda não preenchido
+Sin datos del RDW: revisa la placa y la conexión a internet	Sem dados do RDW: confira a placa e a conexão com a internet
+Datos del vehículo recibidos del RDW	Dados do veículo recebidos do RDW
+Escrita	Preenchida
+Completar	Preencher
+Conectado con el carro	Conectado ao carro
+Configurado, pero sin conexión. Enciende el contacto	Configurado, mas sem conexão. Ligue a ignição
+Pruébalo tú mismo	Teste você mesmo
+Funciona	Funciona
+No aplica	Não se aplica
+Opcional	Opcional
+Sin conexión. Solo hace falta para el clima, el RDW y las actualizaciones	Sem conexão. Só é necessário para o clima, o RDW e as atualizações
+Bluetooth	Bluetooth
+Encendido	Ligado
+Apagado, o la pantalla usa su propia app de Bluetooth	Desligado, ou a tela usa o próprio app de Bluetooth
+Sin configurar. Solo si el cliente tiene uno	Não configurado. Só se o cliente tiver um
+{} en orden	{} em ordem
+Todo está listo para entregar el carro	Tudo pronto para entregar o carro
+Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	O que falta tem um ponto de exclamação. Toque para corrigir
+Terminar después	Terminar depois
+Abrir la cámara	Abrir a câmera
+Todavía no	Ainda não

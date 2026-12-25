@@ -41,7 +41,7 @@ public class Backup {
         "front_app", "boot_seen", "seen_version", "sys_night_seen", "cl_msg", "cl_review_asked", "cl_first", "warnat_", "tyre_done", "tyre_snooze", Priv.KEY};
 
     /** Wat bij één auto of klant hoort: gaat niet mee als de instellingen op een andere auto worden gezet. */
-    static final String[] CAR = {"plate", "rdw_", "odo_", "maint", "oil_on", "oil_last", "oil_snooze", "cl_installed", "car_name", "user_name", "tyre_on",
+    static final String[] CAR = {"plate", "rdw_", "odo_", "maint", "oil_on", "oil_last", "oil_snooze", "cl_installed", "chk_", "car_name", "user_name", "tyre_on",
         "obd_on", "obd_addr", "obd_name", "obd_codes", "obd_vehicle", "obd_protocol", "obd_multi_bad", "obd_displacement", "front_"};
 
     private static boolean skip(String k, boolean otherCar) {

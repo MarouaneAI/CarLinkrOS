@@ -312,7 +312,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         String dev = ObdDialogs.deviceName(getContext());
         status.setText(!on ? I18n.t("Monitor apagado") + " · " + dev
             : st == Obd.LIVE ? I18n.t("En vivo") + " · " + dev
-            : Obd.statusMsg.length() > 0 ? I18n.t(Obd.statusMsg) : I18n.t("Conectando…"));
+            : Obd.statusMsg.length() > 0 ? Priv.msg(I18n.t(Obd.statusMsg)) : I18n.t("Conectando…"));
         status.setTextColor(st == Obd.LIVE && on ? ObdDialogs.GOOD : st == Obd.ERROR ? ObdDialogs.DANGER : Main.MUTED);
         milPill.setVisibility(Obd.mil ? VISIBLE : GONE);
         for (Ring r : rings) if (r.drawn != r.s.pushes || r.drawnLevel != r.s.level) r.invalidate();
