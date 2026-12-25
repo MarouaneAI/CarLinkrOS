@@ -143,7 +143,7 @@ public class Scan {
         r.append(I18n.t("Voltaje en el conector")).append(": ").append(elm.cmd("ATRV", 1500)).append('\n');
         String vin = null;
         try { vin = elm.vin(); } catch (Throwable ignored) { }
-        r.append("VIN: ").append(vin != null ? vin : I18n.t("el auto no lo entrega")).append("\n\n");
+        r.append("VIN: ").append(vin != null ? (Priv.on ? "•••" : vin) : I18n.t("el auto no lo entrega")).append("\n\n");
 
         // ── modo 01: datos en vivo estándar ──
         p.on("Datos estándar (modo 01)…");

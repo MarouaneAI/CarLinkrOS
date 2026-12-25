@@ -2563,3 +2563,5 @@ Escribe una reseña	Értékelés írása
 Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Nézd meg, mi működik ezen a képernyőn, és küldd el a CarLinkrnek WhatsAppon
 Ideas que combinan con tu pantalla	Ötletek, amelyek illenek a képernyődhöz
 CarLinkrOS cuenta los kilómetros que recorres	A CarLinkrOS számolja a megtett kilométereket
+Modo privacidad activado	Adatvédelmi mód be
+Modo privacidad desactivado	Adatvédelmi mód ki

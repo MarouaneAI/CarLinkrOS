@@ -2557,3 +2557,5 @@ Escribe una reseña	Napisz opinię
 Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Zobacz, co działa na tym ekranie, i wyślij to do CarLinkr przez WhatsApp
 Ideas que combinan con tu pantalla	Pomysły pasujące do Twojego ekranu
 CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS liczy przejechane kilometry
+Modo privacidad activado	Tryb prywatności włączony
+Modo privacidad desactivado	Tryb prywatności wyłączony

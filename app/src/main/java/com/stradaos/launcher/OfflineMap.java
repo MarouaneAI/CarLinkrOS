@@ -322,7 +322,7 @@ public class OfflineMap {
     static final String[] ROADS = {"track", "service", "living_street", "residential", "unclassified", "road",
             "tertiary", "secondary", "primary", "trunk", "motorway"};
 
-    private int roadClass(String v) {
+    static int roadClass(String v) {
         if (v.endsWith("_link")) v = v.substring(0, v.length() - 5);
         if ("pedestrian".equals(v)) return 2;
         for (int i = 0; i < ROADS.length; i++) if (ROADS[i].equals(v)) return i;
@@ -367,7 +367,7 @@ public class OfflineMap {
         return kind;
     }
 
-    private static final class Data {
+    static final class Data {
         final ArrayList<W> ways = new ArrayList<W>();
         final ArrayList<Object[]> places = new ArrayList<Object[]>();   // {nombre, x, y, rango} o {…, Boolean.TRUE} si es un POI
     }
@@ -789,7 +789,12 @@ public class OfflineMap {
         return new RenderResult(bmp, labels);
     }
 
-    private Bitmap renderGeometry(Data d, int z, int size, Palette pal) {
+    /** CarLinkr (privacymodus): alleen de vormen, zonder één naam. */
+    Bitmap renderPlain(int z, int x, int y, int size, boolean light, int bright, int style) throws IOException {
+        return renderGeometry(read(z, x, y, size), z, size, palette(light, bright, style));
+    }
+
+    static Bitmap renderGeometry(Data d, int z, int size, Palette pal) {
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
         Canvas c = new Canvas(bmp);
         c.drawColor(pal.land);

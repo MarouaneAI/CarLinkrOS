@@ -1282,6 +1282,13 @@ public class Nav {
         return 0;
     }
 
+    /** Texto de la maniobra para mostrar o decir; en modo privacidad, sin calles ni nombres. */
+    static String stepText(Step st) {
+        if (!Priv.on) return st.instruction;
+        if (st.instruction.startsWith("Parada")) return "Parada intermedia";
+        return offlineTurnText(st.icon, null);
+    }
+
     private static String offlineTurnText(int icon, String street) {
         boolean hasSt = street != null && street.length() > 0;
         if (icon == 9) return "Llegaste a tu destino";
@@ -2458,7 +2465,7 @@ public class Nav {
 
     private static void speakStep(Context c, Step st, int idx, boolean prefix, String distWord) {
         if (st == null || st.instruction == null) return;
-        String inst = I18n.t(st.instruction);
+        String inst = I18n.t(stepText(st));
         String msg = prefix && distWord != null ? I18n.t("En " + distWord) + ", " + inst : inst;
         speakRaw(c, msg);
     }

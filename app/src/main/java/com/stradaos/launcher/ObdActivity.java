@@ -38,6 +38,7 @@ public class ObdActivity extends Activity implements Obd.Listener {
         super.onCreate(b);
         prefs = Obd.prefs(this);
         I18n.init(this, prefs);
+        Priv.load(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
         Obd.Sensor first = ObdDialogs.sensorOf(getIntent().getStringExtra("chart") != null ? getIntent().getStringExtra("chart") : "coolant");
         sel.add(first != null ? first : Obd.COOLANT);

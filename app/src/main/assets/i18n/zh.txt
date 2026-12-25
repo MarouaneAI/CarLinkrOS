@@ -2578,3 +2578,5 @@ Escribe una reseña	写评价
 Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	查看此屏幕上哪些功能可用，并通过 WhatsApp 发送给 CarLinkr
 Ideas que combinan con tu pantalla	与你的屏幕相配的好点子
 CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS 会统计你行驶的公里数
+Modo privacidad activado	隐私模式已开启
+Modo privacidad desactivado	隐私模式已关闭

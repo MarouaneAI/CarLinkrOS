@@ -210,6 +210,7 @@ public class Main extends Activity {
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         prefs = getSharedPreferences("launcher", MODE_PRIVATE);
         I18n.init(this, prefs);
+        Priv.load(this);
         Mirage.init(this, prefs);
         Trial.refresh(this, false);              // 2.51: interruptor de la prueba de temas (prueba.json)
         if (Trial.theme(this) != null) h.postDelayed(trialTick, 15000);
@@ -1341,16 +1342,17 @@ public class Main extends Activity {
                     prefs.edit().putInt("map_speed_zoom", z).apply(); LiveMapView.speedZoom = z;
                     if (liveMap != null) liveMap.refreshAutoZoom();
                 }
+                else if (v.startsWith("privado:")) setPrivacy(v.endsWith("1"));   // CarLinkr
                 else if (v.startsWith("calle:")) {
                     boolean on = v.endsWith("1");
-                    prefs.edit().putBoolean("map_road_name", on).apply(); LiveMapView.roadLabel = on;
+                    prefs.edit().putBoolean("map_road_name", on).apply(); LiveMapView.setRoadLabel(on);
                     if (!on) RoadName.clear();
                     if (liveMap != null) liveMap.invalidate();
                 }
                 // 2.49: «cruces:1|0» (calles que cruzan), «cruces-demo:1|0» (dos globitos fijos), «mapa-respaldo:1|0» (interruptor del .map)
                 else if (v.startsWith("cruces:")) {
                     boolean on = v.endsWith("1");
-                    prefs.edit().putBoolean("map_cross_names", on).apply(); LiveMapView.crossLabels = on;
+                    prefs.edit().putBoolean("map_cross_names", on).apply(); LiveMapView.setCrossLabels(on);
                     if (!on) CrossNames.clear();
                     if (liveMap != null) liveMap.invalidate();
                 }
@@ -3898,7 +3900,7 @@ public class Main extends Activity {
         panelWxTemp.setText(deg(n.temp));
         panelWxDesc.setText(I18n.t(Weather.describe(n.code)));
         Weather.Day d = n.today();
-        String hl = d != null ? I18n.t("Máx " + deg(d.hi) + " · Mín " + deg(d.lo)) : (n.city != null ? n.city : "");
+        String hl = d != null ? I18n.t("Máx " + deg(d.hi) + " · Mín " + deg(d.lo)) : (Priv.city(n) != null ? n.city : "");
         panelWxHiLo.setText(hl);
         if (panelWxHours != null) {
             panelWxHours.removeAllViews();
@@ -4011,7 +4013,7 @@ public class Main extends Activity {
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
         sv.addView(box);
         new TB(this, dlg())
-            .setTitle(n.city != null ? n.city : I18n.t("Clima"))
+            .setTitle(Priv.city(n) != null ? n.city : I18n.t("Clima"))
             .setView(sv)
             .setPositiveButton("Cerrar", null)
             .show();
@@ -4208,7 +4210,7 @@ public class Main extends Activity {
         where.setGravity(Gravity.CENTER_HORIZONTAL);
         where.setLineSpacing(0, 1.22f);
         where.setPadding((int) (28 * s), (int) (4 * s), (int) (28 * s), (int) (12 * s));
-        where.setText(p.name + "\n" + p.sub);
+        where.setText(Priv.on ? "" : p.name + "\n" + p.sub);
         final boolean[] open = {true};
         Nav.reverse(this, lat, lon, new Nav.SearchCb() {
             public void onResult(List<Nav.Place> places, String error) {
@@ -4216,7 +4218,7 @@ public class Main extends Activity {
                 Nav.Place r = places.get(0);   // el nombre de la dirección; las coordenadas siguen siendo las tocadas
                 p.name = r.name;
                 p.sub = r.sub;
-                where.setText(r.sub != null && r.sub.length() > 0 ? r.name + "\n" + r.sub : r.name);
+                if (!Priv.on) where.setText(r.sub != null && r.sub.length() > 0 ? r.name + "\n" + r.sub : r.name);
             }
         });
         AlertDialog d = new TB(this, dlg()).setTitle("Navegar hasta aquí").setView(where)
@@ -4328,7 +4330,7 @@ public class Main extends Activity {
                 camBadgeTv.setVisibility(View.GONE);
             }
         }
-        String stepTxt = st != null && st.instruction != null ? I18n.t(st.instruction) : (r.destName != null ? r.destName : "");
+        String stepTxt = st != null && st.instruction != null ? I18n.t(Nav.stepText(st)) : (r.destName != null && !Priv.on ? r.destName : "");
         if (Nav.rerouting) {
             if (navDistTv != null) navDistTv.setText(I18n.t("Recalculando…"));
             if (navStepTv != null) navStepTv.setText(stepTxt);
@@ -5189,12 +5191,17 @@ public class Main extends Activity {
         clp.leftMargin = (int) (8 * s);
         nameRow.addView(chip, clp);
         if (tag.length() == 0) chip.setVisibility(View.GONE);
+        float rowW = w - 2 * m - 80;
         if (prefs.getString("plate", "").length() > 0) {   // CarLinkr: het kenteken als plaatje
             chip.setVisibility(View.GONE);
-            nameRow.addView(plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 18), clp);
+            View pv = plateView(prefs.getString("plate", ""), !Rdw.isNl(prefs), 16);
+            pv.measure(0, 0);   // eerst de plaat heel in beeld, de naam krijgt de rest
+            rowW = w - 2 * m - 54;
+            carTv.setMaxWidth(Math.max(0, (int) ((rowW - 8) * s) - pv.getMeasuredWidth()));
+            nameRow.addView(pv, clp);
         }
         chipTv = chip;
-        place(card, nameRow, m + 8, 13, w - 2 * m - 80, 22);
+        place(card, nameRow, m + 8, 13, rowW, 22);
         LinearLayout g = new LinearLayout(this);
         g.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         gpsDot = new View(this);
@@ -5615,7 +5622,7 @@ public class Main extends Activity {
             faroWxIc.set(Faro.I_CLOUD);
             return;
         }
-        faroCityTv.setText(n.city != null && n.city.length() > 0 ? n.city : I18n.t("Clima"));
+        faroCityTv.setText(Priv.city(n) != null ? n.city : I18n.t("Clima"));
         faroTempTv.setText(deg(n.temp));
         Weather.Day d = n.today();
         faroHiLoTv.setText(d != null ? deg(d.hi) + " / " + deg(d.lo) : "");
@@ -6569,7 +6576,7 @@ public class Main extends Activity {
             cdTopWxTv.setText(n != null ? deg(n.temp) : "--°");
             cdTopWxIc.set(n != null ? Faro.weatherIcon(n.code, n.day) : Faro.I_CLOUD);
         }
-        if (cdCityTv != null) cdCityTv.setText(n != null && n.city != null && n.city.length() > 0 ? n.city : I18n.t("Mapa"));
+        if (cdCityTv != null) cdCityTv.setText(Priv.city(n) != null ? n.city : I18n.t("Mapa"));
         if (cdWxIc == null) return;
         String today = I18n.sdf("EEEE").format(new Date());
         cdWxDay.setText(today.substring(0, 1).toUpperCase(I18n.loc) + today.substring(1));
@@ -8255,7 +8262,7 @@ public class Main extends Activity {
         if (crTitle == null) return;
         String t = "music".equals(crTab) ? I18n.t("Reproduciendo") : "maint".equals(crTab) ? I18n.t("Mantenimientos") : "wx".equals(crTab) ? I18n.t("Clima")
             : "apps".equals(crTab) ? I18n.t("Apps") : I18n.t("Velocidad");
-        if ("wx".equals(crTab) && weatherNow != null && weatherNow.city != null && weatherNow.city.length() > 0) t = weatherNow.city;
+        if ("wx".equals(crTab) && Priv.city(weatherNow) != null) t = weatherNow.city;
         crTitle.setText(t.toUpperCase(I18n.loc));
     }
 
@@ -10088,7 +10095,7 @@ public class Main extends Activity {
             ckWxTv.setText(n != null ? deg(n.temp) : "--°");
             ckWxIc.set(n != null ? Faro.weatherIcon(n.code, n.day) : Faro.I_CLOUD);
         }
-        if (ckCityTv != null) ckCityTv.setText(n != null && n.city != null && n.city.length() > 0 ? n.city : I18n.t("Mapa"));
+        if (ckCityTv != null) ckCityTv.setText(Priv.city(n) != null ? n.city : I18n.t("Mapa"));
     }
 
     /**
@@ -11061,7 +11068,7 @@ public class Main extends Activity {
             arWxSub.setText(dd != null ? I18n.t("Máx") + " " + deg(dd.hi) + " · " + I18n.t("Mín") + " " + deg(dd.lo) : "");
             arWxSub.setVisibility(dd != null ? View.VISIBLE : View.GONE);
         }
-        if (arCityTv != null) arCityTv.setText(n != null && n.city != null && n.city.length() > 0 ? n.city : I18n.t("Mapa"));
+        if (arCityTv != null) arCityTv.setText(Priv.city(n) != null ? n.city : I18n.t("Mapa"));
     }
 
     /** La barra de apps a un costado: una píldora alta con los botones de arriba abajo (si no caben, se desliza). */
@@ -13879,7 +13886,7 @@ public class Main extends Activity {
                 sRow.setBackground(round(INNER, 10));
                 sRow.setPadding((int) (12 * s), (int) (8 * s), (int) (12 * s), (int) (8 * s));
                 TextView sTv = tv("", 13, TEXT, true);
-                sTv.setText((i + 1) + ". " + st.name);
+                sTv.setText((i + 1) + ". " + (Priv.on ? "•••" : st.name));
                 sRow.addView(sTv, new LinearLayout.LayoutParams(0, -2, 1));
                 TextView del = tv("✕", 13, MUTED, true);
                 del.setPadding((int) (10 * s), (int) (2 * s), (int) (2 * s), (int) (2 * s));
@@ -13986,7 +13993,7 @@ public class Main extends Activity {
         slot.setPadding((int) (12 * s), (int) (9 * s), (int) (12 * s), (int) (9 * s));
         slot.addView(tv(label, 14, TEXT, true));
         TextView sub = tv("", 11, saved != null ? SOFT : MUTED, false);
-        sub.setText(saved != null ? saved.name : I18n.t("Toca para guardar GPS"));
+        sub.setText(saved != null ? (Priv.on ? "•••" : saved.name) : I18n.t("Toca para guardar GPS"));
         sub.setPadding(0, (int) (2 * s), 0, 0);
         slot.addView(sub);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
@@ -14052,7 +14059,7 @@ public class Main extends Activity {
 
     private void addPlaceSection(LinearLayout body, String title, List<Nav.Place> items,
                                  final android.app.AlertDialog[] dref, final boolean insertActive, final boolean[] addStopMode) {
-        if (items == null || items.isEmpty()) return;
+        if (Priv.on || items == null || items.isEmpty()) return;
         TextView hdr = tv(title, 11, MUTED, true);
         hdr.setPadding(0, (int) (8 * s), 0, (int) (6 * s));
         body.addView(hdr);
@@ -14129,7 +14136,7 @@ public class Main extends Activity {
         }
         if (asStop) {
             pendingStops.add(p);
-            toast(I18n.t("Parada añadida") + ": " + p.name);
+            toast(I18n.t("Parada añadida") + (Priv.on ? "" : ": " + p.name));
             openNavSearch(false);
             return;
         }
@@ -14352,7 +14359,7 @@ public class Main extends Activity {
             row.setPadding((int) (12 * s), (int) (9 * s), (int) (12 * s), (int) (9 * s));
             TextView t = tv("", 14, TEXT, true);
             t.setSingleLine(false);
-            t.setText(inc.desc != null && inc.desc.length() > 0 ? inc.desc : Nav.incidentLabel(inc.category));
+            t.setText(!Priv.on && inc.desc != null && inc.desc.length() > 0 ? inc.desc : Nav.incidentLabel(inc.category));
             row.addView(t);
             if (inc.delayS >= 60) {
                 TextView sub = tv("", 12, 0xFFF5A623, false);
@@ -14459,7 +14466,7 @@ public class Main extends Activity {
         labels.add(I18n.t("Detener navegación"));
         actions.add(new Runnable() { public void run() { stopInternalNav(); } });
 
-        String title = r.destName != null && r.destName.length() > 0 ? r.destName : I18n.t("Navegación en el mapa");
+        String title = !Priv.on && r.destName != null && r.destName.length() > 0 ? r.destName : I18n.t("Navegación en el mapa");
         if ("cache".equals(r.source)) title = title + " (" + I18n.t("ruta guardada") + ")";
         else if (r.offline) title = title + " (" + I18n.t("sin conexión · aproximada") + ")";
         else if ("tomtom".equals(r.source)) title = title + " (" + I18n.t("con tráfico") + ")";
@@ -14614,7 +14621,7 @@ public class Main extends Activity {
     private String greetingText() {
         int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String saludo = I18n.t(hr >= 5 && hr < 12 ? "Buenos días" : (hr >= 12 && hr < 19 ? "Buenas tardes" : "Buenas noches"));
-        String nombre = prefs.getString("user_name", "").trim();
+        String nombre = Priv.on ? "" : prefs.getString("user_name", "").trim();
         return nombre.length() > 0 ? saludo + ", " + nombre : saludo;
     }
 
@@ -16982,7 +16989,7 @@ public class Main extends Activity {
         weatherBox.setVisibility(View.VISIBLE);
         weatherIc.setImageBitmap(asset("ic/" + Weather.icon(weatherNow.code, weatherNow.day) + ".png"));
         weatherTv.setText(Math.round(weatherNow.temp) + "°" + weatherNow.unit);
-        weatherCityTv.setText(weatherNow.city != null ? weatherNow.city : I18n.t(Weather.describe(weatherNow.code)));
+        weatherCityTv.setText(Priv.city(weatherNow) != null ? weatherNow.city : I18n.t(Weather.describe(weatherNow.code)));
     }
 
     // ───────────────────────── panel de ajustes ─────────────────────────
@@ -17653,7 +17660,7 @@ public class Main extends Activity {
 
     private void catVehicle(LinearLayout body) {
         LinearLayout c = section(body, "Datos");
-        row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
+        row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", Priv.on ? "•••" : prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
         row(c, "Nombre del vehículo", Rdw.hasData(prefs) ? I18n.t("Lo rellena la RDW; lo puedes cambiar") : null, prefs.getString("car_name", I18n.t("Mi vehículo")), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
         plateSection(body);
         LinearLayout f = section(body, "Foto");
@@ -18352,7 +18359,7 @@ public class Main extends Activity {
             prefs.edit().putString("temp_unit", i == 1 ? "F" : "C").apply(); refreshWeatherNow(); showSettings(settingsCat);
         }});
         String manual = prefs.getString("city_manual", "");
-        row(w, "Ciudad", "Vacío = automática por GPS", manual.length() > 0 ? manual : (weatherNow != null && weatherNow.city != null ? weatherNow.city + " (GPS)" : "Automática"),
+        row(w, "Ciudad", "Vacío = automática por GPS", Priv.on ? "•••" : manual.length() > 0 ? manual : (Priv.city(weatherNow) != null ? weatherNow.city + " (GPS)" : "Automática"),
             edit("city_manual", "Ciudad (vacío = automática por GPS)", ""));
         LinearLayout mo = section(body, "Mapa");
         LinearLayout ml = mo, nv = mo;
@@ -18396,14 +18403,14 @@ public class Main extends Activity {
             }});
         toggle(mo, "Nombre de la calle", "Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet",
             prefs.getBoolean("map_road_name", true), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("map_road_name", i == 1).apply(); LiveMapView.roadLabel = i == 1;
+                prefs.edit().putBoolean("map_road_name", i == 1).apply(); LiveMapView.setRoadLabel(i == 1);
                 if (i == 0) RoadName.clear();
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
         // 2.49: globitos con las calles que vas a cruzar
         toggle(mo, "Calles que cruzan", "Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet",
             prefs.getBoolean("map_cross_names", true), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("map_cross_names", i == 1).apply(); LiveMapView.crossLabels = i == 1;
+                prefs.edit().putBoolean("map_cross_names", i == 1).apply(); LiveMapView.setCrossLabels(i == 1);
                 if (i == 0) CrossNames.clear();
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
@@ -19784,6 +19791,13 @@ public class Main extends Activity {
         r.addView(logo, 0, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
         ((LinearLayout.LayoutParams) r.getChildAt(1).getLayoutParams()).leftMargin = (int) (14 * s);
         row(c, "Versión", null, Updates.currentVersion(this), null);
+        // CarLinkr: 7x tikken binnen 4 seconden = privacymodus aan of uit (bewust nergens vermeld)
+        final long[] taps = new long[7];
+        c.getChildAt(c.getChildCount() - 1).setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            System.arraycopy(taps, 1, taps, 0, 6);
+            taps[6] = SystemClock.elapsedRealtime();
+            if (taps[0] > 0 && taps[6] - taps[0] < 4000) { java.util.Arrays.fill(taps, 0); setPrivacy(!Priv.on); showSettings(settingsCat); }
+        }});
         if (!UPDATES_OFF && !Canal.PLAY) {
             long last = prefs.getLong("upd_last", 0);
             String sub = last == 0 ? "github.com/" + Updates.OWNER + "/" + Updates.REPO
@@ -20350,12 +20364,22 @@ public class Main extends Activity {
         }}, false, back != null ? back : new Runnable() { public void run() { } });
     }
 
+    /** Privacymodus voor foto's en video's: zie Priv. */
+    private void setPrivacy(boolean on) {
+        prefs.edit().putBoolean(Priv.KEY, on).apply();
+        Priv.on = on;
+        roadDemo = false;
+        LiveMapView.privacyChanged(this);
+        rebuild();
+        toast(on ? "Modo privacidad activado" : "Modo privacidad desactivado");
+    }
+
     /** Versie, Android, scherm en kenteken: staat al in het WhatsApp-bericht, dan hoeft CarLinkr het niet na te vragen. */
     private String techInfo() {
         String ver = "?";
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Throwable ignored) { }
         String hw = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim();
-        String pl = prefs.getString("plate", "");
+        String pl = Priv.on ? "" : prefs.getString("plate", "");
         return "CarLinkrOS " + ver + " · Android " + android.os.Build.VERSION.RELEASE + " · " + hw
             + (pl.length() > 0 ? "\n" + I18n.t("Placa") + ": " + Rdw.fmt(pl) + (Rdw.isNl(prefs) ? " (NL)" : " (B)") : "")
             + (Rdw.hasData(prefs) ? "\n" + Rdw.carName(prefs) : "");
@@ -20451,7 +20475,7 @@ public class Main extends Activity {
         LinearLayout c = section(body, "Placa");
         final String pl = prefs.getString("plate", "");
         final boolean nl = Rdw.isNl(prefs);
-        row(c, "Placa", nl ? I18n.t("Países Bajos") : I18n.t("Bélgica"), pl.length() > 0 ? Rdw.fmt(pl) : I18n.t("Sin placa"), new Runnable() { public void run() {
+        row(c, "Placa", nl ? I18n.t("Países Bajos") : I18n.t("Bélgica"), pl.length() > 0 ? Priv.plate(pl) : I18n.t("Sin placa"), new Runnable() { public void run() {
             plateDialog(false, new Runnable() { public void run() { rebuild(); showSettings(settingsCat); } });
         }});
         if (pl.length() > 0) {
@@ -20595,7 +20619,7 @@ public class Main extends Activity {
         strip.setBackground(sb);
         pl.addView(strip, new LinearLayout.LayoutParams((int) (hp * 0.38f), (int) (hp - 2 * st)));
         TextView t = new TextView(this);
-        t.setText(Rdw.fmt(plate));
+        t.setText(Priv.plate(plate));
         t.setTextColor(be ? 0xFFC8102E : 0xFF111111);
         t.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
         t.setTextSize(TypedValue.COMPLEX_UNIT_PX, hp * 0.66f);
@@ -22447,7 +22471,7 @@ public class Main extends Activity {
 
     private String obdStateText() {
         if (!Obd.running()) return I18n.t(prefs.contains("obd_addr") ? "Apagado" : "Elige tu escáner");
-        if (Obd.status == Obd.LIVE) return I18n.t("En vivo") + (Obd.vin != null ? " · VIN " + Obd.vin : "");
+        if (Obd.status == Obd.LIVE) return I18n.t("En vivo") + (Obd.vin != null && !Priv.on ? " · VIN " + Obd.vin : "");
         if (Obd.statusMsg.length() > 0) return I18n.t(Obd.statusMsg);
         return I18n.t("Conectando…");
     }

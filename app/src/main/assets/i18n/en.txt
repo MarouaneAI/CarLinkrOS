@@ -2582,3 +2582,5 @@ Ideas que combinan con tu pantalla	Ideas that go well with your screen
 CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS is counting the kilometres you drive
 Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Like your car's factory radio: map on the left, a panel with speed, music, vehicle and maintenance on the right, and a full-width bar at the bottom in your colour.
 Video	Video
+Modo privacidad activado	Privacy mode on
+Modo privacidad desactivado	Privacy mode off

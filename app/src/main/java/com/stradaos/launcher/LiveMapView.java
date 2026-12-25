@@ -52,12 +52,13 @@ public class LiveMapView extends View {
         "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
         ESRI + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
         "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "",                                                          // 7: zonder namen (VecMap), alleen in de privacymodus
     };
-    static final String[] LABELS = {null, null, null, null, null, ESRI + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", null};
-    static final boolean[] DARKEN = {true, true, true, true, true, false, true};
-    static final String[] NAMES = {"Personalizada", "OSM Alemania", "OSM Francia", "OSM Humanitario", "OpenTopoMap", "Esri gris oscuro", "OpenStreetMap"};
-    static final int[] MAXZ = {18, 18, 18, 18, 17, 16, 18};
-    static final String[] ERR = new String[7];
+    static final String[] LABELS = {null, null, null, null, null, ESRI + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", null, null};
+    static final boolean[] DARKEN = {true, true, true, true, true, false, true, false};
+    static final String[] NAMES = {"Personalizada", "OSM Alemania", "OSM Francia", "OSM Humanitario", "OpenTopoMap", "Esri gris oscuro", "OpenStreetMap", "OpenStreetMap"};
+    static final int[] MAXZ = {18, 18, 18, 18, 17, 16, 18, 18};
+    static final String[] ERR = new String[8];
     static int rounds;      // vueltas completas sin éxito
     static int provider = 1;             // índice del que funciona
     static String lastError = "—";
@@ -98,6 +99,46 @@ public class LiveMapView extends View {
                 redrawAll();
             }
         }}, wait);
+    }
+
+    /** Elige la fuente del mapa de internet; again = aunque ya haya una que funcionó. */
+    private static void pickProvider(android.content.SharedPreferences sp, boolean again) {
+        String custom = sp.getString("map_url", "").trim();
+        URLS[0] = custom;
+        if (Priv.on) provider = NO_NAMES;
+        else if (custom.length() > 0) provider = 0;
+        else if (again || okCount == 0) {
+            // empezar por la fuente que funcionó la última vez: así, sin internet, se encuentra lo que ya está en caché
+            int saved = sp.getInt("map_provider", 0);
+            if (saved > 0 && saved < NO_NAMES) provider = saved;
+            else if (again) provider = 1;
+        }
+    }
+
+    /** CarLinkr: kaart zonder namen, zelf getekend uit vectortegels (VecMap). */
+    private static final int NO_NAMES = 7;
+
+    static void setRoadLabel(boolean on) { roadLabel = on && !Priv.on; }
+    static void setCrossLabels(boolean on) { crossLabels = on && !Priv.on; }
+
+    /** CarLinkr: na het aan- of uitzetten van de privacymodus. Alles wat al getekend is moet weg. */
+    static void privacyChanged(Context c) {
+        android.content.SharedPreferences sp = c.getSharedPreferences("launcher", 0);
+        pickProvider(sp, true);
+        setRoadLabel(sp.getBoolean("map_road_name", true));
+        setCrossLabels(sp.getBoolean("map_cross_names", true));
+        setScreenLabels(sp.getBoolean("map_upright_names", false));
+        RoadName.clear();
+        CrossNames.clear();
+        mem.evictAll();
+        labelMem.evictAll();
+        synchronized (VIEWS) {
+            for (java.lang.ref.WeakReference<LiveMapView> r : VIEWS) {
+                LiveMapView v = r.get();
+                if (v != null) v.zoom = Math.min(v.zoom, v.maxZoom());
+            }
+        }
+        redrawAll();
     }
 
     /** Redibuja todas las vistas del mapa (el .map se abrió o cambió). */
@@ -448,19 +489,12 @@ public class LiveMapView extends View {
         // recortan (clipPath no funciona con GPU antes de Android 4.3): se tapan con el color del fondo.
         Net.init(c);
         sp = c.getSharedPreferences("launcher", 0);
-        String custom = sp.getString("map_url", "").trim();
-        URLS[0] = custom;
-        if (custom.length() > 0) provider = 0;
-        else if (okCount == 0) {
-            // empezar por la fuente que funcionó la última vez: así, sin internet, se encuentra lo que ya está en caché
-            int saved = sp.getInt("map_provider", 0);
-            if (saved > 0 && saved < URLS.length) provider = saved;
-        }
+        pickProvider(sp, false);
         loadFile(c);
         tilt3d = sp.getBoolean("map_tilt", false);
         speedZoom = sp.getInt("map_speed_zoom", 0);
-        roadLabel = sp.getBoolean("map_road_name", true);
-        crossLabels = sp.getBoolean("map_cross_names", true);
+        setRoadLabel(sp.getBoolean("map_road_name", true));
+        setCrossLabels(sp.getBoolean("map_cross_names", true));
         fileBackup = sp.getBoolean("map_file_backup", false);
         setScreenLabels(sp.getBoolean("map_upright_names", false));
         RoadName.onChange = new Runnable() { public void run() { invalidate(); } };
@@ -874,7 +908,7 @@ public class LiveMapView extends View {
                 : fileErr != null ? "error: " + fileErr + (fileTries > 0 && fileTries < 30 ? " · reintentando (" + fileTries + ")" : "") : "ninguno";
         if (f != null && fileRetryInfo.length() > 0) file += " · " + fileRetryInfo;
         if (f != null && fileBackup) file += "\nUsar el mapa de internet si hay conexión: sí" + (netFirst() ? " (ahora internet)" : " (ahora el archivo)");
-        return "Posición: " + (Double.isNaN(tLat) ? "sin GPS" : String.format(java.util.Locale.US, "%.5f, %.5f", tLat, tLon))
+        return "Posición: " + (Priv.on ? "—" : Double.isNaN(tLat) ? "sin GPS" : String.format(java.util.Locale.US, "%.5f, %.5f", tLat, tLon))
                 + "\nZoom: " + zoom + "\nMapa sin conexión: " + file
                 + "\nProveedor: " + NAMES[provider]
                 + (okCount == 0 && rounds > 0 ? " · ninguna fuente respondió (" + rounds + " vueltas)" : "")
@@ -1621,7 +1655,7 @@ public class LiveMapView extends View {
                             if (tr != null) c.drawBitmap(tr, null, dst, tile);
                         }
                         if (fromFile) anyFile = true;
-                        else if (LABELS[provider] != null) {
+                        else if (LABELS[provider] != null && !Priv.on) {
                             Bitmap l = get(lv, wx, ty, L_LABELS, ask);
                             if (l != null) c.drawBitmap(l, null, dst, toned ? tileTone : tile);
                         }
@@ -1649,7 +1683,7 @@ public class LiveMapView extends View {
             if (rot) c.restore();
             if (tilted) c.restore();
             // PR #107 (a prueba): nombres del .map en la pantalla, siempre al derecho
-            if (anyFile && screenLabels) {
+            if (anyFile && screenLabels && !Priv.on) {
                 long lt0 = SystemClock.uptimeMillis();
                 drawScreenLabels(c, bd, fx, fy, cx, cy, ts, n, lv, tx0, tx1, ty0, ty1, rot, mapBr, tilted, tv,
                     Math.max(vL, vl), Math.max(vT, vt), Math.min(vR, vr), Math.min(vB, vb), w, h);
@@ -1831,7 +1865,7 @@ public class LiveMapView extends View {
                 int wx = ((tx % n) + n) % n;
                 boolean f = fm != null && fm.coversFast(zoom, wx, ty);
                 get(zoom, wx, ty, f ? L_FILE : L_BASE, true);
-                if (!f && LABELS[provider] != null) get(zoom, wx, ty, L_LABELS, true);
+                if (!f && LABELS[provider] != null && !Priv.on) get(zoom, wx, ty, L_LABELS, true);
             }
         }
     }
@@ -1912,6 +1946,7 @@ public class LiveMapView extends View {
     /** Enciende o apaga los nombres al derecho: las teselas del .map ya dibujadas no sirven. */
     static void setScreenLabels(boolean on) {
         OfflineMap.wantPois = on;
+        on |= Priv.on;   // CarLinkr: con los nombres aparte la tesela queda sin nombres, y luego no se dibujan
         if (on == screenLabels) return;
         screenLabels = on;
         mem.evictAll();
@@ -1986,7 +2021,7 @@ public class LiveMapView extends View {
                 int wx = ((tx % n) + n) % n;
                 float left = cx + (float) ((tx - fx) * ts), top = cy + (float) ((ty - fy) * ts);
                 if (tilted && !inQuad(left + ts / 2f, top + ts / 2f, ts * 0.71f)) continue;
-                OfflineMap.TileLabels tl = labelMem.get(labelKey(lv, wx, ty));
+                OfflineMap.TileLabels tl = Priv.on ? null : labelMem.get(labelKey(lv, wx, ty));
                 if (tl == null) continue;
                 for (OfflineMap.PlaceLabel pl : tl.places) {
                     float ux = left + pl.x * ts, uy = top + pl.y * ts;
@@ -2501,7 +2536,8 @@ public class LiveMapView extends View {
                     if (layer == L_FILE) {
                         OfflineMap fm = fileMap;
                         if (fm != null) {
-                            if (k < 0) {   // PR #107: nombres aparte, para dibujarlos al derecho
+                            if (Priv.on) b = fm.renderPlain(z, x, y, fileTile, Main.MAP_LIGHT, bright, MapStyle.now());
+                            else if (k < 0) {   // PR #107: nombres aparte, para dibujarlos al derecho
                                 OfflineMap.RenderResult rr = fm.renderWithLabels(z, x, y, fileTile, Main.MAP_LIGHT, bright, MapStyle.now());
                                 labelMem.put(labelKey(z, x, y), rr.labels);
                                 b = rr.bitmap;
@@ -2509,11 +2545,22 @@ public class LiveMapView extends View {
                         }
                     } else if (layer == L_TRAFFIC) {
                         b = fetchTrafficTile(z, x, y);
+                    } else if (pv == NO_NAMES) {
+                        try {
+                            b = VecMap.render(dir, z, x, y, fileTile, Main.MAP_LIGHT, bright, MapStyle.now());
+                            ERR[pv] = "OK";
+                            netErrors = 0;
+                            netOffline = false;
+                        } catch (Exception ex) {
+                            lastError = "[" + NAMES[pv] + "] " + ex;
+                            ERR[pv] = shortErr(ex);
+                            throw ex;
+                        }
                     } else {
                         File f = tileFile(pv, layer, z, x, y);
                         if (f.exists()) b = BitmapFactory.decodeFile(f.getAbsolutePath());
                         // sin internet: no esperar a que falle la descarga si ya hay una tesela guardada de otra fuente
-                        if (b == null && layer == 0 && offline()) {
+                        if (b == null && layer == 0 && !Priv.on && offline()) {
                             Object[] any = cachedAny(z, x, y);
                             if (any != null) { b = (Bitmap) any[0]; pv = (Integer) any[1]; }
                         }
@@ -2530,7 +2577,7 @@ public class LiveMapView extends View {
                                 // Sin internet (no resuelve el nombre) no es culpa de la fuente: no se cambia de fuente,
                                 // y si hay una tesela guardada de otra fuente se muestra esa.
                                 boolean noNet = ex instanceof java.net.UnknownHostException || ex instanceof java.net.ConnectException;
-                                if (layer == 0) {
+                                if (layer == 0 && !Priv.on) {   // privacidad: las guardadas de otras fuentes llevan nombres
                                     Object[] any = cachedAny(z, x, y);
                                     if (any != null) {
                                         netErrors++;
@@ -2544,7 +2591,7 @@ public class LiveMapView extends View {
                                         continue;
                                     }
                                 }
-                                if (!noNet && provider == pv && okCount == 0 && layer == 0) {
+                                if (!noNet && provider == pv && okCount == 0 && layer == 0 && !Priv.on) {
                                     int nx = pv;
                                     do { nx = (nx + 1) % URLS.length; if (nx == 1) rounds++; } while (URLS[nx].length() == 0);
                                     provider = nx;
@@ -2553,7 +2600,7 @@ public class LiveMapView extends View {
                             }
                             okCount++;
                             if (layer == 0) ERR[pv] = "OK";
-                            if (layer == 0 && pv > 0 && sp.getInt("map_provider", 0) != pv) sp.edit().putInt("map_provider", pv).apply();
+                            if (layer == 0 && pv > 0 && !Priv.on && sp.getInt("map_provider", 0) != pv) sp.edit().putInt("map_provider", pv).apply();
                             b = BitmapFactory.decodeByteArray(data, 0, data.length);
                             if (b != null) {
                                 FileOutputStream os = new FileOutputStream(f);
