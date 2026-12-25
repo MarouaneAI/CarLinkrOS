@@ -241,11 +241,11 @@ final class Avenue {
             p.setStrokeJoin(Paint.Join.MITER);
         }
         @Override protected void onDraw(Canvas c) {
-            float cx = getWidth() / 2f, cy = getHeight() / 2f, b = Math.min(getWidth(), getHeight()) / 2f - 4 * s, h = b * 0.42f, w = h * 0.62f * (left ? -1 : 1);
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, bx = getWidth() / 2f - 5 * s, b = getHeight() / 2f - 6 * s, h = b * 0.50f, w = h * 0.60f * (left ? -1 : 1);
             p.setStrokeWidth(Math.max(1, s));
             p.setColor(a(color, 0x80));
-            c.drawRect(cx - b, cy - b, cx + b, cy + b, p);
-            p.setStrokeWidth(2.2f * s);
+            c.drawRect(cx - bx, cy - b, cx + bx, cy + b, p);
+            p.setStrokeWidth(2.8f * s);
             p.setColor(color);
             path.reset();
             path.moveTo(cx - w, cy - h);

@@ -10375,7 +10375,7 @@ public class Main extends Activity {
         ImageView i = icon(ic, 18);
         i.setColorFilter(TEXT);
         b.addView(i, new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s), Gravity.CENTER));
-        place(board, b, x - 6, y - 7, 34, 34);
+        place(board, b, x - 2, y - 5, 34, 34);
         return i;
     }
 
@@ -10495,7 +10495,7 @@ public class Main extends Activity {
         TextView t = tv(name, 14, TEXT, true);
         t.setSingleLine(true);
         col.addView(t, new LinearLayout.LayoutParams(-2, -2));
-        TextView sub = tv("", 10, MUTED, false);
+        TextView sub = tv("", 11, MUTED, false);
         sub.setSingleLine(true);
         sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
         sub.setMaxWidth((int) (170 * s));
@@ -10549,7 +10549,8 @@ public class Main extends Activity {
     private void buildAvenuePanel() {
         final float in = 14, foot = 18, ph = avPH - AV_HEAD - 6 - foot;
         final List<String> titles = new ArrayList<String>(), icons = new ArrayList<String>();
-        avTitleTv = avTile(avPX, avPY, avPW, avPH, "", 76);
+        final float cw = avPW < 340 ? 44 : 60;   // ancho de las flechas (en vertical la ficha es angosta)
+        avTitleTv = avTile(avPX, avPY, avPW, avPH, "", cw + 36);
         avPager = new Avenue.Pager(this);
         final boolean inside = showPlayer && !avSplit;
         if (carSpeed || inside) {
@@ -10566,8 +10567,8 @@ public class Main extends Activity {
         View l = new Avenue.Chevron(this, true, TEXT, s), r = new Avenue.Chevron(this, false, TEXT, s);
         l.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (avPager != null) avPager.step(-1); } });
         r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (avPager != null) avPager.step(1); } });
-        place(board, l, avPX + 32, avPY + 2, 44, 38);
-        place(board, r, avPX + avPW - 50, avPY + 2, 44, 38);
+        place(board, l, avPX + 34, avPY - 3, cw, 48);
+        place(board, r, avPX + avPW - cw - 2, avPY - 3, cw, 48);
         final ImageView badge = avBadge(avPX, avPY, icons.get(0));
         final Avenue.Dots dots = new Avenue.Dots(this, s, RED, LIGHT);
         dots.n = titles.size();
@@ -10750,32 +10751,39 @@ public class Main extends Activity {
             place(avMaintBox, e, 0, 0, avMaintW, avMaintH);
             return;
         }
-        float rh = Math.max(58, Math.min(78, avMaintH / 5));
+        // con pocos avisos sobra lugar: renglones grandes, con la fecha o el intervalo
+        float per = (avMaintH - 58) / items.size();
+        final boolean big = per >= 100;
+        float rh = big ? Math.min(136, per) : Math.max(58, Math.min(78, Math.max(per, avMaintH / 5)));
         int n = Math.min(items.size(), (int) (avMaintH / rh));
-        if (n * rh + 60 <= avMaintH) {
+        if (n * rh + 56 <= avMaintH) {
             TextView add = tv("Toca para agregar uno", 14, TEXT, true);
             add.setGravity(Gravity.CENTER);
             add.setSingleLine(true);
             add.setBackgroundDrawable(Avenue.key(LIGHT, RED, s));
             add.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_MAINT); } });
-            place(avMaintBox, add, 0, avMaintH - 48, avMaintW, 48);
+            place(avMaintBox, add, 0, avMaintH - 48, avMaintW, 44);
         }
         for (int k = 0; k < n; k++) {
             float f = (float) items.get(k)[0];
             final int idx = (int) items.get(k)[1];
-            String name, left, ic;
+            String name, left, ic, every;
             if (idx < 0) {
                 float lk = oilNextKm() - odoKm();
                 name = I18n.t("Cambio de aceite"); ic = "water_drop";
                 left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                every = I18n.t("Cada " + fmtDist(prefs.getFloat("oil_interval_km", 5000)));
             } else {
                 org.json.JSONObject o = l.get(idx);
                 name = taskName(o); ic = taskIcon(o);
-                left = f <= 0 ? I18n.t("¡Ya toca!") : taskLeftText(o);
+                left = taskLeftText(o);
+                every = taskEvery(o);
             }
             int uc = Faro.urgency(f, LIGHT);
             FrameLayout row = new FrameLayout(this);
             row.setBackgroundDrawable(Avenue.cell(RED));
+            if (big) avMaintBig(row, ic, name, every, left, f, uc, rh);
+            else {
             ImageView i = icon(ic, 22);
             i.setColorFilter(TEXT);
             place(row, i, 6, (rh - 22) / 2 - 3, 22, 22);
@@ -10793,10 +10801,34 @@ public class Main extends Activity {
             fg.setBackgroundColor(uc);
             place(row, bg, 42, rh - 14, bw, 3);
             place(row, fg, 42, rh - 14, bw * Math.max(0.04f, Math.min(1, f)), 3);
+            }
             row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (idx < 0) oilMenu(); else taskMenu(idx); } });
             place(avMaintBox, row, 0, k * rh, avMaintW, rh);
             if (k > 0) place(avMaintBox, new Avenue.Rule(this, Avenue.line(LIGHT)), 0, k * rh, avMaintW, 1);
         }
+    }
+
+    /** Renglón grande: nombre y fecha arriba, lo que falta en grande y una barra más gruesa. */
+    private void avMaintBig(FrameLayout row, String ic, String name, String every, String left, float f, int uc, float rh) {
+        ImageView i = icon(ic, 34);
+        i.setColorFilter(TEXT);
+        float y = (rh - 104) / 2, w = avMaintW - 12;
+        place(row, i, 6, y + 7, 34, 34);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER_VERTICAL);
+        TextView nt = tv(name, 18, TEXT, true), et = tv(every, 13, MUTED, false), lt = tv(left, 21, f < 0.15f ? uc : TEXT, true);
+        for (TextView t : new TextView[]{nt, et, lt}) { t.setSingleLine(true); t.setEllipsize(android.text.TextUtils.TruncateAt.END); }
+        col.addView(nt, new LinearLayout.LayoutParams(-1, -2));
+        if (every.length() > 0) col.addView(et, new LinearLayout.LayoutParams(-1, -2));
+        place(row, col, 54, y, w - 48, 48);
+        lt.setGravity(Gravity.CENTER_VERTICAL);
+        place(row, lt, 6, y + 52, w, 34);
+        View bg = new View(this), fg = new View(this);
+        bg.setBackgroundColor(Faro.track(LIGHT));
+        fg.setBackgroundColor(uc);
+        place(row, bg, 6, y + 92, w, 5);
+        place(row, fg, 6, y + 92, w * Math.max(0.04f, Math.min(1, f)), 5);
     }
 
     /** Barra de abajo a todo lo ancho: celdas iguales, separadas por líneas finas, y arriba la línea con tu color. */
@@ -10804,12 +10836,22 @@ public class Main extends Activity {
         final int n = dockCount;
         float H = premPillH, W = premW();
         boolean label = dockLabels && H >= 60;
-        float isz = Math.min((label ? 28 : 34) * cardsIconK(), H - (label ? 30 : 14));
+        float isz = Math.min((label ? 28 : 34) * cardsIconK(), H - (label ? 20 + 16 * Math.max(1, FONT) : 14));
         place(board, new Avenue.Bar(this, s, n, RED, LIGHT), 0, dockTop, W, H);
         LinearLayout row = new LinearLayout(this);
         for (int i = 0; i < n; i++) {
             View c = cardsDockItem(i, isz, label);
             c.setBackgroundDrawable(Avenue.cell(RED));
+            if (label) {   // nombre más grande y claro; si no cabe en la celda, se achica
+                TextView t = (TextView) ((ViewGroup) c).getChildAt(1);
+                float z = t.getTextSize() * 1.24f, max = (W / n - 10) * s;
+                t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, z);
+                float need = t.getPaint().measureText(t.getText().toString());
+                if (need > max) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, z * Math.max(0.72f, max / need));
+                t.setSingleLine(true);
+                t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                t.setTextColor(LIGHT ? 0xFF3A3F45 : 0xFFD3D7DC);
+            }
             row.addView(c, new LinearLayout.LayoutParams(0, -1, 1f));
         }
         place(board, row, 0, dockTop, W, H);
@@ -22375,6 +22417,7 @@ public class Main extends Activity {
         else root.addView(vpanel, new FrameLayout.LayoutParams(-1, -1));
         if (prefs.getBoolean("obd_handle", true)) {
             vhandle = new VehiclePanel.Handle(this, s, left, new Runnable() { public void run() { openVehiclePanel(); } });
+            if (premium && Prem.avenue()) vhandle.accent = RED;
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (26 * s), (int) (120 * s));
             lp.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | Gravity.CENTER_VERTICAL;
             if (premium && Prem.cristal() && vertical) {   // Cristal en vertical: el panel va abajo, la pestaña sube a lo libre

@@ -542,6 +542,8 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         private final boolean left;
         private final float k;
         private int level = -1;
+        /** Accentkleur voor het streepje; 0 = het gewone grijs. */
+        int accent;
         private final RectF r = new RectF();
 
         Handle(Context c, float scale, boolean left, final Runnable open) {
@@ -574,10 +576,12 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         }
 
         @Override protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight(), bw = 7 * k;
-            float x = left ? 3 * k : w - bw - 3 * k;
+            // Avenue: smaller, midden in de vrije rand naast de tegels en in de accentkleur
+            boolean av = accent != 0;
+            float w = getWidth(), h = getHeight(), bw = (av ? 5 : 7) * k, m = (av ? 3.5f : 3) * k;
+            float x = left ? m : w - bw - m;
             r.set(x, h * 0.18f, x + bw, h * 0.82f);
-            p.setColor(Main.LIGHT ? 0x55000000 : 0x66FFFFFF);
+            p.setColor(av ? Avenue.ink(accent, Main.LIGHT) : Main.LIGHT ? 0x55000000 : 0x66FFFFFF);
             c.drawRoundRect(r, bw / 2, bw / 2, p);
             if (level >= 0) {
                 p.setColor(level == Obd.CRIT ? ObdDialogs.DANGER : ObdDialogs.AMBER);
