@@ -2456,3 +2456,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	Vídeo
 Vencida	Vencida
 Vence el {}	Vence a {}
+Basado en StradaOS	Baseado no StradaOS
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	O CarLinkrOS é baseado no StradaOS, software livre sob a licença GPL-3.0.
+Bienvenida tras el reposo	Boas-vindas após o repouso
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Também quando a tela desperta depois de mais de 5 minutos em repouso (ignição desligada). Desative se aparecer em momentos estranhos na sua tela
+Ayuda por WhatsApp	Ajuda pelo WhatsApp
+Escanea el código con tu celular y escríbenos	Escaneie o código com o celular e escreva para nós
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Olá CarLinkr, tenho uma pergunta sobre o meu CarLinkrOS.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Escaneie o código com a câmera do celular: o WhatsApp abre uma conversa com a CarLinkr.
+Teléfono	Telefone
+Escanea el código para llamar a CarLinkr.	Escaneie o código para ligar para a CarLinkr.
+Correo	E-mail
+Escanea el código para escribir un correo a CarLinkr.	Escaneie o código para enviar um e-mail à CarLinkr.
+Sitio web	Site
+Garantía	Garantia
+Fíjala el día de la instalación. Después ya no se puede cambiar	Defina no dia da instalação. Depois não será possível alterar
+Sin fijar	Não definida
+Garantía de CarLinkr	Garantia CarLinkr
+Instalado el {}	Instalado em {}
+Además de tus derechos legales	Além dos seus direitos legais
+Hasta el {}	Até {}
+Venció el {}	Venceu em {}
+Fijar la garantía	Definir a garantia
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	Definir hoje, {}, como data de instalação? A garantia CarLinkr dura 2 anos. Depois não será possível alterar.
+Fijar	Definir
+Solo como recordatorio: cuenta la fecha real de instalación	Apenas como lembrete: vale a data real de instalação
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	Começar hoje, {}, a garantia CarLinkr de 2 anos?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Você também pode fazer isso depois em Ajustes → Sobre. Depois de definida, não pode mais ser alterada.
+Empezar hoy	Começar hoje
+La APK vence pronto	Sua inspeção (APK) vence em breve
+La APK está vencida	Sua inspeção (APK) está vencida
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	Sua inspeção (APK) vence em {}. Agende a tempo.
+Tu APK venció el {}.	Sua inspeção (APK) venceu em {}.
+Ya pasó la inspección	Inspeção feita
+Recordar más tarde	Lembrar mais tarde
+Lo rellena la RDW; lo puedes cambiar	Preenchido pela RDW; você pode alterar
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	Quando esta tela foi instalada? A garantia CarLinkr de 2 anos começa nesse dia.
+Elegir la fecha	Escolher a data
+Fecha de instalación	Data de instalação
+Garantía de CarLinkr hasta el {}	Garantia CarLinkr até {}
+Después ya no se puede cambiar.	Depois não será possível alterar.
+Otra fecha	Outra data
+Elige la fecha de instalación. Después ya no se puede cambiar	Escolha a data de instalação. Depois não será possível alterar
+Placa	Placa
+Placa del vehículo	Placa do veículo
+Placa (vacío si no la sabes)	Placa (vazio se você não souber)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	Com uma placa holandesa, o CarLinkrOS busca a marca, o modelo e a data da inspeção (APK) na RDW.
+Países Bajos	Países Baixos
+Bélgica	Bélgica
+Sin placa	Sem placa
+Datos de la RDW	Dados da RDW
+Datos de la RDW actualizados	Dados da RDW atualizados
+Actualizado el {}	Atualizado em {}
+Se buscan solos en cuanto haya internet	São buscados automaticamente assim que houver internet
+Sin internet: se buscan en cuanto haya conexión	Sem internet: serão buscados assim que houver conexão
+La RDW no conoce esta placa	A RDW não conhece esta placa
+No se pudo conectar con la RDW	Não foi possível conectar à RDW
+Buscando en la RDW…	Buscando na RDW…
+Fecha de vencimiento de la APK	Data de vencimento da inspeção (APK)
+Sin fecha	Sem data
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	A data vem da RDW e é atualizada automaticamente quando há internet.
+Cambiar la fecha	Alterar a data
+Aviso un mes antes del vencimiento	Aviso um mês antes do vencimento
+Escribe la fecha y te avisamos un mes antes	Digite a data e avisaremos um mês antes
+Omitir	Pular
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Com uma placa belga não são buscados dados: a placa só aparece abaixo do veículo.
+Tamaño de los menús	Tamanho dos menus
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	Para telas pequenas ou para ler melhor: aumenta os ajustes, os menus e a lista de apps
+Aviso de batería baja	Aviso de bateria fraca
+Avisa si la batería se queda por debajo de 11,8 V	Avisa se a bateria do carro ficar abaixo de 11,8 V
+Aviso de hielo	Aviso de gelo
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Avisa quando faz 3 °C ou menos lá fora; precisa da caixa CAN
+Neumáticos	Pneus
+Cambio de neumáticos	Troca de pneus
+Un aviso en octubre para los de invierno y en abril para los de verano	Um lembrete em outubro para os de inverno e em abril para os de verão
+Continuar con la última app	Continuar com o último app
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	Ao ligar o carro, reabre o app que estava na tela, por exemplo a música ou a navegação
+No se usa: elegiste una app para abrir al encender	Não usado: você escolheu um app para abrir ao ligar
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	É outro carro? Escolha “Outro carro: só ajustes”: a placa, a quilometragem, as manutenções, a garantia, os nomes e a foto não são copiados.
+Otro carro: solo ajustes	Outro carro: só ajustes
+Novedades de esta versión	Novidades desta versão
+Mensaje de CarLinkr	Mensagem da CarLinkr
+Hora de los neumáticos de invierno	Hora dos pneus de inverno
+Hora de los neumáticos de verano	Hora dos pneus de verão
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	Abaixo de 7 °C os pneus de inverno aderem melhor. Você já trocou?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	Acima de 7 °C os pneus de verão aderem melhor e se desgastam menos. Você já trocou?
+¿Contento con tu pantalla?	Gostou da sua tela?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	Uma avaliação no Google nos ajuda muito. Escaneie o código com o celular; leva um minuto.
+Cámara de reversa	Câmera de ré
+Cámara de tablero (dashcam)	Câmera veicular (dashcam)
+Sensores de parqueo	Sensores de estacionamento
+Radio digital (DAB+)	Rádio digital (DAB+)
+Cargador inalámbrico para el celular	Carregador sem fio para celular
+Adaptador OBD-II (datos del motor)	Adaptador OBD-II (dados do motor)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	Veja na tela o que há atrás assim que engatar a ré
+Graba el camino: útil si hay un accidente	Grava o caminho: útil em caso de acidente
+Avisa con sonido cuando te acercas a algo	Apita quando você se aproxima de algo
+Más emisoras y mejor sonido que en FM	Mais estações e som mais limpo que no FM
+Carga sin cables mientras usas CarPlay o Android Auto	Carrega sem cabo enquanto você usa o CarPlay ou o Android Auto
+Temperatura, códigos de falla y más, en CarLinkrOS	Temperatura do motor, códigos de falha e mais, no CarLinkrOS
+Accesorios para tu carro	Acessórios para o seu carro
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Escaneie o código e pergunte à CarLinkr se serve no seu carro e quanto custa.
+Hola CarLinkr, quiero saber más sobre:	Olá CarLinkr, quero saber mais sobre:
+Plataforma	Plataforma
+GPS	GPS
+con señal	com sinal
+sin señal todavía	ainda sem sinal
+Internet	Internet
+sin conexión	sem conexão
+Adaptador OBD-II	Adaptador OBD-II
+no configurado	não configurado
+Caja CAN	Caixa CAN
+no disponible en esta pantalla	não disponível nesta tela
+Pantalla de inicio predeterminada	Tela inicial padrão
+hay fallos guardados	há falhas salvas
+Enviar por WhatsApp	Enviar pelo WhatsApp
+Enviar diagnóstico	Enviar diagnóstico
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Escaneie o código com a câmera do celular: o WhatsApp abre com o diagnóstico já escrito.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	A bateria está em {} V. Ligue o motor ou desligue a tela. Se acontecer com frequência, mande verificar a bateria.
+Batería baja	Bateria fraca
+Afuera hay {} °C: puede haber hielo en la vía	Lá fora faz {} °C: pode haver gelo na pista
+Escribe una reseña	Escrever uma avaliação
+¿Contento con la instalación? Cuéntalo en Google	Gostou da instalação? Conte no Google
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Veja o que funciona nesta tela e envie à CarLinkr pelo WhatsApp
+Ideas que combinan con tu pantalla	Ideias que combinam com a sua tela
+CarLinkrOS cuenta los kilómetros que recorres	O CarLinkrOS conta os quilômetros que você percorre

@@ -2453,3 +2453,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	فيديو
 Vencida	منتهية
 Vence el {}	تنتهي في {}
+Basado en StradaOS	مبني على StradaOS
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	‏CarLinkrOS مبني على StradaOS، وهو برنامج حر بموجب ترخيص GPL-3.0.
+Bienvenida tras el reposo	الترحيب بعد وضع الاستعداد
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	أيضًا عندما تستيقظ الشاشة بعد أكثر من 5 دقائق من السكون (المحرك مطفأ). أوقفه إذا ظهر على شاشتك في أوقات غير مناسبة
+Ayuda por WhatsApp	المساعدة عبر WhatsApp
+Escanea el código con tu celular y escríbenos	امسح الرمز بهاتفك وراسلنا
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	مرحبًا CarLinkr، لدي سؤال حول CarLinkrOS.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	امسح الرمز بكاميرا هاتفك: يفتح WhatsApp محادثة مع CarLinkr.
+Teléfono	الهاتف
+Escanea el código para llamar a CarLinkr.	امسح الرمز للاتصال بـ CarLinkr.
+Correo	البريد الإلكتروني
+Escanea el código para escribir un correo a CarLinkr.	امسح الرمز لإرسال بريد إلكتروني إلى CarLinkr.
+Sitio web	الموقع الإلكتروني
+Garantía	الضمان
+Fíjala el día de la instalación. Después ya no se puede cambiar	حدده يوم التركيب. لا يمكن تغييره بعد ذلك
+Sin fijar	غير محدد
+Garantía de CarLinkr	ضمان CarLinkr
+Instalado el {}	تم التركيب في {}
+Además de tus derechos legales	بالإضافة إلى حقوقك القانونية
+Hasta el {}	حتى {}
+Venció el {}	انتهى في {}
+Fijar la garantía	تحديد الضمان
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	هل تريد تحديد اليوم، {}، كتاريخ للتركيب؟ يستمر ضمان CarLinkr لمدة سنتين. لا يمكن تغييره بعد ذلك.
+Fijar	تحديد
+Solo como recordatorio: cuenta la fecha real de instalación	للتذكير فقط: المعتمد هو تاريخ التركيب الفعلي
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	هل تريد بدء ضمان CarLinkr لمدة سنتين اليوم، {}؟
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	يمكنك فعل ذلك لاحقًا أيضًا من الإعدادات ← حول. لا يمكن تغييره بعد تحديده.
+Empezar hoy	البدء اليوم
+La APK vence pronto	الفحص الفني (APK) سينتهي قريبًا
+La APK está vencida	الفحص الفني (APK) منتهي الصلاحية
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	ينتهي الفحص الفني (APK) في {}. احجز موعد الفحص في الوقت المناسب.
+Tu APK venció el {}.	انتهى الفحص الفني (APK) في {}.
+Ya pasó la inspección	تم إجراء الفحص
+Recordar más tarde	ذكّرني لاحقًا
+Lo rellena la RDW; lo puedes cambiar	تمت التعبئة من RDW؛ يمكنك تغييره
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	متى تم تركيب هذه الشاشة؟ يبدأ ضمان CarLinkr لمدة سنتين في ذلك اليوم.
+Elegir la fecha	اختيار التاريخ
+Fecha de instalación	تاريخ التركيب
+Garantía de CarLinkr hasta el {}	ضمان CarLinkr حتى {}
+Después ya no se puede cambiar.	لا يمكن تغييره بعد ذلك.
+Otra fecha	تاريخ آخر
+Elige la fecha de instalación. Después ya no se puede cambiar	اختر تاريخ التركيب. لا يمكن تغييره بعد ذلك
+Placa	لوحة الترخيص
+Placa del vehículo	لوحة ترخيص المركبة
+Placa (vacío si no la sabes)	لوحة الترخيص (اتركها فارغة إذا كنت لا تعرفها)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	مع لوحة هولندية، يجلب CarLinkrOS الماركة والطراز وتاريخ الفحص الفني (APK) من RDW.
+Países Bajos	هولندا
+Bélgica	بلجيكا
+Sin placa	بدون لوحة
+Datos de la RDW	بيانات RDW
+Datos de la RDW actualizados	تم تحديث بيانات RDW
+Actualizado el {}	تم التحديث في {}
+Se buscan solos en cuanto haya internet	تُجلب تلقائيًا بمجرد توفر الإنترنت
+Sin internet: se buscan en cuanto haya conexión	لا يوجد إنترنت: ستُجلب بمجرد توفر الاتصال
+La RDW no conoce esta placa	هذه اللوحة غير معروفة لدى RDW
+No se pudo conectar con la RDW	تعذّر الاتصال بـ RDW
+Buscando en la RDW…	جارٍ البحث في RDW…
+Fecha de vencimiento de la APK	تاريخ انتهاء الفحص الفني (APK)
+Sin fecha	بدون تاريخ
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	يأتي التاريخ من RDW ويتحدث تلقائيًا عند توفر الإنترنت.
+Cambiar la fecha	تغيير التاريخ
+Aviso un mes antes del vencimiento	تنبيه قبل شهر من الانتهاء
+Escribe la fecha y te avisamos un mes antes	أدخل التاريخ وسننبهك قبله بشهر
+Omitir	تخطي
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	مع لوحة بلجيكية لا يتم البحث عن بيانات: تظهر اللوحة أسفل المركبة فقط.
+Tamaño de los menús	حجم القوائم
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	للشاشات الصغيرة أو لقراءة أسهل: يكبّر الإعدادات والقوائم وقائمة التطبيقات
+Aviso de batería baja	تنبيه ضعف البطارية
+Avisa si la batería se queda por debajo de 11,8 V	ينبهك إذا بقيت بطارية السيارة أقل من 11.8 فولت
+Aviso de hielo	تنبيه الجليد
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	ينبهك عندما تكون الحرارة في الخارج 3 °C أو أقل؛ يتطلب وحدة CAN
+Neumáticos	الإطارات
+Cambio de neumáticos	تبديل الإطارات
+Un aviso en octubre para los de invierno y en abril para los de verano	تذكير في أكتوبر للإطارات الشتوية وفي أبريل للإطارات الصيفية
+Continuar con la última app	المتابعة بآخر تطبيق
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	عند تشغيل السيارة يعيد فتح التطبيق الذي كان ظاهرًا، مثل الموسيقى أو الملاحة
+No se usa: elegiste una app para abrir al encender	غير مستخدم: اخترت تطبيقًا يُفتح عند التشغيل
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	هل هذه سيارة أخرى؟ اختر «سيارة أخرى: الإعدادات فقط»: لا تُنسخ اللوحة ولا عداد المسافة ولا الصيانة ولا الضمان ولا الأسماء ولا الصورة.
+Otro carro: solo ajustes	سيارة أخرى: الإعدادات فقط
+Novedades de esta versión	الجديد في هذا الإصدار
+Mensaje de CarLinkr	رسالة من CarLinkr
+Hora de los neumáticos de invierno	حان وقت الإطارات الشتوية
+Hora de los neumáticos de verano	حان وقت الإطارات الصيفية
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	تحت 7 °C تتماسك الإطارات الشتوية بشكل أفضل. هل بدّلتها؟
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	فوق 7 °C تتماسك الإطارات الصيفية بشكل أفضل وتتآكل أقل. هل بدّلتها؟
+¿Contento con tu pantalla?	هل أنت راضٍ عن شاشتك؟
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	تقييمك على Google يساعدنا كثيرًا. امسح الرمز بهاتفك؛ يستغرق الأمر دقيقة.
+Cámara de reversa	كاميرا الرجوع للخلف
+Cámara de tablero (dashcam)	كاميرا السيارة (dashcam)
+Sensores de parqueo	حساسات الركن
+Radio digital (DAB+)	راديو رقمي (DAB+)
+Cargador inalámbrico para el celular	شاحن لاسلكي للهاتف
+Adaptador OBD-II (datos del motor)	محوّل OBD-II (بيانات المحرك)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	ترى على الشاشة ما خلفك بمجرد وضع ناقل الحركة على الرجوع
+Graba el camino: útil si hay un accidente	تسجل الطريق: مفيدة عند وقوع حادث
+Avisa con sonido cuando te acercas a algo	تصدر صوتًا عندما تقترب من شيء ما
+Más emisoras y mejor sonido que en FM	محطات أكثر وصوت أوضح من FM
+Carga sin cables mientras usas CarPlay o Android Auto	يشحن بدون كابل أثناء استخدام CarPlay أو Android Auto
+Temperatura, códigos de falla y más, en CarLinkrOS	حرارة المحرك ورموز الأعطال والمزيد في CarLinkrOS
+Accesorios para tu carro	ملحقات لسيارتك
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	امسح الرمز واسأل CarLinkr هل يناسب سيارتك وكم يكلف.
+Hola CarLinkr, quiero saber más sobre:	مرحبًا CarLinkr، أريد معرفة المزيد عن:
+Plataforma	المنصة
+GPS	GPS
+con señal	توجد إشارة
+sin señal todavía	لا توجد إشارة بعد
+Internet	الإنترنت
+sin conexión	لا يوجد اتصال
+Adaptador OBD-II	محوّل OBD-II
+no configurado	غير مُعدّ
+Caja CAN	وحدة CAN
+no disponible en esta pantalla	غير متاح على هذه الشاشة
+Pantalla de inicio predeterminada	الشاشة الرئيسية الافتراضية
+hay fallos guardados	توجد أعطال محفوظة
+Enviar por WhatsApp	إرسال عبر WhatsApp
+Enviar diagnóstico	إرسال التشخيص
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	امسح الرمز بكاميرا هاتفك: يفتح WhatsApp والتشخيص مكتوب مسبقًا.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	جهد البطارية {} فولت. شغّل المحرك أو أطفئ الشاشة. إذا تكرر ذلك، افحص البطارية.
+Batería baja	البطارية ضعيفة
+Afuera hay {} °C: puede haber hielo en la vía	الحرارة في الخارج {} °C: قد يوجد جليد على الطريق
+Escribe una reseña	كتابة تقييم
+¿Contento con la instalación? Cuéntalo en Google	هل أنت راضٍ عن التركيب؟ أخبرنا على Google
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	اطّلع على ما يعمل على هذه الشاشة وأرسله إلى CarLinkr عبر WhatsApp
+Ideas que combinan con tu pantalla	أفكار تناسب شاشتك
+CarLinkrOS cuenta los kilómetros que recorres	يحسب CarLinkrOS الكيلومترات التي تقطعها

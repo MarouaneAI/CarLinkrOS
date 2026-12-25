@@ -2454,3 +2454,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	Видео
 Vencida	Просрочено
 Vence el {}	Действует до {}
+Basado en StradaOS	На основе StradaOS
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS основана на StradaOS — свободном ПО под лицензией GPL-3.0.
+Bienvenida tras el reposo	Приветствие после режима сна
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Также когда экран просыпается после более чем 5 минут сна (зажигание выключено). Отключите, если на вашем экране оно появляется не вовремя
+Ayuda por WhatsApp	Помощь в WhatsApp
+Escanea el código con tu celular y escríbenos	Отсканируйте код телефоном и напишите нам
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Здравствуйте, CarLinkr! У меня вопрос о CarLinkrOS.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Отсканируйте код камерой телефона: в WhatsApp откроется чат с CarLinkr.
+Teléfono	Телефон
+Escanea el código para llamar a CarLinkr.	Отсканируйте код, чтобы позвонить в CarLinkr.
+Correo	Эл. почта
+Escanea el código para escribir un correo a CarLinkr.	Отсканируйте код, чтобы написать письмо в CarLinkr.
+Sitio web	Сайт
+Garantía	Гарантия
+Fíjala el día de la instalación. Después ya no se puede cambiar	Укажите её в день установки. Потом изменить будет нельзя
+Sin fijar	Не указано
+Garantía de CarLinkr	Гарантия CarLinkr
+Instalado el {}	Установлено {}
+Además de tus derechos legales	В дополнение к вашим законным правам
+Hasta el {}	До {}
+Venció el {}	Истекла {}
+Fijar la garantía	Указать гарантию
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	Указать сегодня, {}, как дату установки? Гарантия CarLinkr действует 2 года. Потом изменить будет нельзя.
+Fijar	Указать
+Solo como recordatorio: cuenta la fecha real de instalación	Только напоминание: важна фактическая дата установки
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	Начать 2-летнюю гарантию CarLinkr сегодня, {}?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Это можно сделать и позже: Настройки → О программе. После указания изменить дату нельзя.
+Empezar hoy	Начать сегодня
+La APK vence pronto	Срок техосмотра (APK) скоро истекает
+La APK está vencida	Срок техосмотра (APK) истёк
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	Техосмотр (APK) действует до {}. Запишитесь на него заранее.
+Tu APK venció el {}.	Срок техосмотра (APK) истёк {}.
+Ya pasó la inspección	Техосмотр пройден
+Recordar más tarde	Напомнить позже
+Lo rellena la RDW; lo puedes cambiar	Заполнено по данным RDW; можно изменить
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	Когда установлен этот экран? 2-летняя гарантия CarLinkr начинается с этого дня.
+Elegir la fecha	Выбрать дату
+Fecha de instalación	Дата установки
+Garantía de CarLinkr hasta el {}	Гарантия CarLinkr до {}
+Después ya no se puede cambiar.	Потом изменить будет нельзя.
+Otra fecha	Другая дата
+Elige la fecha de instalación. Después ya no se puede cambiar	Выберите дату установки. Потом изменить будет нельзя
+Placa	Госномер
+Placa del vehículo	Госномер автомобиля
+Placa (vacío si no la sabes)	Госномер (оставьте пустым, если не знаете)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	Для нидерландского номера CarLinkrOS получает марку, модель и дату техосмотра (APK) из RDW.
+Países Bajos	Нидерланды
+Bélgica	Бельгия
+Sin placa	Без номера
+Datos de la RDW	Данные RDW
+Datos de la RDW actualizados	Данные RDW обновлены
+Actualizado el {}	Обновлено {}
+Se buscan solos en cuanto haya internet	Загрузятся сами, как только появится интернет
+Sin internet: se buscan en cuanto haya conexión	Нет интернета: загрузятся, как только появится связь
+La RDW no conoce esta placa	RDW не знает этот номер
+No se pudo conectar con la RDW	Не удалось подключиться к RDW
+Buscando en la RDW…	Поиск в RDW…
+Fecha de vencimiento de la APK	Дата окончания техосмотра (APK)
+Sin fecha	Нет даты
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	Дата берётся из RDW и обновляется сама, когда есть интернет.
+Cambiar la fecha	Изменить дату
+Aviso un mes antes del vencimiento	Напоминание за месяц до окончания срока
+Escribe la fecha y te avisamos un mes antes	Введите дату, и мы напомним за месяц
+Omitir	Пропустить
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Для бельгийского номера данные не запрашиваются: номер только показывается под автомобилем.
+Tamaño de los menús	Размер меню
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	Для маленьких экранов или удобного чтения: увеличивает настройки, меню и список приложений
+Aviso de batería baja	Предупреждение о разряде аккумулятора
+Avisa si la batería se queda por debajo de 11,8 V	Предупреждает, если напряжение аккумулятора держится ниже 11,8 В
+Aviso de hielo	Предупреждение о гололёде
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Предупреждает, когда на улице 3 °C или холоднее; нужен CAN-модуль
+Neumáticos	Шины
+Cambio de neumáticos	Замена шин
+Un aviso en octubre para los de invierno y en abril para los de verano	Напоминание в октябре о зимних шинах и в апреле о летних
+Continuar con la última app	Продолжить с последним приложением
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	При запуске автомобиля снова открывает приложение, которое было на экране, например музыку или навигацию
+No se usa: elegiste una app para abrir al encender	Не используется: вы выбрали приложение для открытия при запуске
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	Это другой автомобиль? Выберите «Другой автомобиль: только настройки»: госномер, пробег, обслуживание, гарантия, имена и фото не копируются.
+Otro carro: solo ajustes	Другой автомобиль: только настройки
+Novedades de esta versión	Что нового в этой версии
+Mensaje de CarLinkr	Сообщение от CarLinkr
+Hora de los neumáticos de invierno	Пора ставить зимние шины
+Hora de los neumáticos de verano	Пора ставить летние шины
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	Ниже 7 °C зимние шины держат дорогу лучше. Вы их уже поменяли?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	Выше 7 °C летние шины держат дорогу лучше и меньше изнашиваются. Вы их уже поменяли?
+¿Contento con tu pantalla?	Довольны экраном?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	Отзыв в Google нам очень поможет. Отсканируйте код телефоном; это займёт минуту.
+Cámara de reversa	Камера заднего вида
+Cámara de tablero (dashcam)	Видеорегистратор
+Sensores de parqueo	Парктроники
+Radio digital (DAB+)	Цифровое радио (DAB+)
+Cargador inalámbrico para el celular	Беспроводная зарядка для телефона
+Adaptador OBD-II (datos del motor)	Адаптер OBD-II (данные двигателя)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	Видно на экране, что сзади, как только вы включаете заднюю передачу
+Graba el camino: útil si hay un accidente	Записывает дорогу: полезно при аварии
+Avisa con sonido cuando te acercas a algo	Подаёт сигнал, когда вы приближаетесь к препятствию
+Más emisoras y mejor sonido que en FM	Больше станций и чище звук, чем в FM
+Carga sin cables mientras usas CarPlay o Android Auto	Заряжает без кабеля, пока вы пользуетесь CarPlay или Android Auto
+Temperatura, códigos de falla y más, en CarLinkrOS	Температура двигателя, коды ошибок и другое в CarLinkrOS
+Accesorios para tu carro	Аксессуары для вашего автомобиля
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Отсканируйте код и спросите CarLinkr, подойдёт ли это вашему автомобилю и сколько стоит.
+Hola CarLinkr, quiero saber más sobre:	Здравствуйте, CarLinkr! Хочу узнать больше о следующем:
+Plataforma	Платформа
+GPS	GPS
+con señal	есть сигнал
+sin señal todavía	сигнала пока нет
+Internet	Интернет
+sin conexión	нет подключения
+Adaptador OBD-II	Адаптер OBD-II
+no configurado	не настроено
+Caja CAN	CAN-модуль
+no disponible en esta pantalla	недоступно на этом экране
+Pantalla de inicio predeterminada	Главный экран по умолчанию
+hay fallos guardados	есть сохранённые ошибки
+Enviar por WhatsApp	Отправить через WhatsApp
+Enviar diagnóstico	Отправить диагностику
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Отсканируйте код камерой телефона: WhatsApp откроется с уже готовым текстом диагностики.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	Напряжение аккумулятора {} В. Запустите двигатель или выключите экран. Если это повторяется часто, проверьте аккумулятор.
+Batería baja	Аккумулятор разряжен
+Afuera hay {} °C: puede haber hielo en la vía	На улице {} °C: на дороге может быть гололёд
+Escribe una reseña	Написать отзыв
+¿Contento con la instalación? Cuéntalo en Google	Довольны установкой? Расскажите в Google
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Посмотрите, что работает на этом экране, и отправьте это в CarLinkr через WhatsApp
+Ideas que combinan con tu pantalla	Идеи, которые подойдут к вашему экрану
+CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS считает километры, которые вы проезжаете

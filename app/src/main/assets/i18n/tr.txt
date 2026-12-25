@@ -2455,3 +2455,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	Video
 Vencida	Süresi doldu
 Vence el {}	Son tarih: {}
+Basado en StradaOS	StradaOS tabanlıdır
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS, GPL-3.0 lisanslı özgür yazılım olan StradaOS tabanlıdır.
+Bienvenida tras el reposo	Bekleme sonrası karşılama
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Ekran 5 dakikadan uzun uykudan sonra uyandığında da (kontak kapalı). Ekranınızda beklenmedik anlarda çıkıyorsa kapatın
+Ayuda por WhatsApp	WhatsApp üzerinden yardım
+Escanea el código con tu celular y escríbenos	Kodu telefonunuzla tarayın ve bize yazın
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Merhaba CarLinkr, CarLinkrOS hakkında bir sorum var.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Kodu telefonunuzun kamerasıyla tarayın: WhatsApp, CarLinkr ile sohbet açar.
+Teléfono	Telefon
+Escanea el código para llamar a CarLinkr.	CarLinkr'ı aramak için kodu tarayın.
+Correo	E-posta
+Escanea el código para escribir un correo a CarLinkr.	CarLinkr'a e-posta yazmak için kodu tarayın.
+Sitio web	Web sitesi
+Garantía	Garanti
+Fíjala el día de la instalación. Después ya no se puede cambiar	Montaj günü ayarlayın. Sonradan değiştirilemez
+Sin fijar	Ayarlanmadı
+Garantía de CarLinkr	CarLinkr garantisi
+Instalado el {}	Montaj tarihi: {}
+Además de tus derechos legales	Yasal haklarınıza ek olarak
+Hasta el {}	Bitiş: {}
+Venció el {}	Sona erdi: {}
+Fijar la garantía	Garantiyi ayarla
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	Bugün ({}) montaj tarihi olarak ayarlansın mı? CarLinkr garantisi 2 yıl geçerlidir. Sonradan değiştirilemez.
+Fijar	Ayarla
+Solo como recordatorio: cuenta la fecha real de instalación	Yalnızca hatırlatma: gerçek montaj tarihi geçerlidir
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	2 yıllık CarLinkr garantisi bugün ({}) başlasın mı?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Bunu daha sonra Ayarlar → Hakkında bölümünden de yapabilirsiniz. Ayarlandıktan sonra değiştirilemez.
+Empezar hoy	Bugün başlat
+La APK vence pronto	Araç muayenenizin (APK) süresi yakında doluyor
+La APK está vencida	Araç muayenenizin (APK) süresi doldu
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	Araç muayenenizin (APK) son tarihi: {}. Zamanında randevu alın.
+Tu APK venció el {}.	Araç muayenenizin (APK) süresi doldu: {}.
+Ya pasó la inspección	Muayene yapıldı
+Recordar más tarde	Daha sonra hatırlat
+Lo rellena la RDW; lo puedes cambiar	RDW'den dolduruldu; değiştirebilirsiniz
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	Bu ekran ne zaman takıldı? 2 yıllık CarLinkr garantisi o gün başlar.
+Elegir la fecha	Tarihi seç
+Fecha de instalación	Montaj tarihi
+Garantía de CarLinkr hasta el {}	CarLinkr garantisi bitiş: {}
+Después ya no se puede cambiar.	Sonradan değiştirilemez.
+Otra fecha	Başka tarih
+Elige la fecha de instalación. Después ya no se puede cambiar	Montaj tarihini seçin. Sonradan değiştirilemez
+Placa	Plaka
+Placa del vehículo	Araç plakası
+Placa (vacío si no la sabes)	Plaka (bilmiyorsanız boş bırakın)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	Hollanda plakasında CarLinkrOS markayı, modeli ve muayene (APK) tarihini RDW'den alır.
+Países Bajos	Hollanda
+Bélgica	Belçika
+Sin placa	Plaka yok
+Datos de la RDW	RDW verileri
+Datos de la RDW actualizados	RDW verileri güncellendi
+Actualizado el {}	Güncellendi: {}
+Se buscan solos en cuanto haya internet	İnternet olur olmaz otomatik alınır
+Sin internet: se buscan en cuanto haya conexión	İnternet yok: bağlantı olur olmaz alınacak
+La RDW no conoce esta placa	RDW bu plakayı tanımıyor
+No se pudo conectar con la RDW	RDW'ye bağlanılamadı
+Buscando en la RDW…	RDW'de aranıyor…
+Fecha de vencimiento de la APK	Muayene (APK) bitiş tarihi
+Sin fecha	Tarih yok
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	Tarih RDW'den gelir ve internet olduğunda kendiliğinden güncellenir.
+Cambiar la fecha	Tarihi değiştir
+Aviso un mes antes del vencimiento	Süre dolmadan bir ay önce hatırlatma
+Escribe la fecha y te avisamos un mes antes	Tarihi girin, bir ay önceden hatırlatalım
+Omitir	Atla
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Belçika plakasında veri aranmaz: plaka yalnızca aracın altında gösterilir.
+Tamaño de los menús	Menü boyutu
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	Küçük ekranlar veya daha kolay okuma için: ayarları, menüleri ve uygulama listesini büyütür
+Aviso de batería baja	Düşük akü uyarısı
+Avisa si la batería se queda por debajo de 11,8 V	Araç aküsü 11,8 V altında kalırsa uyarır
+Aviso de hielo	Buzlanma uyarısı
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Dışarısı 3 °C veya daha soğuk olduğunda uyarır; CAN kutusu gerekir
+Neumáticos	Lastikler
+Cambio de neumáticos	Lastik değişimi
+Un aviso en octubre para los de invierno y en abril para los de verano	Kış lastikleri için ekimde, yaz lastikleri için nisanda hatırlatma
+Continuar con la última app	Son uygulamayla devam et
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	Araç çalıştığında ekranda açık olan uygulamayı yeniden açar, örneğin müzik veya navigasyon
+No se usa: elegiste una app para abrir al encender	Kullanılmıyor: açılışta başlatılacak bir uygulama seçtiniz
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	Bu başka bir araç mı? “Başka araç: yalnızca ayarlar” seçin: plaka, kilometre, bakımlar, garanti, adlar ve fotoğraf kopyalanmaz.
+Otro carro: solo ajustes	Başka araç: yalnızca ayarlar
+Novedades de esta versión	Bu sürümdeki yenilikler
+Mensaje de CarLinkr	CarLinkr'dan mesaj
+Hora de los neumáticos de invierno	Kış lastiği zamanı
+Hora de los neumáticos de verano	Yaz lastiği zamanı
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	7 °C altında kış lastikleri daha iyi tutunur. Değiştirdiniz mi?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	7 °C üzerinde yaz lastikleri daha iyi tutunur ve daha az aşınır. Değiştirdiniz mi?
+¿Contento con tu pantalla?	Ekranınızdan memnun musunuz?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	Google'da bir yorum bize çok yardımcı olur. Kodu telefonunuzla tarayın; bir dakika sürer.
+Cámara de reversa	Geri görüş kamerası
+Cámara de tablero (dashcam)	Araç kamerası (dashcam)
+Sensores de parqueo	Park sensörleri
+Radio digital (DAB+)	Dijital radyo (DAB+)
+Cargador inalámbrico para el celular	Kablosuz telefon şarj cihazı
+Adaptador OBD-II (datos del motor)	OBD-II adaptörü (motor verileri)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	Geri vitese takar takmaz arkanızda ne olduğunu ekranda görürsünüz
+Graba el camino: útil si hay un accidente	Yolu kaydeder: kaza durumunda işe yarar
+Avisa con sonido cuando te acercas a algo	Bir şeye yaklaştığınızda sesli uyarır
+Más emisoras y mejor sonido que en FM	FM'den daha çok istasyon ve daha net ses
+Carga sin cables mientras usas CarPlay o Android Auto	CarPlay veya Android Auto kullanırken kablosuz şarj eder
+Temperatura, códigos de falla y más, en CarLinkrOS	Motor sıcaklığı, arıza kodları ve daha fazlası CarLinkrOS'ta
+Accesorios para tu carro	Aracınız için aksesuarlar
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Kodu tarayın ve CarLinkr'a aracınıza uyup uymadığını ve fiyatını sorun.
+Hola CarLinkr, quiero saber más sobre:	Merhaba CarLinkr, şunun hakkında daha fazla bilgi almak istiyorum:
+Plataforma	Platform
+GPS	GPS
+con señal	sinyal var
+sin señal todavía	henüz sinyal yok
+Internet	İnternet
+sin conexión	bağlantı yok
+Adaptador OBD-II	OBD-II adaptörü
+no configurado	ayarlanmadı
+Caja CAN	CAN kutusu
+no disponible en esta pantalla	bu ekranda kullanılamıyor
+Pantalla de inicio predeterminada	Varsayılan ana ekran
+hay fallos guardados	kayıtlı hatalar var
+Enviar por WhatsApp	WhatsApp ile gönder
+Enviar diagnóstico	Tanılamayı gönder
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Kodu telefonunuzun kamerasıyla tarayın: WhatsApp, tanılama metni hazır olarak açılır.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	Akü {} V. Motoru çalıştırın veya ekranı kapatın. Bu sık oluyorsa aküyü kontrol ettirin.
+Batería baja	Akü zayıf
+Afuera hay {} °C: puede haber hielo en la vía	Dışarısı {} °C: yolda buzlanma olabilir
+Escribe una reseña	Yorum yaz
+¿Contento con la instalación? Cuéntalo en Google	Montajdan memnun musunuz? Google'da anlatın
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Bu ekranda nelerin çalıştığını görün ve WhatsApp ile CarLinkr'a gönderin
+Ideas que combinan con tu pantalla	Ekranınıza uygun fikirler
+CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS gittiğiniz kilometreleri sayıyor

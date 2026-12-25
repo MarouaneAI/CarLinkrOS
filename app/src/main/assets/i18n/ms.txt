@@ -2453,3 +2453,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	Video
 Vencida	Tamat tempoh
 Vence el {}	Tamat pada {}
+Basado en StradaOS	Berasaskan StradaOS
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS berasaskan StradaOS, perisian bebas di bawah lesen GPL-3.0.
+Bienvenida tras el reposo	Alu-aluan selepas siap sedia
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Juga apabila skrin bangun selepas tidur lebih 5 minit (suis enjin dimatikan). Matikan jika ia muncul pada masa yang pelik di skrin anda
+Ayuda por WhatsApp	Bantuan melalui WhatsApp
+Escanea el código con tu celular y escríbenos	Imbas kod dengan telefon anda dan hantar mesej kepada kami
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Hai CarLinkr, saya ada soalan tentang CarLinkrOS saya.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Imbas kod dengan kamera telefon anda: WhatsApp membuka sembang dengan CarLinkr.
+Teléfono	Telefon
+Escanea el código para llamar a CarLinkr.	Imbas kod untuk menelefon CarLinkr.
+Correo	E-mel
+Escanea el código para escribir un correo a CarLinkr.	Imbas kod untuk menghantar e-mel kepada CarLinkr.
+Sitio web	Laman web
+Garantía	Waranti
+Fíjala el día de la instalación. Después ya no se puede cambiar	Tetapkan pada hari pemasangan. Selepas itu ia tidak boleh diubah lagi
+Sin fijar	Belum ditetapkan
+Garantía de CarLinkr	Waranti CarLinkr
+Instalado el {}	Dipasang pada {}
+Además de tus derechos legales	Sebagai tambahan kepada hak undang-undang anda
+Hasta el {}	Hingga {}
+Venció el {}	Tamat pada {}
+Fijar la garantía	Tetapkan waranti
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	Tetapkan hari ini, {}, sebagai tarikh pemasangan? Waranti CarLinkr sah selama 2 tahun. Selepas itu ia tidak boleh diubah lagi.
+Fijar	Tetapkan
+Solo como recordatorio: cuenta la fecha real de instalación	Peringatan sahaja: tarikh pemasangan sebenar yang terpakai
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	Mulakan waranti CarLinkr 2 tahun hari ini, {}?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Anda juga boleh melakukannya kemudian di Tetapan → Perihal. Setelah ditetapkan, ia tidak boleh diubah lagi.
+Empezar hoy	Mula hari ini
+La APK vence pronto	Pemeriksaan kenderaan (APK) anda akan tamat tidak lama lagi
+La APK está vencida	Pemeriksaan kenderaan (APK) anda telah tamat tempoh
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	Pemeriksaan kenderaan (APK) anda tamat pada {}. Buat temu janji lebih awal.
+Tu APK venció el {}.	Pemeriksaan kenderaan (APK) anda telah tamat pada {}.
+Ya pasó la inspección	Pemeriksaan sudah selesai
+Recordar más tarde	Ingatkan saya kemudian
+Lo rellena la RDW; lo puedes cambiar	Diisi daripada RDW; anda boleh mengubahnya
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	Bilakah skrin ini dipasang? Waranti CarLinkr 2 tahun bermula pada hari itu.
+Elegir la fecha	Pilih tarikh
+Fecha de instalación	Tarikh pemasangan
+Garantía de CarLinkr hasta el {}	Waranti CarLinkr hingga {}
+Después ya no se puede cambiar.	Selepas itu ia tidak boleh diubah lagi.
+Otra fecha	Tarikh lain
+Elige la fecha de instalación. Después ya no se puede cambiar	Pilih tarikh pemasangan. Selepas itu ia tidak boleh diubah lagi
+Placa	Nombor plat
+Placa del vehículo	Nombor plat kenderaan
+Placa (vacío si no la sabes)	Nombor plat (biarkan kosong jika tidak tahu)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	Dengan plat Belanda, CarLinkrOS mencari jenama, model dan tarikh pemeriksaan (APK) di RDW.
+Países Bajos	Belanda
+Bélgica	Belgium
+Sin placa	Tiada plat
+Datos de la RDW	Data RDW
+Datos de la RDW actualizados	Data RDW dikemas kini
+Actualizado el {}	Dikemas kini pada {}
+Se buscan solos en cuanto haya internet	Diambil secara automatik sebaik sahaja ada internet
+Sin internet: se buscan en cuanto haya conexión	Tiada internet: akan diambil sebaik sahaja ada sambungan
+La RDW no conoce esta placa	RDW tidak mengenali plat ini
+No se pudo conectar con la RDW	Tidak dapat menyambung ke RDW
+Buscando en la RDW…	Mencari di RDW…
+Fecha de vencimiento de la APK	Tarikh tamat pemeriksaan (APK)
+Sin fecha	Tiada tarikh
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	Tarikh datang daripada RDW dan dikemas kini sendiri apabila ada internet.
+Cambiar la fecha	Ubah tarikh
+Aviso un mes antes del vencimiento	Peringatan sebulan sebelum tamat tempoh
+Escribe la fecha y te avisamos un mes antes	Masukkan tarikh dan kami akan ingatkan sebulan lebih awal
+Omitir	Langkau
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Dengan plat Belgium, tiada data dicari: plat hanya dipaparkan di bawah kenderaan.
+Tamaño de los menús	Saiz menu
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	Untuk skrin kecil atau supaya mudah dibaca: membesarkan tetapan, menu dan senarai aplikasi
+Aviso de batería baja	Amaran bateri lemah
+Avisa si la batería se queda por debajo de 11,8 V	Memberi amaran jika bateri kereta kekal di bawah 11.8 V
+Aviso de hielo	Amaran ais
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Memberi amaran apabila suhu luar 3 °C atau kurang; memerlukan kotak CAN
+Neumáticos	Tayar
+Cambio de neumáticos	Penukaran tayar
+Un aviso en octubre para los de invierno y en abril para los de verano	Peringatan pada bulan Oktober untuk tayar musim sejuk dan April untuk tayar musim panas
+Continuar con la última app	Teruskan dengan aplikasi terakhir
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	Apabila kereta dihidupkan, membuka semula aplikasi yang anda gunakan, contohnya muzik atau navigasi
+No se usa: elegiste una app para abrir al encender	Tidak digunakan: anda telah memilih aplikasi untuk dibuka semasa dihidupkan
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	Adakah ini kereta lain? Pilih “Kereta lain: tetapan sahaja”: nombor plat, odometer, penyelenggaraan, waranti, nama dan foto tidak disalin.
+Otro carro: solo ajustes	Kereta lain: tetapan sahaja
+Novedades de esta versión	Apa yang baharu dalam versi ini
+Mensaje de CarLinkr	Mesej daripada CarLinkr
+Hora de los neumáticos de invierno	Masa untuk tayar musim sejuk
+Hora de los neumáticos de verano	Masa untuk tayar musim panas
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	Di bawah 7 °C, tayar musim sejuk mencengkam lebih baik. Sudahkah anda menukarnya?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	Di atas 7 °C, tayar musim panas mencengkam lebih baik dan kurang haus. Sudahkah anda menukarnya?
+¿Contento con tu pantalla?	Puas hati dengan skrin anda?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	Ulasan di Google sangat membantu kami. Imbas kod dengan telefon anda; hanya seminit.
+Cámara de reversa	Kamera undur
+Cámara de tablero (dashcam)	Kamera papan pemuka (dashcam)
+Sensores de parqueo	Penderia parkir
+Radio digital (DAB+)	Radio digital (DAB+)
+Cargador inalámbrico para el celular	Pengecas telefon tanpa wayar
+Adaptador OBD-II (datos del motor)	Penyesuai OBD-II (data enjin)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	Lihat di skrin apa yang ada di belakang sebaik sahaja anda masuk gear undur
+Graba el camino: útil si hay un accidente	Merakam jalan: berguna jika berlaku kemalangan
+Avisa con sonido cuando te acercas a algo	Berbunyi apabila anda menghampiri sesuatu
+Más emisoras y mejor sonido que en FM	Lebih banyak stesen dan bunyi lebih jelas berbanding FM
+Carga sin cables mientras usas CarPlay o Android Auto	Mengecas tanpa kabel semasa anda menggunakan CarPlay atau Android Auto
+Temperatura, códigos de falla y más, en CarLinkrOS	Suhu enjin, kod kerosakan dan banyak lagi dalam CarLinkrOS
+Accesorios para tu carro	Aksesori untuk kereta anda
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Imbas kod dan tanya CarLinkr sama ada ia sesuai untuk kereta anda dan berapa harganya.
+Hola CarLinkr, quiero saber más sobre:	Hai CarLinkr, saya ingin tahu lebih lanjut tentang:
+Plataforma	Platform
+GPS	GPS
+con señal	ada isyarat
+sin señal todavía	belum ada isyarat
+Internet	Internet
+sin conexión	tiada sambungan
+Adaptador OBD-II	Penyesuai OBD-II
+no configurado	belum disediakan
+Caja CAN	Kotak CAN
+no disponible en esta pantalla	tidak tersedia pada skrin ini
+Pantalla de inicio predeterminada	Skrin utama lalai
+hay fallos guardados	ada ralat yang disimpan
+Enviar por WhatsApp	Hantar melalui WhatsApp
+Enviar diagnóstico	Hantar diagnostik
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Imbas kod dengan kamera telefon anda: WhatsApp dibuka dengan diagnostik yang sudah ditulis.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	Bateri kereta pada {} V. Hidupkan enjin atau matikan skrin. Jika kerap berlaku, minta bateri diperiksa.
+Batería baja	Bateri lemah
+Afuera hay {} °C: puede haber hielo en la vía	Suhu luar {} °C: jalan mungkin berais
+Escribe una reseña	Tulis ulasan
+¿Contento con la instalación? Cuéntalo en Google	Puas hati dengan pemasangan? Ceritakan di Google
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Lihat apa yang berfungsi pada skrin ini dan hantar kepada CarLinkr melalui WhatsApp
+Ideas que combinan con tu pantalla	Idea yang sesuai dengan skrin anda
+CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS mengira kilometer yang anda pandu

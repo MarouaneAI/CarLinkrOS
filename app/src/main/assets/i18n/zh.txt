@@ -2453,3 +2453,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	视频
 Vencida	已过期
 Vence el {}	到期日：{}
+Basado en StradaOS	基于 StradaOS
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	CarLinkrOS 基于 StradaOS，后者是采用 GPL-3.0 许可证的自由软件。
+Bienvenida tras el reposo	待机后显示欢迎画面
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	屏幕休眠超过 5 分钟（熄火）后唤醒时也会显示。如果它在你的屏幕上不合时宜地出现，请关闭
+Ayuda por WhatsApp	通过 WhatsApp 获取帮助
+Escanea el código con tu celular y escríbenos	用手机扫码给我们发消息
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	你好 CarLinkr，我有一个关于 CarLinkrOS 的问题。
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	用手机相机扫码：WhatsApp 会打开与 CarLinkr 的聊天。
+Teléfono	电话
+Escanea el código para llamar a CarLinkr.	扫码致电 CarLinkr。
+Correo	电子邮件
+Escanea el código para escribir un correo a CarLinkr.	扫码给 CarLinkr 发送邮件。
+Sitio web	网站
+Garantía	保修
+Fíjala el día de la instalación. Después ya no se puede cambiar	请在安装当天设置。之后无法更改
+Sin fijar	未设置
+Garantía de CarLinkr	CarLinkr 保修
+Instalado el {}	安装日期：{}
+Además de tus derechos legales	不影响你的法定权利
+Hasta el {}	有效期至 {}
+Venció el {}	已于 {} 到期
+Fijar la garantía	设置保修
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	将今天（{}）设为安装日期吗？CarLinkr 保修期为 2 年。之后无法更改。
+Fijar	设置
+Solo como recordatorio: cuenta la fecha real de instalación	仅供提醒：以实际安装日期为准
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	从今天（{}）开始 2 年的 CarLinkr 保修吗？
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	你也可以稍后在“设置 → 关于”中操作。设置后无法更改。
+Empezar hoy	从今天开始
+La APK vence pronto	你的车检（APK）即将到期
+La APK está vencida	你的车检（APK）已过期
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	你的车检（APK）将于 {} 到期。请及时预约检验。
+Tu APK venció el {}.	你的车检（APK）已于 {} 到期。
+Ya pasó la inspección	已完成车检
+Recordar más tarde	稍后提醒
+Lo rellena la RDW; lo puedes cambiar	由 RDW 填写，你可以修改
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	这块屏幕是什么时候安装的？2 年的 CarLinkr 保修从那天开始。
+Elegir la fecha	选择日期
+Fecha de instalación	安装日期
+Garantía de CarLinkr hasta el {}	CarLinkr 保修至 {}
+Después ya no se puede cambiar.	之后无法更改。
+Otra fecha	其他日期
+Elige la fecha de instalación. Después ya no se puede cambiar	选择安装日期。之后无法更改
+Placa	车牌
+Placa del vehículo	车辆车牌
+Placa (vacío si no la sabes)	车牌（不知道可留空）
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	使用荷兰车牌时，CarLinkrOS 会从 RDW 查询品牌、型号和车检（APK）日期。
+Países Bajos	荷兰
+Bélgica	比利时
+Sin placa	无车牌
+Datos de la RDW	RDW 数据
+Datos de la RDW actualizados	RDW 数据已更新
+Actualizado el {}	更新于 {}
+Se buscan solos en cuanto haya internet	有网络后会自动查询
+Sin internet: se buscan en cuanto haya conexión	无网络：连接后会自动查询
+La RDW no conoce esta placa	RDW 中没有此车牌
+No se pudo conectar con la RDW	无法连接 RDW
+Buscando en la RDW…	正在查询 RDW…
+Fecha de vencimiento de la APK	车检（APK）到期日
+Sin fecha	无日期
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	日期来自 RDW，有网络时会自动更新。
+Cambiar la fecha	更改日期
+Aviso un mes antes del vencimiento	到期前一个月提醒
+Escribe la fecha y te avisamos un mes antes	输入日期，我们会提前一个月提醒你
+Omitir	跳过
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	比利时车牌不会查询数据：车牌仅显示在车辆下方。
+Tamaño de los menús	菜单大小
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	适合小屏幕或更易阅读：放大设置、菜单和应用列表
+Aviso de batería baja	电瓶电量低提醒
+Avisa si la batería se queda por debajo de 11,8 V	汽车电瓶持续低于 11.8 V 时提醒
+Aviso de hielo	结冰提醒
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	车外温度为 3 °C 或更低时提醒；需要 CAN 盒
+Neumáticos	轮胎
+Cambio de neumáticos	更换轮胎
+Un aviso en octubre para los de invierno y en abril para los de verano	十月提醒更换冬季轮胎，四月提醒更换夏季轮胎
+Continuar con la última app	继续使用上次的应用
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	汽车启动时重新打开你之前使用的应用，例如音乐或导航
+No se usa: elegiste una app para abrir al encender	未使用：你已选择启动时打开的应用
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	这是另一辆车吗？请选择“其他车辆：仅设置”：车牌、里程、保养、保修、名称和照片不会被复制。
+Otro carro: solo ajustes	其他车辆：仅设置
+Novedades de esta versión	此版本的新内容
+Mensaje de CarLinkr	来自 CarLinkr 的消息
+Hora de los neumáticos de invierno	该换冬季轮胎了
+Hora de los neumáticos de verano	该换夏季轮胎了
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	低于 7 °C 时冬季轮胎抓地力更好。你换了吗？
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	高于 7 °C 时夏季轮胎抓地力更好，磨损更少。你换了吗？
+¿Contento con tu pantalla?	对你的屏幕满意吗？
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	在 Google 上留下评价对我们帮助很大。用手机扫码，只需一分钟。
+Cámara de reversa	倒车摄像头
+Cámara de tablero (dashcam)	行车记录仪
+Sensores de parqueo	泊车传感器
+Radio digital (DAB+)	数字广播（DAB+）
+Cargador inalámbrico para el celular	手机无线充电器
+Adaptador OBD-II (datos del motor)	OBD-II 适配器（发动机数据）
+Ves en la pantalla lo que hay detrás apenas pones la reversa	挂入倒挡后，屏幕上立即显示车后情况
+Graba el camino: útil si hay un accidente	记录行车过程：发生事故时很有用
+Avisa con sonido cuando te acercas a algo	靠近物体时发出提示音
+Más emisoras y mejor sonido que en FM	比 FM 电台更多、音质更清晰
+Carga sin cables mientras usas CarPlay o Android Auto	使用 CarPlay 或 Android Auto 时无需线缆即可充电
+Temperatura, códigos de falla y más, en CarLinkrOS	在 CarLinkrOS 中查看发动机温度、故障码等
+Accesorios para tu carro	适合你汽车的配件
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	扫码咨询 CarLinkr 是否适合你的车以及价格。
+Hola CarLinkr, quiero saber más sobre:	你好 CarLinkr，我想进一步了解：
+Plataforma	平台
+GPS	GPS
+con señal	有信号
+sin señal todavía	暂无信号
+Internet	互联网
+sin conexión	无连接
+Adaptador OBD-II	OBD-II 适配器
+no configurado	未设置
+Caja CAN	CAN 盒
+no disponible en esta pantalla	此屏幕不支持
+Pantalla de inicio predeterminada	默认主屏幕
+hay fallos guardados	有已保存的错误
+Enviar por WhatsApp	通过 WhatsApp 发送
+Enviar diagnóstico	发送诊断信息
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	用手机相机扫码：WhatsApp 会打开并已填好诊断信息。
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	汽车电瓶电压为 {} V。请启动发动机或关闭屏幕。如果经常发生，请检查电瓶。
+Batería baja	电瓶电量低
+Afuera hay {} °C: puede haber hielo en la vía	车外温度为 {} °C：路面可能结冰
+Escribe una reseña	写评价
+¿Contento con la instalación? Cuéntalo en Google	对安装满意吗？在 Google 上告诉大家
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	查看此屏幕上哪些功能可用，并通过 WhatsApp 发送给 CarLinkr
+Ideas que combinan con tu pantalla	与你的屏幕相配的好点子
+CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS 会统计你行驶的公里数

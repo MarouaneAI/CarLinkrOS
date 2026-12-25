@@ -2438,3 +2438,128 @@ Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocid
 Video	Videó
 Vencida	Lejárt
 Vence el {}	Lejár: {}
+Basado en StradaOS	A StradaOS alapján készült
+CarLinkrOS está basado en StradaOS, software libre bajo la licencia GPL-3.0.	A CarLinkrOS a StradaOS-re épül, amely GPL-3.0 licencű szabad szoftver.
+Bienvenida tras el reposo	Üdvözlés készenlét után
+También cuando la pantalla despierta tras más de 5 minutos dormida (contacto apagado). Apágalo si en tu pantalla sale en momentos raros	Akkor is, ha a képernyő több mint 5 perc alvás után ébred fel (gyújtás ki). Kapcsold ki, ha a képernyődön furcsa pillanatokban jelenik meg
+Ayuda por WhatsApp	Segítség WhatsAppon
+Escanea el código con tu celular y escríbenos	Olvasd be a kódot a telefonoddal, és írj nekünk
+Hola CarLinkr, tengo una pregunta sobre mi CarLinkrOS.	Szia CarLinkr, kérdésem van a CarLinkrOS-ről.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con un chat con CarLinkr.	Olvasd be a kódot a telefonod kamerájával: a WhatsApp csevegést nyit a CarLinkrrel.
+Teléfono	Telefon
+Escanea el código para llamar a CarLinkr.	Olvasd be a kódot a CarLinkr felhívásához.
+Correo	E-mail
+Escanea el código para escribir un correo a CarLinkr.	Olvasd be a kódot, hogy e-mailt írj a CarLinkrnek.
+Sitio web	Weboldal
+Garantía	Garancia
+Fíjala el día de la instalación. Después ya no se puede cambiar	A beszerelés napján állítsd be. Utána már nem módosítható
+Sin fijar	Nincs beállítva
+Garantía de CarLinkr	CarLinkr-garancia
+Instalado el {}	Beszerelve: {}
+Además de tus derechos legales	A törvényes jogaidon felül
+Hasta el {}	Eddig: {}
+Venció el {}	Lejárt: {}
+Fijar la garantía	Garancia beállítása
+¿Fijar hoy, {}, como fecha de instalación? La garantía de CarLinkr dura 2 años. Después ya no se puede cambiar.	A mai nap ({}) legyen a beszerelés dátuma? A CarLinkr-garancia 2 évig tart. Utána már nem módosítható.
+Fijar	Beállítás
+Solo como recordatorio: cuenta la fecha real de instalación	Csak emlékeztető: a tényleges beszerelési dátum számít
+¿Empezar hoy, {}, la garantía de CarLinkr de 2 años?	Induljon ma ({}) a 2 éves CarLinkr-garancia?
+También lo puedes hacer después en Ajustes → Acerca de. Una vez fijada, ya no se puede cambiar.	Később is megteheted itt: Beállítások → Névjegy. A beállítás után már nem módosítható.
+Empezar hoy	Indítás ma
+La APK vence pronto	A műszaki vizsga (APK) hamarosan lejár
+La APK está vencida	A műszaki vizsga (APK) lejárt
+Tu APK vence el {}. Pide a tiempo una cita para la inspección.	A műszaki vizsga (APK) lejár: {}. Foglalj időben időpontot a vizsgára.
+Tu APK venció el {}.	A műszaki vizsga (APK) lejárt: {}.
+Ya pasó la inspección	A vizsga megvolt
+Recordar más tarde	Emlékeztess később
+Lo rellena la RDW; lo puedes cambiar	Az RDW töltötte ki; módosíthatod
+¿Cuándo se instaló esta pantalla? La garantía de CarLinkr de 2 años empieza ese día.	Mikor szerelték be ezt a képernyőt? A 2 éves CarLinkr-garancia azon a napon kezdődik.
+Elegir la fecha	Dátum kiválasztása
+Fecha de instalación	Beszerelés dátuma
+Garantía de CarLinkr hasta el {}	CarLinkr-garancia eddig: {}
+Después ya no se puede cambiar.	Utána már nem módosítható.
+Otra fecha	Másik dátum
+Elige la fecha de instalación. Después ya no se puede cambiar	Válaszd ki a beszerelés dátumát. Utána már nem módosítható
+Placa	Rendszám
+Placa del vehículo	A jármű rendszáma
+Placa (vacío si no la sabes)	Rendszám (hagyd üresen, ha nem tudod)
+Con una placa neerlandesa, CarLinkrOS busca la marca, el modelo y la APK en la RDW.	Holland rendszám esetén a CarLinkrOS lekéri a márkát, a típust és a műszaki vizsga (APK) dátumát az RDW-től.
+Países Bajos	Hollandia
+Bélgica	Belgium
+Sin placa	Nincs rendszám
+Datos de la RDW	RDW-adatok
+Datos de la RDW actualizados	RDW-adatok frissítve
+Actualizado el {}	Frissítve: {}
+Se buscan solos en cuanto haya internet	Automatikusan lekérjük, amint van internet
+Sin internet: se buscan en cuanto haya conexión	Nincs internet: lekérjük, amint lesz kapcsolat
+La RDW no conoce esta placa	Az RDW nem ismeri ezt a rendszámot
+No se pudo conectar con la RDW	Nem sikerült csatlakozni az RDW-hez
+Buscando en la RDW…	Keresés az RDW-nél…
+Fecha de vencimiento de la APK	A műszaki vizsga (APK) lejárata
+Sin fecha	Nincs dátum
+La fecha viene de la RDW y se actualiza sola cuando hay internet.	A dátum az RDW-től származik, és magától frissül, ha van internet.
+Cambiar la fecha	Dátum módosítása
+Aviso un mes antes del vencimiento	Értesítés egy hónappal a lejárat előtt
+Escribe la fecha y te avisamos un mes antes	Add meg a dátumot, és egy hónappal előtte szólunk
+Omitir	Kihagyás
+Con una placa belga no se buscan datos: la placa solo se muestra debajo del vehículo.	Belga rendszámhoz nem kérünk le adatokat: a rendszám csak a jármű alatt jelenik meg.
+Tamaño de los menús	Menük mérete
+Para pantallas pequeñas o para leer mejor: agranda los ajustes, los menús y la lista de apps	Kis képernyőkhöz vagy a jobb olvashatóságért: nagyobb beállítások, menük és alkalmazáslista
+Aviso de batería baja	Alacsony akkufeszültség jelzése
+Avisa si la batería se queda por debajo de 11,8 V	Szól, ha az autó akkumulátora 11,8 V alatt marad
+Aviso de hielo	Jegesedés jelzése
+Avisa cuando afuera hay 3 °C o menos; necesita la caja CAN	Szól, ha kint 3 °C vagy hidegebb van; CAN-modul szükséges hozzá
+Neumáticos	Gumiabroncsok
+Cambio de neumáticos	Gumicsere
+Un aviso en octubre para los de invierno y en abril para los de verano	Emlékeztető októberben a téli, áprilisban a nyári gumikra
+Continuar con la última app	Folytatás az utolsó alkalmazással
+Al encender el carro vuelve a abrir la app que tenías a la vista, por ejemplo la música o la navegación	Az autó indításakor újra megnyitja a legutóbb látott alkalmazást, például a zenét vagy a navigációt
+No se usa: elegiste una app para abrir al encender	Nincs használatban: indításkor megnyíló alkalmazást választottál
+¿Es otro carro? Elige «Otro carro: solo ajustes»: la placa, el kilometraje, los mantenimientos, la garantía, los nombres y la foto no se copian.	Ez egy másik autó? Válaszd a „Másik autó: csak beállítások” lehetőséget: a rendszám, a kilométeróra, a karbantartások, a garancia, a nevek és a fotó nem másolódnak át.
+Otro carro: solo ajustes	Másik autó: csak beállítások
+Novedades de esta versión	Újdonságok ebben a verzióban
+Mensaje de CarLinkr	Üzenet a CarLinkrtől
+Hora de los neumáticos de invierno	Itt a téli gumik ideje
+Hora de los neumáticos de verano	Itt a nyári gumik ideje
+Por debajo de 7 °C los neumáticos de invierno agarran mejor. ¿Ya los cambiaste?	7 °C alatt a téli gumik jobban tapadnak. Lecserélted már őket?
+Por encima de 7 °C los neumáticos de verano agarran mejor y se gastan menos. ¿Ya los cambiaste?	7 °C felett a nyári gumik jobban tapadnak és kevésbé kopnak. Lecserélted már őket?
+¿Contento con tu pantalla?	Elégedett vagy a képernyőddel?
+Nos ayudas mucho con una reseña en Google. Escanea el código con tu celular; toma un minuto.	Sokat segítesz egy Google-értékeléssel. Olvasd be a kódot a telefonoddal; csak egy perc.
+Cámara de reversa	Tolatókamera
+Cámara de tablero (dashcam)	Fedélzeti kamera
+Sensores de parqueo	Parkolóradar
+Radio digital (DAB+)	Digitális rádió (DAB+)
+Cargador inalámbrico para el celular	Vezeték nélküli telefontöltő
+Adaptador OBD-II (datos del motor)	OBD-II-adapter (motoradatok)
+Ves en la pantalla lo que hay detrás apenas pones la reversa	Amint hátramenetbe kapcsolsz, a képernyőn látod, mi van mögötted
+Graba el camino: útil si hay un accidente	Felveszi az utat: hasznos baleset esetén
+Avisa con sonido cuando te acercas a algo	Hangjelzést ad, ha közel kerülsz valamihez
+Más emisoras y mejor sonido que en FM	Több adó és tisztább hang, mint FM-en
+Carga sin cables mientras usas CarPlay o Android Auto	Kábel nélkül tölt, miközben a CarPlayt vagy az Android Autót használod
+Temperatura, códigos de falla y más, en CarLinkrOS	Motorhőmérséklet, hibakódok és egyebek a CarLinkrOS-ben
+Accesorios para tu carro	Kiegészítők az autódhoz
+Escanea el código y pregúntale a CarLinkr si sirve en tu carro y cuánto cuesta.	Olvasd be a kódot, és kérdezd meg a CarLinkrt, hogy illik-e az autódhoz és mennyibe kerül.
+Hola CarLinkr, quiero saber más sobre:	Szia CarLinkr, többet szeretnék tudni erről:
+Plataforma	Platform
+GPS	GPS
+con señal	van jel
+sin señal todavía	még nincs jel
+Internet	Internet
+sin conexión	nincs kapcsolat
+Adaptador OBD-II	OBD-II-adapter
+no configurado	nincs beállítva
+Caja CAN	CAN-modul
+no disponible en esta pantalla	ezen a képernyőn nem érhető el
+Pantalla de inicio predeterminada	Alapértelmezett kezdőképernyő
+hay fallos guardados	vannak mentett hibák
+Enviar por WhatsApp	Küldés WhatsAppon
+Enviar diagnóstico	Diagnosztika küldése
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.	Olvasd be a kódot a telefonod kamerájával: a WhatsApp a már megírt diagnosztikával nyílik meg.
+La batería está en {} V. Arranca el motor o apaga la pantalla. Si pasa seguido, haz revisar la batería.	Az akkumulátor feszültsége {} V. Indítsd be a motort, vagy kapcsold ki a képernyőt. Ha gyakran előfordul, ellenőriztesd az akkumulátort.
+Batería baja	Alacsony akkufeszültség
+Afuera hay {} °C: puede haber hielo en la vía	Kint {} °C van: jeges lehet az út
+Escribe una reseña	Értékelés írása
+¿Contento con la instalación? Cuéntalo en Google	Elégedett vagy a beszereléssel? Írd meg a Google-ön
+Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Nézd meg, mi működik ezen a képernyőn, és küldd el a CarLinkrnek WhatsAppon
+Ideas que combinan con tu pantalla	Ötletek, amelyek illenek a képernyődhöz
+CarLinkrOS cuenta los kilómetros que recorres	A CarLinkrOS számolja a megtett kilométereket
