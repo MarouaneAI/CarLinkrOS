@@ -2450,3 +2450,4 @@ Con {} el reproductor va debajo del velocímetro	Dengan {} pemain berada di bawa
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Kereta yang dipaparkan selagi anda belum meletakkan foto kenderaan anda (butang «Foto anda» pada kad).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Mengembalikan saiz dan sudut kiri bawahnya. Di atas peta ia boleh diseret dan dibesarkan atau dikecilkan dengan pemegangnya
 Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Seperti radio asal kereta anda: peta di kiri, panel kelajuan, muzik, kenderaan dan penyelenggaraan di kanan, serta bar selebar skrin di bawah dengan warna anda.
+Video	Video

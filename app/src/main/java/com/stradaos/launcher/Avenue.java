@@ -313,6 +313,19 @@ final class Avenue {
 
     private static final float A0 = 135, SW = 270;
     private static final RectF RF = new RectF();
+    // la aguja se dibuja muchas veces por segundo: el fondo y la letra se guardan en vez de crearse en cada cuadro
+    private static final Typeface THIN = Typeface.create("sans-serif-light", Typeface.NORMAL);
+    private static LinearGradient face;
+    private static float faceCy, faceR;
+    private static boolean faceLight;
+
+    private static LinearGradient face(float cy, float ri, boolean light) {
+        if (face == null || faceCy != cy || faceR != ri || faceLight != light) {
+            face = new LinearGradient(0, cy - ri, 0, cy + ri, light ? new int[]{0xFFFFFFFF, 0xFFE4E7EA} : new int[]{0xFF2A2F36, 0xFF0C0E12}, null, Shader.TileMode.CLAMP);
+            faceCy = cy; faceR = ri; faceLight = light;
+        }
+        return face;
+    }
 
     /**
      * Snelheidsring van streepjes. mode 1 = met wijzer en schaalcijfers, 2 = groot getal in het midden.
@@ -334,7 +347,7 @@ final class Avenue {
         float ri = r * 0.79f;
         p.setStyle(Paint.Style.FILL);
         p.setColor(0xFFFFFFFF);
-        p.setShader(new LinearGradient(0, cy - ri, 0, cy + ri, light ? new int[]{0xFFFFFFFF, 0xFFE4E7EA} : new int[]{0xFF2A2F36, 0xFF0C0E12}, null, Shader.TileMode.CLAMP));
+        p.setShader(face(cy, ri, light));
         c.drawCircle(cx, cy, ri, p);
         p.setShader(null);
         p.setStyle(Paint.Style.STROKE);
@@ -374,7 +387,7 @@ final class Avenue {
             p.setStyle(Paint.Style.FILL);
         }
         boolean small = mode == 1;
-        p.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        p.setTypeface(THIN);
         p.setTextSize(r * (small ? 0.42f : 0.66f));
         p.setColor(text);
         c.drawText(num, cx, cy + r * (small ? 0.12f : 0.19f), p);

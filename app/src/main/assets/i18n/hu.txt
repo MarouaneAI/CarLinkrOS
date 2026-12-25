@@ -2435,3 +2435,4 @@ Con {} el reproductor va debajo del velocímetro	A(z) {} témában a lejátszó 
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Az autó, amely addig látszik, amíg nem adod meg a járműved fotóját (a kártya «Saját fotó» gombja).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Visszaállítja a méretét és a bal alsó sarokba teszi. A térképen húzható, és a fogantyújával nagyítható vagy kicsinyíthető
 Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Mint az autód gyári rádiója: balra a térkép, jobbra egy panel sebességgel, zenével, járművel és karbantartással, alul pedig teljes szélességű sáv a te színedben.
+Video	Videó

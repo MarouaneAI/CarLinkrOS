@@ -913,6 +913,18 @@ public class LiveMapView extends View {
         return e.getClass().getSimpleName();
     }
 
+    /**
+     * CarLinkrOS: true si pasar de lo que se ve a esta lectura no movería ni medio píxel ni un tercio de grado. Con el
+     * carro quieto la flecha va directo a su sitio y el mapa no se vuelve a dibujar 30 veces por segundo para nada.
+     */
+    private boolean still(double la, double lo) {
+        double px = 512 * Math.pow(2, Math.max(zoom, zv)) / 360;   // píxeles por grado, con teselas grandes
+        double cos = Math.max(0.05, Math.cos(Math.toRadians(la)));
+        if (Math.abs(lo - dLon) * px > 0.5 || Math.abs(la - dLat) / cos * px > 0.5) return false;
+        if (Float.isNaN(tBr) || Float.isNaN(dBr)) return true;
+        return Math.abs(((tBr - dBr) % 360 + 540) % 360 - 180) < 0.33f;
+    }
+
     public void setPosition(double la, double lo, float br, float speedKmh) {
         long now = SystemClock.uptimeMillis();
         step(now);
@@ -921,7 +933,7 @@ public class LiveMapView extends View {
         tLat = la;
         tLon = lo;
         if (!Float.isNaN(br)) tBr = br;
-        if (snap) {
+        if (snap || still(la, lo)) {
             dLat = aLat = la; dLon = aLon = lo; dBr = aBr = tBr;
             aDur = 1;
         } else {

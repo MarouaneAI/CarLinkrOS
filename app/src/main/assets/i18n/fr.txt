@@ -2450,3 +2450,4 @@ Con {} el reproductor va debajo del velocímetro	Avec {} le lecteur se trouve so
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	La voiture affichée tant que tu n'as pas mis la photo de ton véhicule (bouton « Ta photo » de la carte).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Le remet à sa taille et dans le coin inférieur gauche. Sur la carte, tu peux le déplacer et l'agrandir ou le réduire avec sa poignée
 Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Comme l'autoradio d'origine de ta voiture : la carte à gauche, un panneau vitesse, musique, véhicule et entretien à droite, et une barre pleine largeur en bas à ta couleur.
+Video	Vidéo

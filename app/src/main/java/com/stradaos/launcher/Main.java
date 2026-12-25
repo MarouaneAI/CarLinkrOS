@@ -3495,6 +3495,7 @@ public class Main extends Activity {
             applyCenterOverlays();
             ckOnPage(p);
             arOnPage(p);
+            avOnPage(p);
         }});
         centerPager.setPage(prefs.getInt("center_page", 0));
     }
@@ -10308,7 +10309,13 @@ public class Main extends Activity {
     private float avPX, avPY, avPW, avPH, avMaintW, avMaintH, avConnY;
     private int avPage;
 
-    private void avClear() { avPager = null; avMaintBox = null; avTitleTv = null; }
+    private TextView avMapTitleTv;
+    private void avClear() { avPager = null; avMaintBox = null; avTitleTv = null; avMapTitleTv = null; }
+
+    /** El título del mosaico grande sigue a la página: mapa o video. */
+    private void avOnPage(int p) {
+        if (avMapTitleTv != null) avMapTitleTv.setText(I18n.t(p == 1 ? "Video" : "Navegación"));
+    }
 
     private int avConns() {
         String cm = prefs.getString("conn_buttons", "both");
@@ -10386,8 +10393,9 @@ public class Main extends Activity {
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
         trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
         buildAvenueTop();
-        avTile(mapX, mapY - AV_HEAD, mapW, AV_HEAD + mapH + Avenue.GLOW, "Navegación", 40);
+        avMapTitleTv = avTile(mapX, mapY - AV_HEAD, mapW, AV_HEAD + mapH + Avenue.GLOW, "Navegación", 40);
         buildAaCard();
+        avOnPage(centerPager != null ? centerPager.page() : 0);
         avBadge(mapX, mapY - AV_HEAD, "navigation");
         buildAvenueConn();
         buildAvenuePanel();

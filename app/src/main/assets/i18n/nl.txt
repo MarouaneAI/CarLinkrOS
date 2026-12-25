@@ -2540,3 +2540,4 @@ Mira qué funciona en esta pantalla y envíaselo a CarLinkr por WhatsApp	Bekijk 
 Ideas que combinan con tu pantalla	Ideeën die goed bij je scherm passen
 CarLinkrOS cuenta los kilómetros que recorres	CarLinkrOS telt de kilometers die je rijdt
 Como la radio de fábrica de tu carro: mapa a la izquierda, un panel con velocidad, música, vehículo y mantenimientos a la derecha, y una barra completa abajo con tu color.	Zoals de fabrieksradio van je auto: links de kaart, rechts een paneel met snelheid, muziek, voertuig en onderhoud, en onderaan een balk over de hele breedte in jouw kleur.
+Video	Video
