@@ -2685,3 +2685,7 @@ Esta foto no se puede abrir. Elige otra.	This photo can't be opened. Choose anot
 El código ya no sirve. Abre uno nuevo en la pantalla.	The code no longer works. Open a new one on the screen.
 Enviando…	Sending…
 Listo. Sigue en la pantalla del carro.	Done. Continue on the screen in the car.
+cargando	loading
+estado {}	state {}
+canción nueva	new song
+Android Auto (corregido)	Android Auto (corrected)

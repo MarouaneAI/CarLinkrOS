@@ -2644,3 +2644,7 @@ Esta foto no se puede abrir. Elige otra.	Deze foto kan niet worden geopend. Kies
 El código ya no sirve. Abre uno nuevo en la pantalla.	De code werkt niet meer. Open een nieuwe op het scherm.
 Enviando…	Versturen…
 Listo. Sigue en la pantalla del carro.	Klaar. Ga verder op het scherm in de auto.
+cargando	laden
+estado {}	status {}
+canción nueva	nieuw nummer
+Android Auto (corregido)	Android Auto (gecorrigeerd)

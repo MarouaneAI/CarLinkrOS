@@ -2681,3 +2681,7 @@ Esta foto no se puede abrir. Elige otra.	无法打开这张照片，请选择另
 El código ya no sirve. Abre uno nuevo en la pantalla.	二维码已失效，请在屏幕上打开新的二维码。
 Enviando…	正在发送…
 Listo. Sigue en la pantalla del carro.	完成。请在车机屏幕上继续。
+cargando	加载中
+estado {}	状态 {}
+canción nueva	新歌曲
+Android Auto (corregido)	Android Auto（已校正）

@@ -2660,3 +2660,7 @@ Esta foto no se puede abrir. Elige otra.	Nie można otworzyć tego zdjęcia. Wyb
 El código ya no sirve. Abre uno nuevo en la pantalla.	Kod już nie działa. Otwórz nowy na ekranie.
 Enviando…	Wysyłanie…
 Listo. Sigue en la pantalla del carro.	Gotowe. Kontynuuj na ekranie w samochodzie.
+cargando	ładowanie
+estado {}	stan {}
+canción nueva	nowy utwór
+Android Auto (corregido)	Android Auto (skorygowano)

@@ -2681,3 +2681,7 @@ Esta foto no se puede abrir. Elige otra.	Foto ini tidak dapat dibuka. Pilih yang
 El código ya no sirve. Abre uno nuevo en la pantalla.	Kod ini tidak lagi berfungsi. Buka yang baharu pada skrin.
 Enviando…	Menghantar…
 Listo. Sigue en la pantalla del carro.	Selesai. Teruskan pada skrin kereta.
+cargando	memuatkan
+estado {}	status {}
+canción nueva	lagu baharu
+Android Auto (corregido)	Android Auto (dibetulkan)

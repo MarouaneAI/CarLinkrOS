@@ -2681,3 +2681,7 @@ Esta foto no se puede abrir. Elige otra.	Impossibile aprire questa foto. Sceglin
 El código ya no sirve. Abre uno nuevo en la pantalla.	Il codice non è più valido. Aprine uno nuovo sullo schermo.
 Enviando…	Invio…
 Listo. Sigue en la pantalla del carro.	Fatto. Continua sullo schermo dell'auto.
+cargando	caricamento
+estado {}	stato {}
+canción nueva	nuovo brano
+Android Auto (corregido)	Android Auto (corretto)

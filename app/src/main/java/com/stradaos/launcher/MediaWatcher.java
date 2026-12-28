@@ -198,7 +198,7 @@ public class MediaWatcher {
                     if (t != null || a != null) song = "«" + Main.nn(t) + "» — " + Main.nn(a);
                 }
             } catch (Throwable ignored) { }
-            sb.append("\n  ").append(cur ? "* " : "· ").append(m.getPackageName()).append(": ").append(st).append(", ").append(song);
+            sb.append("\n  ").append(cur ? "* " : "· ").append(m.getPackageName()).append(": ").append(I18n.t(st)).append(", ").append(I18n.t(song));
         }
         if (zlEmpty(w.current)) sb.append("\n  Z-Link sin canción: ").append(w.zlShown ? "se muestra «" + ZLINK_SRC + "»"
             : "esperando sonido (música activa: " + (w.musicOn() ? "sí" : "no") + ")");

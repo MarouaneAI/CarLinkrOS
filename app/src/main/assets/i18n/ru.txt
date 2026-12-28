@@ -2682,3 +2682,7 @@ Esta foto no se puede abrir. Elige otra.	Не удаётся открыть эт
 El código ya no sirve. Abre uno nuevo en la pantalla.	Код больше не действует. Откройте новый на экране.
 Enviando…	Отправка…
 Listo. Sigue en la pantalla del carro.	Готово. Продолжите на экране в машине.
+cargando	загрузка
+estado {}	состояние {}
+canción nueva	новая песня
+Android Auto (corregido)	Android Auto (исправлено)

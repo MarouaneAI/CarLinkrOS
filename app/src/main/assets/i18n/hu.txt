@@ -2666,3 +2666,7 @@ Esta foto no se puede abrir. Elige otra.	Ez a fotó nem nyitható meg. Válassz 
 El código ya no sirve. Abre uno nuevo en la pantalla.	A kód már nem érvényes. Nyiss egy újat a kijelzőn.
 Enviando…	Küldés…
 Listo. Sigue en la pantalla del carro.	Kész. Folytasd az autó kijelzőjén.
+cargando	betöltés
+estado {}	állapot: {}
+canción nueva	új szám
+Android Auto (corregido)	Android Auto (javítva)

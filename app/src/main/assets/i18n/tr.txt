@@ -2683,3 +2683,7 @@ Esta foto no se puede abrir. Elige otra.	Bu fotoğraf açılamıyor. Başka biri
 El código ya no sirve. Abre uno nuevo en la pantalla.	Kod artık geçerli değil. Ekranda yeni bir tane aç.
 Enviando…	Gönderiliyor…
 Listo. Sigue en la pantalla del carro.	Tamam. Araçtaki ekrandan devam et.
+cargando	yükleniyor
+estado {}	durum {}
+canción nueva	yeni şarkı
+Android Auto (corregido)	Android Auto (düzeltildi)

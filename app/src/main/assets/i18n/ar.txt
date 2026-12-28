@@ -2681,3 +2681,7 @@ Esta foto no se puede abrir. Elige otra.	تعذر فتح هذه الصورة. ا
 El código ya no sirve. Abre uno nuevo en la pantalla.	لم يعد الرمز صالحًا. افتح رمزًا جديدًا على الشاشة.
 Enviando…	جارٍ الإرسال…
 Listo. Sigue en la pantalla del carro.	تم. تابع على شاشة السيارة.
+cargando	جارٍ التحميل
+estado {}	الحالة {}
+canción nueva	أغنية جديدة
+Android Auto (corregido)	Android Auto (مصحَّح)
