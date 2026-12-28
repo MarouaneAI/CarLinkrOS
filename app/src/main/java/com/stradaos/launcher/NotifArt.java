@@ -68,7 +68,7 @@ public class NotifArt extends AccessibilityService {
     private void bootOpen() {
         if (Canal.PLAY || android.os.Build.VERSION.SDK_INT < 29 || android.os.SystemClock.elapsedRealtime() > 180000) return;
         android.content.SharedPreferences p = getSharedPreferences("launcher", 0);
-        if (!p.getBoolean("boot_open", false) || p.getInt("boot_seen", -1) == Modern.bootCount(this)) return;
+        if (!p.getBoolean("boot_open", false) || p.getInt("boot_front", -1) == Modern.bootCount(this)) return;
         BootReceiver.open(this);
     }
 

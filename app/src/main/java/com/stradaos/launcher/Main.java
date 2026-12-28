@@ -547,7 +547,7 @@ public class Main extends Activity {
         OdoService.renew(this);   // CarLinkr
         if (SDK >= 29) {
             int bc = Modern.bootCount(this);
-            if (prefs.getInt("boot_seen", -1) != bc) prefs.edit().putInt("boot_seen", bc).apply();
+            if (prefs.getInt("boot_front", -1) != bc) prefs.edit().putInt("boot_front", bc).apply();
         }
         if (accessAsked != 0) { h.removeCallbacks(accessBack); h.postDelayed(accessBack, 900); }
         h.removeCallbacks(frontClear);
@@ -19713,6 +19713,7 @@ public class Main extends Activity {
             if (i == null || !Intent.ACTION_MAIN.equals(i.getAction()) || i.getComponent() == null) return;
             String p = i.getComponent().getPackageName();
             if (p.equals(getPackageName())) return;
+            BootReceiver.appOpened = true;
             boolean ok = !(p.contains("settings") || p.contains("packageinstaller") || p.contains("dialer") || p.contains("documentsui")
                 || p.contains("filemanager") || p.contains("camera") || p.contains("gallery") || p.equals("com.android.vending"));
             if (ok && SDK >= 26) {
