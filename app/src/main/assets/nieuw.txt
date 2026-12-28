@@ -1,23 +1,19 @@
 [](#lang-nl)
-# CarLinkrOS 1.3.0
+# CarLinkrOS 1.4.0
 
-- **Kilometerteller:** telt altijd door, ook als CarPlay of een andere app open staat.
-- **Verdergaan waar je was:** na het starten opent je laatste app weer vanzelf.
-- **Thema's:** nieuwe namen, en je kenteken staat nu ook in Orbit.
-- **Grootte van de menu's:** kies zelf hoe groot de instellingen en menu's zijn.
-- **Dag en nacht:** schakelt om bij zonsopkomst en zonsondergang, ook zonder internet.
-- **Waarschuwingen:** lage accuspanning en gladheid (als je scherm die gegevens doorgeeft) en een herinnering om banden te wisselen.
-- **Hulp van CarLinkr:** diagnose via WhatsApp, tips voor accessoires en berichten van CarLinkr.
-- **Instellingen kopiëren:** zet je instellingen via USB over naar een andere auto, zonder kenteken en kilometerstand.
+- **Nieuw thema Avenue:** in de stijl van een ingebouwde autoradio, met je eigen accentkleur.
+- **Openen bij het starten:** kan nu ook op schermen die «Weergeven over andere apps» weigeren. Zet daarvoor CarLinkrOS aan bij Toegankelijkheid.
+- **Installatiecontrole:** laat in één lijst zien wat er nog ingesteld moet worden. Te vinden bij Instellingen, Systeem.
+- **Nummer en hoes:** duidelijke uitleg als je scherm de toestemming voor muziek blokkeert.
+- **Updates:** gaan vanzelf verder nadat je toestemming hebt gegeven om apps te installeren.
+- **Vertalingen:** de teksten van CarLinkr staan nu in alle talen van de app.
 
 [](#lang-en)
-# CarLinkrOS 1.3.0
+# CarLinkrOS 1.4.0
 
-- **Odometer:** always keeps counting, also while CarPlay or another app is open.
-- **Pick up where you left off:** your last app reopens after starting the car.
-- **Themes:** new names, and your licence plate now also shows in Orbit.
-- **Menu size:** choose how large the settings and menus are.
-- **Day and night:** switches at sunrise and sunset, also without internet.
-- **Warnings:** low battery and ice (if your screen provides the data) and a tyre change reminder.
-- **Help from CarLinkr:** diagnostics via WhatsApp, accessory tips and messages from CarLinkr.
-- **Copy settings:** move your settings to another car via USB, without the plate and mileage.
+- **New Avenue theme:** styled like a built-in car radio, with your own accent colour.
+- **Open at start-up:** now also works on screens that refuse "Display over other apps". Turn on CarLinkrOS under Accessibility for this.
+- **Installation check:** shows in one list what still needs to be set up. Find it under Settings, System.
+- **Song and cover:** clear help when your screen blocks the permission for music.
+- **Updates:** continue by themselves after you allow installing apps.
+- **Translations:** the CarLinkr texts are now available in all app languages.
