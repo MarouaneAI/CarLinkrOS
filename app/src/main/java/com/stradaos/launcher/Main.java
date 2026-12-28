@@ -201,6 +201,8 @@ public class Main extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        Perf.begin();
+        createdAt = SystemClock.elapsedRealtime();
         super.onCreate(b);
         Guard.install(this);
         if (Canal.PLAY) Store.init(this);
@@ -526,6 +528,7 @@ public class Main extends Activity {
         try { bt.disconnect(); } catch (Throwable ignored) { }
         try { unregisterReceiver(btConnReceiver); } catch (Throwable ignored) { }
         try { unregisterReceiver(obdBtReceiver); } catch (Throwable ignored) { }
+        Perf.stop();
         h.removeCallbacks(btTicker);
         h.removeCallbacks(aaWait);
         try { if (mediaWatcher != null) mediaWatcher.stop(); } catch (Throwable ignored) { }
@@ -544,6 +547,7 @@ public class Main extends Activity {
         if (Trial.theme(this) != null) { h.removeCallbacks(trialTick); h.post(trialTick); }   // 2.51
         trialPollNow();   // 2.51: volvió del navegador o del celular con la prueba pedida
         resumed = true;
+        if (SystemClock.elapsedRealtime() - createdAt > 3000) { h.removeCallbacks(btTicker); h.post(btTicker); }   // CarLinkr: meteen weer bij
         OdoService.renew(this);   // CarLinkr
         if (SDK >= 29) {
             int bc = Modern.bootCount(this);
@@ -1711,7 +1715,7 @@ public class Main extends Activity {
                 if (bt.isConnected()) bt.poll(btAutoOn());
             }
             checkAaGone(false);
-            h.postDelayed(this, 2000);
+            h.postDelayed(this, resumed ? 2000 : 6000);   // CarLinkr: rustiger zolang een andere app in beeld is
         }
     };
 
@@ -1762,6 +1766,7 @@ public class Main extends Activity {
         build0(W, H);
         attachVehicle();
         attachPhone();
+        Perf.built(this, root);
         winSoon(160);
     }
 
@@ -3478,7 +3483,7 @@ public class Main extends Activity {
         }
         if (crT) {
             // el vidrio necesita el mapa aparte, sin lo que flota encima
-            crStage = new Cristal.Stage(this, s, SDK >= 31 && prefs.getBoolean("cr_live", true), Cristal.base(MAP_LIGHT));
+            crStage = new Cristal.Stage(this, s, SDK >= 31 && prefs.getBoolean("cr_live", !Modern.lowRam(this)), Cristal.base(MAP_LIGHT));
             card.addView(crStage, new FrameLayout.LayoutParams(-1, -1));
             card = crStage;
         }
@@ -18256,7 +18261,7 @@ public class Main extends Activity {
                     prefs.edit().putString("cr_side", i == 1 ? "right" : "left").putBoolean("cr_hidden", false).apply(); rebuild(); showSettings(settingsCat);
                 }});
             if (SDK >= 31) toggle(pn, "Vidrio en vivo", "El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta",
-                prefs.getBoolean("cr_live", true), new IntCb() { public void on(int i) {
+                prefs.getBoolean("cr_live", !Modern.lowRam(this)), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("cr_live", i == 1).apply(); rebuild(); showSettings(settingsCat);
                 }});
             return;
@@ -20318,6 +20323,9 @@ public class Main extends Activity {
         diagLine(b, prefs.contains("odo_base_km"), "Kilometraje", prefs.contains("odo_base_km") ? "≈ " + fmtOdo(odoKm()) : "no configurado");
         diagLine(b, isDefaultHome(), "Pantalla de inicio predeterminada", isDefaultHome() ? "Sí" : "No");
         diagLine(b, Guard.read(this) == null, "Registro de fallos", Guard.read(this) == null ? "Sin fallos" : "hay fallos guardados");
+        diagLine(b, Perf.startMs >= 0 && Perf.startMs < 4000, "Tiempo de arranque", Perf.startMs < 0 ? "midiendo…" : String.format(I18n.loc(), "%.1f s", Perf.startMs / 1000f));
+        diagLine(b, Perf.known() && Perf.lateTenths() < 100, "Fluidez", SDK < 24 ? "no disponible" : !Perf.known() ? "midiendo…"
+            : I18n.t("{} % de las imágenes llega tarde").replace("{}", String.format(I18n.loc(), "%.1f", Perf.lateTenths() / 10f)));
         TextView v = tv(b.toString().trim(), 15, TEXT, false);
         v.setSingleLine(false);
         v.setPadding((int) (20 * s), (int) (8 * s), (int) (20 * s), (int) (8 * s));
@@ -22417,6 +22425,7 @@ public class Main extends Activity {
     private PhonePanel ppanel;
     /** CarLinkrOS está a la vista (entre onResume y onPause). */
     private boolean resumed;
+    private long createdAt;
     /** 2.49: ¿CarLinkrOS está delante? (para FytMusicService). */
     static volatile boolean front;
     static boolean isFront() { return front; }
