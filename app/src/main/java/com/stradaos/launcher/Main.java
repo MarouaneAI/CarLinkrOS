@@ -3486,7 +3486,7 @@ public class Main extends Activity {
         }
         if (crT) {
             // el vidrio necesita el mapa aparte, sin lo que flota encima
-            crStage = new Cristal.Stage(this, s, SDK >= 31 && prefs.getBoolean("cr_live", !Modern.lowRam(this)), Cristal.base(MAP_LIGHT));
+            crStage = new Cristal.Stage(this, s, SDK >= 31 && prefs.getBoolean("cr_live", true), Cristal.base(MAP_LIGHT));
             card.addView(crStage, new FrameLayout.LayoutParams(-1, -1));
             card = crStage;
         }
@@ -18324,7 +18324,7 @@ public class Main extends Activity {
                     prefs.edit().putString("cr_side", i == 1 ? "right" : "left").putBoolean("cr_hidden", false).apply(); rebuild(); showSettings(settingsCat);
                 }});
             if (SDK >= 31) toggle(pn, "Vidrio en vivo", "El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta",
-                prefs.getBoolean("cr_live", !Modern.lowRam(this)), new IntCb() { public void on(int i) {
+                prefs.getBoolean("cr_live", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("cr_live", i == 1).apply(); rebuild(); showSettings(settingsCat);
                 }});
             return;
@@ -20620,7 +20620,13 @@ public class Main extends Activity {
             b.append(i > 0 ? ", " : "").append(hn[i]).append(v == 1 ? " ok" : v == 2 ? " nvt" : " niet getest");
         }
         b.append(".\nFouten: ").append(lastErrors(Guard.read(this)));
-        return b.length() > 1100 ? b.substring(0, 1100) : b.toString();
+        return fitQr(b.toString());
+    }
+
+    /** Zo kort dat de QR-code op een klein scherm nog te scannen is: in de link telt een spatie of accent voor drie tekens of meer. */
+    static String fitQr(String t) {
+        while (Uri.encode(t).length() > 1100) t = t.substring(0, t.length() - 10);
+        return t;
     }
 
     private long ramMb() {
@@ -20648,7 +20654,7 @@ public class Main extends Activity {
             String kind = "fout";
             if (e.contains("BLOQUEO")) kind = "vastloper";
             else {
-                java.util.regex.Matcher x = java.util.regex.Pattern.compile("(?m)^(?:[a-z][\\w]*\\.)+([A-Z][\\w$]*)").matcher(e);
+                java.util.regex.Matcher x = java.util.regex.Pattern.compile("\\b(?:[a-z]\\w*\\.)+([A-Z][\\w$]*(?:Exception|Error|Throwable))\\b").matcher(e);
                 if (x.find()) kind = x.group(1);
             }
             java.util.regex.Matcher f = java.util.regex.Pattern.compile("at com\\.stradaos\\.[\\w.$]*?([\\w$]+\\.[\\w$<>]+)\\([^:)]*:(\\d+)\\)").matcher(e);
@@ -20659,7 +20665,7 @@ public class Main extends Activity {
 
     private void informeTest(boolean largo) {
         String t = diagText();
-        if (largo) while (t.length() < 1100) t += " ,é";
+        if (largo) { while (t.length() < 1100) t += " ,é"; t = fitQr(t); }
         android.util.Log.i("Informe", t);
         waDialog("Enviar diagnóstico", REPORT_SUB, t);
     }

@@ -2,7 +2,6 @@
 # CarLinkrOS 1.5.0
 
 - **Foto vanaf je telefoon:** scan een QR-code en stuur de foto van je auto via wifi of je hotspot naar het scherm. Er komt geen internet aan te pas.
-- **Rustiger op eenvoudige schermen:** «Live glas» in het thema Clear staat daar nu standaard uit. Je eigen keuze blijft bewaard.
 - **Minder werk op de achtergrond:** de controle op Bluetooth en muziek draait rustiger als een andere app open is. De kilometerteller telt gewoon door.
 - **Draadloze CarPlay:** nettere spelerkaart als het scherm geen nummer doorgeeft.
 - **Diagnose:** toont nu ook de opstarttijd en vloeiendheid. Het rapport voor CarLinkr is uitgebreider; je leest en verstuurt het zelf, zonder kenteken, locatie of kilometerstand.
@@ -11,7 +10,6 @@
 # CarLinkrOS 1.5.0
 
 - **Photo from your phone:** scan a QR code and send the photo of your car to the screen over Wi-Fi or your hotspot. No internet involved.
-- **Calmer on basic screens:** "Live glass" in the Clear theme is now off by default there. Your own choice is kept.
 - **Less background work:** the Bluetooth and music check runs less often while another app is open. The odometer keeps counting.
 - **Wireless CarPlay:** a neater player card when the screen shares no song.
 - **Diagnosis:** now also shows start-up time and smoothness. The report for CarLinkr is more complete; you read and send it yourself, without licence plate, location or mileage.
