@@ -866,8 +866,6 @@ public class Main extends Activity {
                 else if ("aviso-superponer".equals(v)) askOverlay();
                 else if ("aviso-inicio".equals(v)) askGuardAccess();
                 else if (v.startsWith("poca-memoria:")) Modern.testLow = v.endsWith("1");
-                else if (v.startsWith("cl-mensaje:")) { prefs.edit().putString("cl_msg", v.substring(11)).remove("cl_msg_seen").apply(); attachClCard(); }
-                else if (v.startsWith("cl-velocidad:")) { lastKmh = Float.parseFloat(v.substring(13)); clCardSync(); }
                 else if ("aviso-restringido".equals(v)) restrictedHelp(ACC_GUARD);
                 // 2.38 (#79): lista de apps para exportar, y exportar todas a la memoria de la pantalla
                 else if ("exportar-bt".equals(v)) btExport0();
@@ -1768,7 +1766,6 @@ public class Main extends Activity {
         build0(W, H);
         attachVehicle();
         attachPhone();
-        attachClCard();
         Perf.built(this, root);
         winSoon(160);
     }
@@ -14778,7 +14775,6 @@ public class Main extends Activity {
 
     private void setGps(boolean ok, float kmh) {
         lastKmh = kmh;
-        clCardSync();
         lastOk = ok;
         if (!ok && speedTv != null) lastFix = 0;
         showSpeed();
@@ -19966,7 +19962,6 @@ public class Main extends Activity {
             public void onResult(final Updates.Release r, final String err) {
                 h.post(new Runnable() { public void run() {
                     updBusy = false;
-                    attachClCard();   // CarLinkr: er kan een nieuw bericht zijn opgehaald
                     if (settingsView != null && settingsCat == C_ABOUT) showSettings(C_ABOUT);
                     if (r != null) {
                         if (manual || !r.version.equals(prefs.getString("upd_skip", ""))) updateDialog(r);
@@ -20187,7 +20182,7 @@ public class Main extends Activity {
     /** Losse berichten van CarLinkr, hooguit één tegelijk en nooit tijdens het rijden. true = er staat er nu een open. */
     private boolean clPrompts() {
         if (!prefs.getBoolean("setup_done", false) || lastKmh > 5) return false;
-        return whatsNewOnce() || tyreAlert() || reviewOnce();
+        return whatsNewOnce() || clMessage() || tyreAlert() || reviewOnce();
     }
 
     /** Na een update één keer «Wat is er nieuw». Bij een nieuwe installatie niet: daar is alles nieuw. */
@@ -20232,63 +20227,12 @@ public class Main extends Activity {
         return "nl".equals(I18n.lang) || en.length() == 0 ? nl : en;
     }
 
-    private View clCard;
-
-    /**
-     * Klein kaartje met het bericht van CarLinkr onderaan het startscherm. Weg na het kruisje of na het openen, en dan
-     * komt hetzelfde bericht niet terug. Niet te zien tijdens het rijden en in de privacymodus.
-     */
-    private void attachClCard() {
-        if (clCard != null) { if (clCard.getParent() instanceof ViewGroup) ((ViewGroup) clCard.getParent()).removeView(clCard); clCard = null; }
-        if (root == null || root.getWidth() <= 0 || s <= 0 || !prefs.getBoolean("setup_done", false)) return;
-        final org.json.JSONObject o = clMsg();
-        if (o == null || o.optString("id").equals(prefs.getString("cl_msg_seen", ""))) return;
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.HORIZONTAL);
-        c.setGravity(Gravity.CENTER_VERTICAL);
-        GradientDrawable bg = round(CARD, 18);
-        bg.setStroke(Math.max(1, (int) (1.5f * s)), RED);
-        c.setBackgroundDrawable(bg);
-        LinearLayout tx = new LinearLayout(this);
-        tx.setOrientation(LinearLayout.VERTICAL);
-        tx.setPadding((int) (22 * s), (int) (12 * s), (int) (8 * s), (int) (12 * s));
-        tx.addView(tv("Mensaje de CarLinkr", 14, MUTED, false));
-        TextView m = new TextView(this);
-        m.setText(clMsgText(o));
-        m.setTextColor(TEXT);
-        m.setTextSize(TypedValue.COMPLEX_UNIT_PX, 19 * s * FONT);
-        m.setMaxLines(2);
-        m.setEllipsize(TextUtils.TruncateAt.END);
-        m.setPadding(0, (int) (4 * s), 0, 0);
-        tx.addView(m);
-        c.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView x = tv("✕", 22, SOFT, false);
-        x.setGravity(Gravity.CENTER);
-        x.setContentDescription(I18n.t("Cerrar"));
-        x.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { clCardDone(o); } });
-        c.addView(x, new LinearLayout.LayoutParams((int) (72 * s), (int) (72 * s)));
-        c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { clCardDone(o); showClMsg(o); } });
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Math.min((int) (600 * s), root.getWidth() - (int) (48 * s)), -2);
-        lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-        lp.bottomMargin = (int) (150 * s);
-        int at = settingsView != null && settingsView.getParent() == root ? root.indexOfChild(settingsView) : -1;
-        if (at < 0 && drawer != null && drawer.getParent() == root) at = root.indexOfChild(drawer);
-        if (at >= 0) root.addView(c, at, lp); else root.addView(c, lp);
-        clCard = c;
-        clCardSync();
-    }
-
-    private void clCardDone(org.json.JSONObject o) {
+    private boolean clMessage() {
+        org.json.JSONObject o = clMsg();
+        if (o == null || o.optString("id").equals(prefs.getString("cl_msg_seen", ""))) return false;
         prefs.edit().putString("cl_msg_seen", o.optString("id")).apply();
-        attachClCard();
-    }
-
-    /** Boven 5 km/h weg, pas terug als de auto (bijna) stilstaat. */
-    private void clCardSync() {
-        if (clCard == null) return;
-        boolean show = !Priv.on && (clCard.getVisibility() == View.VISIBLE ? lastKmh <= 5 : lastKmh < 2);
-        int v = show ? View.VISIBLE : View.GONE;
-        if (clCard.getVisibility() != v) clCard.setVisibility(v);
+        showClMsg(o);
+        return true;
     }
 
     private void showClMsg(org.json.JSONObject o) {
