@@ -2637,3 +2637,32 @@ Otra app es la pantalla de inicio	Másik alkalmazás a kezdőképernyő
 Actívalo si al encender aparece el menú de fábrica	Kapcsold be, ha bekapcsoláskor a gyári menü jelenik meg
 CarLinkrOS puede ver la música de otras apps	A CarLinkrOS látja a többi alkalmazás zenéjét
 Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Hiányzik az értesítési hozzáférés: nélküle nem látszik sem a szám, sem a borító
+Tiempo de arranque	Indulási idő
+Fluidez	Gördülékenység
+midiendo…	mérés folyamatban…
+{} % de las imágenes llega tarde	a képkockák {}%-a késik
+Toca para abrir Z-Link	Koppints a Z-Link megnyitásához
+sin datos de la canción	nincs adat a számról
+Z-Link sin canción: {}	Z-Link szám nélkül: {}
+se muestra «Z-Link»	a „Z-Link” látható
+esperando sonido (música activa: {})	várakozás hangra (aktív zene: {})
+(sin textos)	(nincs szöveg)
+imagen {}	kép {}
+Pantalla FYT (com.syu.bt): {}	FYT kijelző (com.syu.bt): {}
+no aplica	nem alkalmazható
+(sin archivo)	(nincs fájl)
+vacía	üres
+(aviso)	(értesítés)
+Carátula de internet: apagada	Borító az internetről: kikapcsolva
+Código QR	QR-kód
+Desde el celular (código QR)	Telefonról (QR-kód)
+Foto desde el celular	Fotó telefonról
+1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.	1. Csatlakoztasd a telefont és a kijelzőt ugyanahhoz a wifihálózathoz. A telefon hotspotja is megfelel.\n\n2. Olvasd be a kódot a telefon kamerájával, és válaszd ki a fotót.\n\nA kód egyetlen fotóhoz jó, és az ablak bezárásakor megszűnik működni.
+La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.	A kijelző nem csatlakozik wifihez. Kapcsold be a telefon hotspotját, csatlakoztasd hozzá a kijelzőt, és próbáld újra.\n\nVezeték nélküli CarPlay mellett ez általában nem működik: előbb bontsd a kapcsolatot.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.	Olvasd be a kódot a telefon kamerájával: megnyílik a WhatsApp a kész jelentéssel. Küldés előtt olvasd el. Nem tartalmazza a rendszámot, a helyzetedet és a kilométeróra állását.
+Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.	Oldalról készült fotó mutat a legjobban. A fotó közvetlenül az autó kijelzőjére kerül, nem az internetre.
+Enviar a la pantalla	Küldés a kijelzőre
+Esta foto no se puede abrir. Elige otra.	Ez a fotó nem nyitható meg. Válassz másikat.
+El código ya no sirve. Abre uno nuevo en la pantalla.	A kód már nem érvényes. Nyiss egy újat a kijelzőn.
+Enviando…	Küldés…
+Listo. Sigue en la pantalla del carro.	Kész. Folytasd az autó kijelzőjén.

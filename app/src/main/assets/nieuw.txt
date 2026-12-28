@@ -1,19 +1,17 @@
 [](#lang-nl)
-# CarLinkrOS 1.4.0
+# CarLinkrOS 1.5.0
 
-- **Nieuw thema Avenue:** in de stijl van een ingebouwde autoradio, met je eigen accentkleur.
-- **Openen bij het starten:** kan nu ook op schermen die «Weergeven over andere apps» weigeren. Zet daarvoor CarLinkrOS aan bij Toegankelijkheid.
-- **Installatiecontrole:** laat in één lijst zien wat er nog ingesteld moet worden. Te vinden bij Instellingen, Systeem.
-- **Nummer en hoes:** duidelijke uitleg als je scherm de toestemming voor muziek blokkeert.
-- **Updates:** gaan vanzelf verder nadat je toestemming hebt gegeven om apps te installeren.
-- **Vertalingen:** de teksten van CarLinkr staan nu in alle talen van de app.
+- **Foto vanaf je telefoon:** scan een QR-code en stuur de foto van je auto via wifi of je hotspot naar het scherm. Er komt geen internet aan te pas.
+- **Rustiger op eenvoudige schermen:** «Live glas» in het thema Clear staat daar nu standaard uit. Je eigen keuze blijft bewaard.
+- **Minder werk op de achtergrond:** de controle op Bluetooth en muziek draait rustiger als een andere app open is. De kilometerteller telt gewoon door.
+- **Draadloze CarPlay:** nettere spelerkaart als het scherm geen nummer doorgeeft.
+- **Diagnose:** toont nu ook de opstarttijd en vloeiendheid. Het rapport voor CarLinkr is uitgebreider; je leest en verstuurt het zelf, zonder kenteken, locatie of kilometerstand.
 
 [](#lang-en)
-# CarLinkrOS 1.4.0
+# CarLinkrOS 1.5.0
 
-- **New Avenue theme:** styled like a built-in car radio, with your own accent colour.
-- **Open at start-up:** now also works on screens that refuse "Display over other apps". Turn on CarLinkrOS under Accessibility for this.
-- **Installation check:** shows in one list what still needs to be set up. Find it under Settings, System.
-- **Song and cover:** clear help when your screen blocks the permission for music.
-- **Updates:** continue by themselves after you allow installing apps.
-- **Translations:** the CarLinkr texts are now available in all app languages.
+- **Photo from your phone:** scan a QR code and send the photo of your car to the screen over Wi-Fi or your hotspot. No internet involved.
+- **Calmer on basic screens:** "Live glass" in the Clear theme is now off by default there. Your own choice is kept.
+- **Less background work:** the Bluetooth and music check runs less often while another app is open. The odometer keeps counting.
+- **Wireless CarPlay:** a neater player card when the screen shares no song.
+- **Diagnosis:** now also shows start-up time and smoothness. The report for CarLinkr is more complete; you read and send it yourself, without licence plate, location or mileage.

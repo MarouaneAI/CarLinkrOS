@@ -2652,3 +2652,32 @@ Otra app es la pantalla de inicio	主屏幕是其他应用
 Actívalo si al encender aparece el menú de fábrica	如果开机时出现原厂菜单，请开启此项
 CarLinkrOS puede ver la música de otras apps	CarLinkrOS 可以看到其他应用的音乐
 Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	缺少通知使用权：没有它就看不到歌曲和封面
+Tiempo de arranque	启动时间
+Fluidez	流畅度
+midiendo…	正在测量…
+{} % de las imágenes llega tarde	{}% 的画面延迟显示
+Toca para abrir Z-Link	点按以打开 Z-Link
+sin datos de la canción	没有歌曲信息
+Z-Link sin canción: {}	Z-Link 无歌曲：{}
+se muestra «Z-Link»	显示“Z-Link”
+esperando sonido (música activa: {})	正在等待声音（音乐播放中：{}）
+(sin textos)	（无文字）
+imagen {}	图片 {}
+Pantalla FYT (com.syu.bt): {}	FYT 屏幕 (com.syu.bt)：{}
+no aplica	不适用
+(sin archivo)	（无文件）
+vacía	空
+(aviso)	（通知）
+Carátula de internet: apagada	网络封面：已关闭
+Código QR	二维码
+Desde el celular (código QR)	从手机（二维码）
+Foto desde el celular	来自手机的照片
+1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.	1. 将手机和车机屏幕连接到同一个 Wi-Fi 网络，也可以使用手机热点。\n\n2. 用手机相机扫描二维码并选择照片。\n\n该二维码只能用于一张照片，关闭此窗口后即失效。
+La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.	屏幕未连接 Wi-Fi。请打开手机热点，将屏幕连接到热点后重试。\n\n连接无线 CarPlay 时通常无法使用，请先断开。
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.	用手机相机扫描二维码：WhatsApp 会打开并填好报告。发送前请先阅读。报告不包含车牌、位置或里程。
+Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.	侧面照片效果最好。照片会直接发送到车机屏幕，不会上传到互联网。
+Enviar a la pantalla	发送到屏幕
+Esta foto no se puede abrir. Elige otra.	无法打开这张照片，请选择另一张。
+El código ya no sirve. Abre uno nuevo en la pantalla.	二维码已失效，请在屏幕上打开新的二维码。
+Enviando…	正在发送…
+Listo. Sigue en la pantalla del carro.	完成。请在车机屏幕上继续。

@@ -2652,3 +2652,32 @@ Otra app es la pantalla de inicio	تطبيق آخر هو الشاشة الرئي
 Actívalo si al encender aparece el menú de fábrica	فعّله إذا ظهرت قائمة المصنع عند التشغيل
 CarLinkrOS puede ver la música de otras apps	يمكن لـ CarLinkrOS رؤية الموسيقى من التطبيقات الأخرى
 Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	الوصول إلى الإشعارات غير مفعّل: بدونه لا تظهر الأغنية ولا الغلاف
+Tiempo de arranque	وقت بدء التشغيل
+Fluidez	سلاسة العرض
+midiendo…	جارٍ القياس…
+{} % de las imágenes llega tarde	{}% من الإطارات تصل متأخرة
+Toca para abrir Z-Link	المس لفتح Z-Link
+sin datos de la canción	لا توجد بيانات عن الأغنية
+Z-Link sin canción: {}	Z-Link بدون أغنية: {}
+se muestra «Z-Link»	يظهر «Z-Link»
+esperando sonido (música activa: {})	في انتظار الصوت (الموسيقى نشطة: {})
+(sin textos)	(لا توجد نصوص)
+imagen {}	صورة {}
+Pantalla FYT (com.syu.bt): {}	شاشة FYT ‏(com.syu.bt): {}
+no aplica	لا ينطبق
+(sin archivo)	(لا يوجد ملف)
+vacía	فارغة
+(aviso)	(إشعار)
+Carátula de internet: apagada	غلاف الألبوم من الإنترنت: متوقف
+Código QR	رمز QR
+Desde el celular (código QR)	من الهاتف (رمز QR)
+Foto desde el celular	صورة من الهاتف
+1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.	1. صِل الهاتف والشاشة بشبكة Wi-Fi نفسها. يمكنك أيضًا استخدام نقطة اتصال هاتفك.\n\n2. امسح الرمز بكاميرا الهاتف واختر الصورة.\n\nيصلح الرمز لصورة واحدة فقط ويتوقف عن العمل عند إغلاق هذه النافذة.
+La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.	الشاشة غير متصلة بشبكة Wi-Fi. شغّل نقطة اتصال هاتفك وصِل الشاشة بها ثم حاول مرة أخرى.\n\nلا يعمل هذا عادةً أثناء اتصال CarPlay اللاسلكي: افصله أولًا.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.	امسح الرمز بكاميرا هاتفك: يفتح واتساب والتقرير مكتوب مسبقًا. اقرأه قبل إرساله. لا يتضمن رقم اللوحة أو الموقع أو عداد المسافة.
+Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.	تبدو الصورة الجانبية أفضل. تنتقل الصورة مباشرةً إلى شاشة السيارة، وليس إلى الإنترنت.
+Enviar a la pantalla	إرسال إلى الشاشة
+Esta foto no se puede abrir. Elige otra.	تعذر فتح هذه الصورة. اختر صورة أخرى.
+El código ya no sirve. Abre uno nuevo en la pantalla.	لم يعد الرمز صالحًا. افتح رمزًا جديدًا على الشاشة.
+Enviando…	جارٍ الإرسال…
+Listo. Sigue en la pantalla del carro.	تم. تابع على شاشة السيارة.

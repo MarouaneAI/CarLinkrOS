@@ -865,6 +865,9 @@ public class Main extends Activity {
                 // 2.47: avisos de «Abrir CarLinkrOS al encender» (Android 10+) y de «Volver a CarLinkrOS al tocar Inicio»
                 else if ("aviso-superponer".equals(v)) askOverlay();
                 else if ("aviso-inicio".equals(v)) askGuardAccess();
+                else if ("foto-qr".equals(v)) phonePhoto();
+                else if (v.startsWith("tema-id:")) { prefs.edit().putString("premium_theme", v.substring(8)).apply(); rebuild(); }
+                else if (v.startsWith("informe:")) informeTest(v.endsWith("largo"));
                 else if (v.startsWith("poca-memoria:")) Modern.testLow = v.endsWith("1");
                 else if ("aviso-restringido".equals(v)) restrictedHelp(ACC_GUARD);
                 // 2.38 (#79): lista de apps para exportar, y exportar todas a la memoria de la pantalla
@@ -2387,7 +2390,7 @@ public class Main extends Activity {
             if (152 + dy < 110) t.setVisibility(View.GONE);   // con el velocímetro analógico el recuadro es bajo
             place(card, ph, 18, 82, 264, 152 + dy);
             ph.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { pickPhoto(); }
+                public void onClick(View v) { photoMenu(); }
             });
         }
 
@@ -5324,7 +5327,7 @@ public class Main extends Activity {
             ph.addView(t, new LinearLayout.LayoutParams(-1, -2));
             if (ch < 90) t.setVisibility(View.GONE);
             place(card, ph, px0, cy + 4, pw, ch - 8);
-            ph.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickPhoto(); } });
+            ph.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
         }
         float ox = sk * (stripY + stripH) / hh + m;   // la barrita del mantenimiento sigue el borde inclinado
         if (oilHome) premOilStrip(card, ox, stripY, w - ox - m, stripH);
@@ -7129,6 +7132,7 @@ public class Main extends Activity {
 
     @Override protected void onStop() {
         super.onStop();
+        stopPhotoDrop();
         winStarted = false;
         winSure = false;   // por fuera de CarLinkrOS la pueden cerrar (Recientes) o abrir otra vez
         if (winHeld) { winHeld = false; pauseAll(); }
@@ -16011,7 +16015,7 @@ public class Main extends Activity {
                         prefs.edit().putBoolean("setup_done", true).apply();
                         rebuild();
                         reviewShortcuts(new Runnable() { public void run() {
-                            if (!askDefaultHome(new Runnable() { public void run() { pickPhoto(); } })) pickPhoto();
+                            if (!askDefaultHome(new Runnable() { public void run() { photoMenu(); } })) photoMenu();
                         } });
                     }});
                     }});
@@ -16145,15 +16149,70 @@ public class Main extends Activity {
 
     private void photoMenu() {
         final boolean has = CarPhoto.load(this) != null;
-        String[] opts = has ? new String[]{"Elegir otra foto", "Quitar la foto"} : new String[]{"Elegir foto"};
+        String[] opts = has ? new String[]{"Elegir otra foto", "Desde el celular (código QR)", "Quitar la foto"} : new String[]{"Elegir foto", "Desde el celular (código QR)"};
         new TB(this, dlg())
             .setTitle("Foto del vehículo")
             .setItems(opts, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) pickPhoto();
+                    else if (w == 1) phonePhoto();
                     else { CarPhoto.delete(Main.this); rebuild(); }
                 }
             }).show();
+    }
+
+    private PhotoDrop photoDrop;
+    private android.app.Dialog photoDlg;
+    private final Runnable photoLate = new Runnable() { public void run() { stopPhotoDrop(); } };
+
+    private void stopPhotoDrop() {
+        h.removeCallbacks(photoLate);
+        PhotoDrop p = photoDrop;
+        android.app.Dialog d = photoDlg;
+        photoDrop = null;
+        photoDlg = null;
+        if (p != null) p.stop();
+        try { if (d != null && d.isShowing()) d.dismiss(); } catch (Throwable ignored) { }
+    }
+
+    /** CarLinkr: de foto komt van de telefoon via hetzelfde wifi-netwerk (zie PhotoDrop); open zolang dit venster open is. */
+    private void phonePhoto() {
+        stopPhotoDrop();
+        final PhotoDrop[] me = new PhotoDrop[1];
+        me[0] = new PhotoDrop(this, new PhotoDrop.Listener() { public void onPhoto(final File f) {
+            h.post(new Runnable() { public void run() {
+                if (photoDrop != me[0] || isFinishing()) { f.delete(); return; }
+                stopPhotoDrop();
+                processPhoto(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } });
+            }});
+        }});
+        String url = me[0].start();
+        if (url == null) {
+            new TB(this, dlg()).setTitle("Foto desde el celular")
+                .setMessage("La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.")
+                .setPositiveButton("OK", null).show();
+            return;
+        }
+        photoDrop = me[0];
+        if (getPackageName().endsWith(".debug")) android.util.Log.i("FotoQR", url);
+        LinearLayout box = new LinearLayout(this);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        int pad = (int) (20 * s), q = (int) (230 * s);
+        box.setPadding(pad, pad, pad, (int) (6 * s));
+        ImageView qr = new ImageView(this);
+        qr.setImageBitmap(qrBitmap(url, q));
+        qr.setContentDescription(I18n.t("Código QR"));
+        box.addView(qr, new LinearLayout.LayoutParams(q, q));
+        TextView m = tv("1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.", 15, SOFT, false);
+        m.setSingleLine(false);
+        m.setLineSpacing(0, 1.15f);
+        m.setPadding((int) (22 * s), 0, 0, 0);
+        box.addView(m, new LinearLayout.LayoutParams(0, -2, 1f));
+        android.app.Dialog d = new TB(this, dlg()).setTitle("Foto desde el celular").setView(box).setNegativeButton("Cancelar", null).show();
+        photoDlg = d;
+        if (d == null) { stopPhotoDrop(); return; }
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() { public void onDismiss(DialogInterface x) { if (photoDrop == me[0]) stopPhotoDrop(); } });
+        h.postDelayed(photoLate, 5 * 60000L);
     }
 
     private void pickPhoto() {
@@ -20339,7 +20398,7 @@ public class Main extends Activity {
             .setTitle(I18n.t("Diagnóstico"))
             .setView(sv)
             .setPositiveButton(I18n.t("Enviar por WhatsApp"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                waDialog("Enviar diagnóstico", "Escanea el código con la cámara de tu celular: se abre WhatsApp con el diagnóstico ya escrito.", diagText());
+                waDialog("Enviar diagnóstico", REPORT_SUB, diagText());
             }})
             .setNegativeButton(I18n.t("Cerrar"), null)
             .show();
@@ -20548,9 +20607,64 @@ public class Main extends Activity {
         b.append(", net ").append(Rdw.online(this) ? "ok" : "nee");
         b.append(", OBD ").append(!obdOn() ? "uit" : Obd.status == Obd.LIVE ? "ok" : "geen verbinding");
         if (fyt != null) b.append(", CAN ").append(fyt.canType).append(fyt.hasVolt() ? ", " + fyt.voltDeci / 10f + "V" : "").append(fyt.hasTemp() ? ", " + fyt.tempDeci / 10f + "C" : "");
-        b.append(isDefaultHome() ? "" : ", niet standaard startscherm").append(Guard.read(this) == null ? "" : ", foutlog aanwezig");
+        b.append(isDefaultHome() ? "" : ", niet standaard startscherm");
+        b.append(".\nStart ").append(Perf.startMs < 0 ? "?" : String.format(java.util.Locale.US, "%.1fs", Perf.startMs / 1000f));
+        b.append(", haperingen ").append(Perf.known() ? String.format(java.util.Locale.US, "%.1f%%", Perf.lateTenths() / 10f) : "?");
+        b.append(", RAM ").append(ramMb()).append("MB").append(Modern.lowRam(this) ? " (laag)" : "");
+        b.append(", thema ").append(themeId() != null ? Prem.name(themeId()) : prefs.getString("theme", "standaard")).append(", taal ").append(I18n.lang);
+        b.append(".\nZelf openen ").append(Modern.canSelfOpen(this) ? "ok" : "nee").append(", meldingen lezen ").append(Modern.notificationAccess(this) ? "ok" : "nee");
+        String[] hn = {"camera", "geluid", "microfoon", "stuurknoppen"};
+        b.append(".\nControle: ");
+        for (int i = 0; i < CK_HAND.length; i++) {
+            int v = prefs.getInt(CK_HAND[i][0], 0);
+            b.append(i > 0 ? ", " : "").append(hn[i]).append(v == 1 ? " ok" : v == 2 ? " nvt" : " niet getest");
+        }
+        b.append(".\nFouten: ").append(lastErrors(Guard.read(this)));
+        return b.length() > 1100 ? b.substring(0, 1100) : b.toString();
+    }
+
+    private long ramMb() {
+        try {
+            android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+            ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(mi);
+            return SDK >= 16 ? mi.totalMem / 1048576 : 0;
+        } catch (Throwable e) { return 0; }
+    }
+
+    /**
+     * De laatste twee fouten uit het logboek: alleen datum, versie, soort en de eerste regel uit onze eigen code. Nooit de
+     * melding zelf, want daar kan een bestandsnaam, nummer of adres in staan.
+     */
+    static String lastErrors(String log) {
+        if (log == null) return "geen";
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^\\d{4}-(\\d\\d-\\d\\d \\d\\d:\\d\\d):\\d\\d · (v[\\w.\\-]+) .*$").matcher(log);
+        List<int[]> at = new ArrayList<int[]>();
+        List<String> heads = new ArrayList<String>();
+        while (m.find()) { at.add(new int[]{m.start(), m.end()}); heads.add(m.group(1) + " " + m.group(2)); }
+        if (at.isEmpty()) return "logboek onleesbaar";
+        StringBuilder b = new StringBuilder().append(at.size()).append(" in logboek");
+        for (int i = Math.max(0, at.size() - 2); i < at.size(); i++) {
+            String e = log.substring(at.get(i)[1], i + 1 < at.size() ? at.get(i + 1)[0] : log.length());
+            String kind = "fout";
+            if (e.contains("BLOQUEO")) kind = "vastloper";
+            else {
+                java.util.regex.Matcher x = java.util.regex.Pattern.compile("(?m)^(?:[a-z][\\w]*\\.)+([A-Z][\\w$]*)").matcher(e);
+                if (x.find()) kind = x.group(1);
+            }
+            java.util.regex.Matcher f = java.util.regex.Pattern.compile("at com\\.stradaos\\.[\\w.$]*?([\\w$]+\\.[\\w$<>]+)\\([^:)]*:(\\d+)\\)").matcher(e);
+            b.append("; ").append(heads.get(i)).append(" ").append(kind).append(f.find() ? " " + f.group(1) + ":" + f.group(2) : "");
+        }
         return b.toString();
     }
+
+    private void informeTest(boolean largo) {
+        String t = diagText();
+        if (largo) while (t.length() < 1100) t += " ,é";
+        android.util.Log.i("Informe", t);
+        waDialog("Enviar diagnóstico", REPORT_SUB, t);
+    }
+
+    private static final String REPORT_SUB = "Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.";
 
     // ───────────────────────── CarLinkr: waarschuwingen (FYT) ─────────────────────────
 
@@ -20949,8 +21063,9 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         ImageView qr = new ImageView(this);
-        qr.setImageBitmap(qrBitmap(url, (int) (200 * s)));
-        box.addView(qr, new LinearLayout.LayoutParams((int) (200 * s), (int) (200 * s)));
+        int q = (int) ((url.length() > 500 ? 340 : 200) * s);   // CarLinkr: een lang bericht geeft kleine blokjes
+        qr.setImageBitmap(qrBitmap(url, q));
+        box.addView(qr, new LinearLayout.LayoutParams(q, q));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding((int) (20 * s), 0, 0, 0);
@@ -20979,7 +21094,7 @@ public class Main extends Activity {
     }
 
     private static Bitmap qrBitmap(String text, int size) {
-        io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
+        io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, text.length() > 500 ? io.nayuki.qrcodegen.QrCode.Ecc.LOW : io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
         int border = 2, n = q.size + border * 2;
         int scale = Math.max(1, size / n);
         Bitmap b = Bitmap.createBitmap(n * scale, n * scale, Bitmap.Config.RGB_565);

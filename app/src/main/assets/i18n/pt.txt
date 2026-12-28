@@ -2655,3 +2655,32 @@ Otra app es la pantalla de inicio	Outro app é a tela inicial
 Actívalo si al encender aparece el menú de fábrica	Ative se o menu de fábrica aparecer ao ligar
 CarLinkrOS puede ver la música de otras apps	O CarLinkrOS pode ver a música de outros apps
 Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Falta o acesso a notificações: sem ele não aparecem a música nem a capa
+Tiempo de arranque	Tempo de arranque
+Fluidez	Fluidez
+midiendo…	a medir…
+{} % de las imágenes llega tarde	{}% das imagens chegam atrasadas
+Toca para abrir Z-Link	Toque para abrir o Z-Link
+sin datos de la canción	sem dados da música
+Z-Link sin canción: {}	Z-Link sem música: {}
+se muestra «Z-Link»	é mostrado «Z-Link»
+esperando sonido (música activa: {})	à espera de som (música ativa: {})
+(sin textos)	(sem textos)
+imagen {}	imagem {}
+Pantalla FYT (com.syu.bt): {}	Ecrã FYT (com.syu.bt): {}
+no aplica	não aplicável
+(sin archivo)	(sem ficheiro)
+vacía	vazia
+(aviso)	(notificação)
+Carátula de internet: apagada	Capa da internet: desligada
+Código QR	Código QR
+Desde el celular (código QR)	Do telemóvel (código QR)
+Foto desde el celular	Foto do telemóvel
+1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.	1. Ligue o telemóvel e o ecrã à mesma rede Wi-Fi. O hotspot do telemóvel também serve.\n\n2. Leia o código com a câmara do telemóvel e escolha a foto.\n\nO código serve para uma só foto e deixa de funcionar quando fechar esta janela.
+La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.	O ecrã não está ligado a uma rede Wi-Fi. Ative o hotspot do telemóvel, ligue o ecrã e tente novamente.\n\nCom o CarPlay sem fios ligado, normalmente não funciona: desligue-o primeiro.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.	Leia o código com a câmara do telemóvel: o WhatsApp abre com o relatório já escrito. Leia-o antes de o enviar. Não inclui a matrícula, a localização nem a quilometragem.
+Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.	Uma foto de lado fica melhor. A foto vai diretamente para o ecrã do carro, não para a internet.
+Enviar a la pantalla	Enviar para o ecrã
+Esta foto no se puede abrir. Elige otra.	Não é possível abrir esta foto. Escolha outra.
+El código ya no sirve. Abre uno nuevo en la pantalla.	O código já não é válido. Abra um novo no ecrã.
+Enviando…	A enviar…
+Listo. Sigue en la pantalla del carro.	Pronto. Continue no ecrã do carro.

@@ -2615,3 +2615,32 @@ Otra app es la pantalla de inicio	Een andere app is het startscherm
 Actívalo si al encender aparece el menú de fábrica	Zet dit aan als bij het aanzetten het fabrieksmenu verschijnt
 CarLinkrOS puede ver la música de otras apps	CarLinkrOS kan de muziek van andere apps zien
 Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Meldingstoegang ontbreekt: zonder zie je geen nummer en geen hoes
+Tiempo de arranque	Opstarttijd
+Fluidez	Vloeiendheid
+midiendo…	wordt gemeten…
+{} % de las imágenes llega tarde	{}% van de beelden komt te laat
+Toca para abrir Z-Link	Tik om Z-Link te openen
+sin datos de la canción	geen gegevens over het nummer
+Z-Link sin canción: {}	Z-Link zonder nummer: {}
+se muestra «Z-Link»	"Z-Link" wordt getoond
+esperando sonido (música activa: {})	wacht op geluid (muziek actief: {})
+(sin textos)	(geen teksten)
+imagen {}	afbeelding {}
+Pantalla FYT (com.syu.bt): {}	FYT-scherm (com.syu.bt): {}
+no aplica	niet van toepassing
+(sin archivo)	(geen bestand)
+vacía	leeg
+(aviso)	(melding)
+Carátula de internet: apagada	Albumhoes van internet: uit
+Código QR	QR-code
+Desde el celular (código QR)	Vanaf je telefoon (QR-code)
+Foto desde el celular	Foto vanaf je telefoon
+1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.	1. Verbind je telefoon en het scherm met hetzelfde wifi-netwerk. De hotspot van je telefoon werkt ook.\n\n2. Scan de code met de camera van je telefoon en kies de foto.\n\nDe code werkt voor één foto en stopt zodra je dit venster sluit.
+La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.	Het scherm is niet verbonden met wifi. Zet de hotspot van je telefoon aan, verbind het scherm ermee en probeer het opnieuw.\n\nMet draadloze CarPlay verbonden werkt dit meestal niet: verbreek die verbinding eerst.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.	Scan de code met de camera van je telefoon: WhatsApp opent met het rapport al ingevuld. Lees het door voordat je het verstuurt. Je kenteken, locatie en kilometerstand staan er niet in.
+Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.	Een foto van de zijkant ziet er het best uit. De foto gaat rechtstreeks naar het scherm in de auto, niet naar internet.
+Enviar a la pantalla	Naar het scherm sturen
+Esta foto no se puede abrir. Elige otra.	Deze foto kan niet worden geopend. Kies een andere.
+El código ya no sirve. Abre uno nuevo en la pantalla.	De code werkt niet meer. Open een nieuwe op het scherm.
+Enviando…	Versturen…
+Listo. Sigue en la pantalla del carro.	Klaar. Ga verder op het scherm in de auto.

@@ -2654,3 +2654,32 @@ Otra app es la pantalla de inicio	Ana ekran başka bir uygulama
 Actívalo si al encender aparece el menú de fábrica	Açılışta fabrika menüsü çıkıyorsa bunu açın
 CarLinkrOS puede ver la música de otras apps	CarLinkrOS diğer uygulamaların müziğini görebiliyor
 Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Bildirim erişimi eksik: o olmadan şarkı ve kapak görünmez
+Tiempo de arranque	Açılış süresi
+Fluidez	Akıcılık
+midiendo…	ölçülüyor…
+{} % de las imágenes llega tarde	karelerin %{} kadarı geç geliyor
+Toca para abrir Z-Link	Z-Link'i açmak için dokun
+sin datos de la canción	şarkı bilgisi yok
+Z-Link sin canción: {}	Şarkısız Z-Link: {}
+se muestra «Z-Link»	"Z-Link" gösteriliyor
+esperando sonido (música activa: {})	ses bekleniyor (etkin müzik: {})
+(sin textos)	(metin yok)
+imagen {}	görsel {}
+Pantalla FYT (com.syu.bt): {}	FYT ekranı (com.syu.bt): {}
+no aplica	geçerli değil
+(sin archivo)	(dosya yok)
+vacía	boş
+(aviso)	(bildirim)
+Carátula de internet: apagada	İnternetten kapak: kapalı
+Código QR	QR kodu
+Desde el celular (código QR)	Telefondan (QR kodu)
+Foto desde el celular	Telefondan fotoğraf
+1. Conecta el celular y la pantalla a la misma red wifi. El punto de acceso (hotspot) de tu celular también sirve.\n\n2. Escanea el código con la cámara de tu celular y elige la foto.\n\nEl código sirve para una sola foto y deja de funcionar cuando cierras esta ventana.	1. Telefonu ve ekranı aynı Wi-Fi ağına bağla. Telefonunun erişim noktası da olur.\n\n2. Kodu telefonunun kamerasıyla tara ve fotoğrafı seç.\n\nKod tek bir fotoğraf için geçerlidir ve bu pencereyi kapattığında çalışmaz.
+La pantalla no está conectada a una red wifi. Activa el punto de acceso (hotspot) de tu celular, conecta la pantalla y vuelve a intentarlo.\n\nCon CarPlay inalámbrico conectado normalmente no funciona: desconéctalo primero.	Ekran bir Wi-Fi ağına bağlı değil. Telefonunun erişim noktasını aç, ekranı bağla ve yeniden dene.\n\nKablosuz CarPlay bağlıyken bu genellikle çalışmaz: önce bağlantısını kes.
+Escanea el código con la cámara de tu celular: se abre WhatsApp con el informe ya escrito. Léelo antes de enviarlo. No incluye la placa, la ubicación ni el kilometraje.	Kodu telefonunun kamerasıyla tara: WhatsApp, rapor yazılmış olarak açılır. Göndermeden önce oku. Plakanı, konumunu ve kilometreni içermez.
+Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.	Yandan çekilmiş fotoğraf daha iyi görünür. Fotoğraf internete değil, doğrudan araçtaki ekrana gider.
+Enviar a la pantalla	Ekrana gönder
+Esta foto no se puede abrir. Elige otra.	Bu fotoğraf açılamıyor. Başka birini seç.
+El código ya no sirve. Abre uno nuevo en la pantalla.	Kod artık geçerli değil. Ekranda yeni bir tane aç.
+Enviando…	Gönderiliyor…
+Listo. Sigue en la pantalla del carro.	Tamam. Araçtaki ekrandan devam et.
