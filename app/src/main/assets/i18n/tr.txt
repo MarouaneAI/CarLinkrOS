@@ -2238,7 +2238,7 @@ Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launc
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	Android 10'dan beri bir uygulama açılışta kendiliğinden ancak «Diğer uygulamaların üzerinde göster» izni varsa açılabilir. CarLinkrOS bunu yalnızca bunun için kullanır.\n\nAçılan pencerede CarLinkrOS'u bul ve etkinleştir.
 Abrir el ajuste	Ayarı aç
 Esta pantalla no tiene ese ajuste	Bu ekranda o ayar yok
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Bazı ekranlar CarLinkrOS başlatıcı olsa bile açılışta veya Ana ekrana dokunulduğunda fabrika menüsünü açar. Bununla, o menü göründüğünde CarLinkrOS kendiliğinden geri gelir.\n\nBunu görmek için Android, CarLinkrOS Erişilebilirlik özelliğini («Android Auto albüm kapağı») açmanı ister. Yazdıklarını okumaz, hiçbir şey kaydetmez veya göndermez. Fabrika menüsüne girmek için: Ayarlar → Sistem → Fabrika başlatıcısını aç.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Bazı ekranlar CarLinkrOS başlatıcı olsa bile açılışta veya Ana ekrana dokunulduğunda fabrika menüsünü açar. Bununla, o menü göründüğünde CarLinkrOS kendiliğinden geri gelir.\n\nBunu görmek için Android, CarLinkrOS Erişilebilirlik özelliğini açmanı ister. Yazdıklarını okumaz, hiçbir şey kaydetmez veya göndermez. Fabrika menüsüne girmek için: Ayarlar → Sistem → Fabrika başlatıcısını aç.
 Abrir Accesibilidad	Erişilebilirliği aç
 Pantalla TW (com.tw.bt): no aplica	TW ekranı (com.tw.bt): geçerli değil
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW ekranı (com.tw.bt): istek {} · bildirim {}
@@ -2641,3 +2641,16 @@ Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Eksiklerde 
 Terminar después	Sonra bitir
 Abrir la cámara	Kamerayı aç
 Todavía no	Henüz değil
+Abrir al encender	Açılışta aç
+Canción y carátula	Şarkı ve kapak
+¿No pudiste activar el permiso?	İzin açılamadı mı?
+Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.	Android, dosyadan yüklenen uygulamalarda bunu ilk seferde engeller. Bir kez kaldırmanız yeterli:\n\n1. “Uygulama bilgisi” öğesine dokunun.\n2. Sağ üstte ⋮ → “Kısıtlanmış ayarlara izin ver” (Allow restricted settings) öğesine dokunun.\n3. Buraya dönüp “Tekrar dene” öğesine dokunun.\n\n⋮ görünmüyor mu? Önce “Tekrar dene” öğesine dokunup CarLinkrOS'u açmayı deneyin: seçenek bu denemeden sonra çıkar.
+Listo: el permiso está activado	Tamam: izin açık
+Toca CarLinkrOS y actívalo	CarLinkrOS'a dokunup açın
+Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.	CarLinkrOS'un açılışta kendiliğinden açılması ve fabrika menüsü çıktığında geri dönmesi için Android Erişilebilirlik izni gerekir.\n\nAçılan listede CarLinkrOS'a dokunup açın. Yazdıklarınızı okumaz, hiçbir şey kaydetmez veya göndermez.
+Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS	Her zaman fabrika menüsüyle açılan ekranlar için. CarLinkrOS Erişilebilirlik iznini kullanır
+CarLinkrOS es la pantalla de inicio	Ana ekran CarLinkrOS
+Otra app es la pantalla de inicio	Ana ekran başka bir uygulama
+Actívalo si al encender aparece el menú de fábrica	Açılışta fabrika menüsü çıkıyorsa bunu açın
+CarLinkrOS puede ver la música de otras apps	CarLinkrOS diğer uygulamaların müziğini görebiliyor
+Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Bildirim erişimi eksik: o olmadan şarkı ve kapak görünmez

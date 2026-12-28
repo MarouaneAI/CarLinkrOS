@@ -61,6 +61,15 @@ public class NotifArt extends AccessibilityService {
         running = true;
         self = this;
         applyGuard();
+        bootOpen();
+    }
+
+    /** CarLinkr 1.4.0: kwam de Toegankelijkheid pas ná het opstartsein, dan was het openen geweigerd: nu alsnog, één keer. */
+    private void bootOpen() {
+        if (Canal.PLAY || android.os.Build.VERSION.SDK_INT < 29 || android.os.SystemClock.elapsedRealtime() > 180000) return;
+        android.content.SharedPreferences p = getSharedPreferences("launcher", 0);
+        if (!p.getBoolean("boot_open", false) || p.getInt("boot_seen", -1) == Modern.bootCount(this)) return;
+        BootReceiver.open(this);
     }
 
     // ───── 2.47: «Volver a CarLinkrOS si aparece el menú de fábrica» (pantallas que no respetan el launcher elegido) ─────

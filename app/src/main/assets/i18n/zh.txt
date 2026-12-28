@@ -2236,7 +2236,7 @@ Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launc
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	从 Android 10 起，应用只有获得“显示在其他应用的上层”权限才能在开机时自动打开。CarLinkrOS 仅为此使用该权限。\n\n在打开的窗口中找到 CarLinkrOS 并开启。
 Abrir el ajuste	打开设置
 Esta pantalla no tiene ese ajuste	此屏幕没有该设置
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 CarLinkrOS 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 CarLinkrOS 会自动返回。\n\n为此，Android 需要开启 CarLinkrOS 无障碍（“Android Auto 专辑封面”）。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 CarLinkrOS 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 CarLinkrOS 会自动返回。\n\n为此，Android 需要开启 CarLinkrOS 无障碍。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
 Abrir Accesibilidad	打开无障碍
 Pantalla TW (com.tw.bt): no aplica	TW 屏幕 (com.tw.bt)：不适用
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW 屏幕 (com.tw.bt)：请求 {} · 消息 {}
@@ -2639,3 +2639,16 @@ Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	未完成�
 Terminar después	稍后完成
 Abrir la cámara	打开摄像头
 Todavía no	还没有
+Abrir al encender	开机时打开
+Canción y carátula	歌曲和封面
+¿No pudiste activar el permiso?	无法开启权限？
+Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.	对于从文件安装的应用，Android 第一次会阻止此权限。只需解除一次：\n\n1. 点按“应用信息”。\n2. 点按右上角的 ⋮ →“允许受限制的设置”(Allow restricted settings)。\n3. 返回此处并点按“重试”。\n\n没有 ⋮？请先点按“重试”并尝试开启 CarLinkrOS：尝试之后才会出现该选项。
+Listo: el permiso está activado	完成：权限已开启
+Toca CarLinkrOS y actívalo	点按 CarLinkrOS 并开启
+Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.	要在开机时自动打开，并在出现原厂菜单时返回，CarLinkrOS 需要 Android 无障碍权限。\n\n在打开的列表中点按 CarLinkrOS 并开启。它不会读取您输入的内容，也不会保存或发送任何信息。
+Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS	适用于开机总是进入原厂菜单的屏幕。使用 CarLinkrOS 的无障碍权限
+CarLinkrOS es la pantalla de inicio	CarLinkrOS 是主屏幕
+Otra app es la pantalla de inicio	主屏幕是其他应用
+Actívalo si al encender aparece el menú de fábrica	如果开机时出现原厂菜单，请开启此项
+CarLinkrOS puede ver la música de otras apps	CarLinkrOS 可以看到其他应用的音乐
+Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	缺少通知使用权：没有它就看不到歌曲和封面

@@ -2236,7 +2236,7 @@ Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launc
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	Sejak Android 10, apl hanya boleh dibuka sendiri semasa dihidupkan jika ia mempunyai kebenaran «Paparkan di atas apl lain». CarLinkrOS menggunakannya hanya untuk itu.\n\nDalam tetingkap yang dibuka, cari CarLinkrOS dan hidupkannya.
 Abrir el ajuste	Buka tetapan
 Esta pantalla no tiene ese ajuste	Skrin ini tiada tetapan itu
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Sesetengah skrin membuka menu kilang semasa dihidupkan atau apabila anda menekan Utama, walaupun CarLinkrOS ialah pelancar. Dengan ini, CarLinkrOS kembali sendiri apabila menu itu muncul.\n\nUntuk melihatnya, Android meminta anda menghidupkan Kebolehcapaian CarLinkrOS («Kulit album Android Auto»). Ia tidak membaca apa yang anda taip dan tidak menyimpan atau menghantar apa-apa. Untuk masuk ke menu kilang: Tetapan → Sistem → Buka pelancar kilang.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Sesetengah skrin membuka menu kilang semasa dihidupkan atau apabila anda menekan Utama, walaupun CarLinkrOS ialah pelancar. Dengan ini, CarLinkrOS kembali sendiri apabila menu itu muncul.\n\nUntuk melihatnya, Android meminta anda menghidupkan Kebolehcapaian CarLinkrOS. Ia tidak membaca apa yang anda taip dan tidak menyimpan atau menghantar apa-apa. Untuk masuk ke menu kilang: Tetapan → Sistem → Buka pelancar kilang.
 Abrir Accesibilidad	Buka Kebolehcapaian
 Pantalla TW (com.tw.bt): no aplica	Skrin TW (com.tw.bt): tidak berkenaan
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Skrin TW (com.tw.bt): permintaan {} · mesej {}
@@ -2639,3 +2639,16 @@ Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	Perkara yan
 Terminar después	Selesaikan nanti
 Abrir la cámara	Buka kamera
 Todavía no	Belum
+Abrir al encender	Buka semasa dihidupkan
+Canción y carátula	Lagu dan kulit album
+¿No pudiste activar el permiso?	Tidak dapat menghidupkan kebenaran?
+Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.	Android menyekat ini pada kali pertama untuk aplikasi yang dipasang daripada fail. Anda hanya perlu membukanya sekali:\n\n1. Ketik “Maklumat aplikasi”.\n2. Di bahagian atas sebelah kanan, ketik ⋮ → “Benarkan tetapan terhad” (Allow restricted settings).\n3. Kembali ke sini dan ketik “Cuba lagi”.\n\nTiada ⋮? Ketik “Cuba lagi” dahulu dan cuba hidupkan CarLinkrOS: pilihan itu muncul selepas percubaan tersebut.
+Listo: el permiso está activado	Selesai: kebenaran dihidupkan
+Toca CarLinkrOS y actívalo	Ketik CarLinkrOS dan hidupkannya
+Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.	Untuk terbuka sendiri semasa dihidupkan dan kembali apabila menu kilang muncul, CarLinkrOS memerlukan Kebolehaksesan Android.\n\nDalam senarai yang dibuka, ketik CarLinkrOS dan hidupkannya. Ia tidak membaca apa yang anda taip dan tidak menyimpan atau menghantar apa-apa.
+Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS	Untuk skrin yang sentiasa bermula dengan menu kilang. Menggunakan Kebolehaksesan CarLinkrOS
+CarLinkrOS es la pantalla de inicio	CarLinkrOS ialah skrin utama
+Otra app es la pantalla de inicio	Aplikasi lain ialah skrin utama
+Actívalo si al encender aparece el menú de fábrica	Hidupkan jika menu kilang muncul semasa dihidupkan
+CarLinkrOS puede ver la música de otras apps	CarLinkrOS boleh melihat muzik daripada aplikasi lain
+Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Akses pemberitahuan tiada: tanpanya, lagu dan kulit album tidak dipaparkan

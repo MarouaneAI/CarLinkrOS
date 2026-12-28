@@ -9,6 +9,10 @@ public class BootReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         OdoService.sync(c);   // CarLinkr: de kilometerteller loopt vanaf het aanzetten, ook als eerst CarPlay opent
         if (!c.getSharedPreferences("launcher", 0).getBoolean("boot_open", false)) return;
+        open(c);
+    }
+
+    static void open(Context c) {
         try {
             c.startActivity(new Intent(c, Main.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
         } catch (Throwable ignored) { }

@@ -2236,7 +2236,7 @@ Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launc
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	منذ Android 10، لا يمكن لتطبيق أن يفتح تلقائيًا عند التشغيل إلا إذا كان لديه إذن «الظهور فوق التطبيقات الأخرى». يستخدمه CarLinkrOS لذلك فقط.\n\nفي النافذة التي تُفتح، ابحث عن CarLinkrOS وفعّله.
 Abrir el ajuste	فتح الإعداد
 Esta pantalla no tiene ese ajuste	هذه الشاشة لا تحتوي على هذا الإعداد
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	بعض الشاشات تفتح قائمة المصنع عند التشغيل أو عند الضغط على الرئيسية حتى لو كان CarLinkrOS هو الواجهة. بهذا الخيار يعود CarLinkrOS تلقائيًا عند ظهور تلك القائمة.\n\nلرؤية ذلك، يطلب Android تفعيل إمكانية الوصول لـ CarLinkrOS («غلاف ألبوم Android Auto»). لا يقرأ ما تكتبه ولا يحفظ أو يرسل أي شيء. للدخول إلى قائمة المصنع: الإعدادات ← النظام ← فتح واجهة المصنع.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	بعض الشاشات تفتح قائمة المصنع عند التشغيل أو عند الضغط على الرئيسية حتى لو كان CarLinkrOS هو الواجهة. بهذا الخيار يعود CarLinkrOS تلقائيًا عند ظهور تلك القائمة.\n\nلرؤية ذلك، يطلب Android تفعيل إمكانية الوصول لـ CarLinkrOS. لا يقرأ ما تكتبه ولا يحفظ أو يرسل أي شيء. للدخول إلى قائمة المصنع: الإعدادات ← النظام ← فتح واجهة المصنع.
 Abrir Accesibilidad	فتح إمكانية الوصول
 Pantalla TW (com.tw.bt): no aplica	شاشة TW (com.tw.bt): لا ينطبق
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	شاشة TW (com.tw.bt): طلبات {} · رسائل {}
@@ -2639,3 +2639,16 @@ Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	ما ينق
 Terminar después	إكمال لاحقًا
 Abrir la cámara	فتح الكاميرا
 Todavía no	ليس بعد
+Abrir al encender	الفتح عند التشغيل
+Canción y carátula	الأغنية والغلاف
+¿No pudiste activar el permiso?	ألم تتمكن من تفعيل الإذن؟
+Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.	يحظر Android هذا في المرة الأولى للتطبيقات المثبتة من ملف. يكفي رفع الحظر مرة واحدة:\n\n1. اضغط على «معلومات التطبيق».\n2. في الأعلى، اضغط على ⋮ ← «السماح بالإعدادات المحظورة» (Allow restricted settings).\n3. ارجع إلى هنا واضغط على «إعادة المحاولة».\n\nألا يظهر ⋮؟ اضغط أولاً على «إعادة المحاولة» وحاول تفعيل CarLinkrOS: يظهر الخيار بعد هذه المحاولة.
+Listo: el permiso está activado	تم: الإذن مفعّل
+Toca CarLinkrOS y actívalo	اضغط على CarLinkrOS وفعّله
+Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.	ليفتح تلقائيًا عند التشغيل ويعود عند ظهور قائمة المصنع، يحتاج CarLinkrOS إلى إمكانية الوصول في Android.\n\nفي القائمة التي تفتح، اضغط على CarLinkrOS وفعّله. لا يقرأ ما تكتبه ولا يحفظ أو يرسل أي شيء.
+Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS	للشاشات التي تبدأ دائمًا بقائمة المصنع. يستخدم إمكانية الوصول الخاصة بـ CarLinkrOS
+CarLinkrOS es la pantalla de inicio	CarLinkrOS هو الشاشة الرئيسية
+Otra app es la pantalla de inicio	تطبيق آخر هو الشاشة الرئيسية
+Actívalo si al encender aparece el menú de fábrica	فعّله إذا ظهرت قائمة المصنع عند التشغيل
+CarLinkrOS puede ver la música de otras apps	يمكن لـ CarLinkrOS رؤية الموسيقى من التطبيقات الأخرى
+Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	الوصول إلى الإشعارات غير مفعّل: بدونه لا تظهر الأغنية ولا الغلاف

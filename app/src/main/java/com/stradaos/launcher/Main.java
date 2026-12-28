@@ -545,6 +545,11 @@ public class Main extends Activity {
         trialPollNow();   // 2.51: volvió del navegador o del celular con la prueba pedida
         resumed = true;
         OdoService.renew(this);   // CarLinkr
+        if (SDK >= 29) {
+            int bc = Modern.bootCount(this);
+            if (prefs.getInt("boot_seen", -1) != bc) prefs.edit().putInt("boot_seen", bc).apply();
+        }
+        if (accessAsked != 0) { h.removeCallbacks(accessBack); h.postDelayed(accessBack, 900); }
         h.removeCallbacks(frontClear);
         h.postDelayed(frontClear, FRONT_CLEAR);
         front = true;
@@ -856,6 +861,8 @@ public class Main extends Activity {
                 // 2.47: avisos de «Abrir CarLinkrOS al encender» (Android 10+) y de «Volver a CarLinkrOS al tocar Inicio»
                 else if ("aviso-superponer".equals(v)) askOverlay();
                 else if ("aviso-inicio".equals(v)) askGuardAccess();
+                else if (v.startsWith("poca-memoria:")) Modern.testLow = v.endsWith("1");
+                else if ("aviso-restringido".equals(v)) restrictedHelp(ACC_GUARD);
                 // 2.38 (#79): lista de apps para exportar, y exportar todas a la memoria de la pantalla
                 else if ("exportar-bt".equals(v)) btExport0();
                 else if ("exportar-bt-todas".equals(v)) {
@@ -13794,14 +13801,48 @@ public class Main extends Activity {
             .setTitle("Ver la canción de tus apps")
             .setMessage("Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, CarLinkrOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.")
             .setPositiveButton("Activar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-                catch (Throwable e) { notifAccessAdb(); }
+                openNotifAccess();
             }})
             .setNeutralButton("No volver a mostrar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 prefs.edit().putBoolean("notif_hint_off", true).apply();
                 renderTrack();
             }})
             .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void openNotifAccess() {
+        accessAsked = ACC_NOTIF;
+        try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)); }
+        catch (Throwable e) { accessAsked = 0; notifAccessAdb(); }
+    }
+
+    // ───── CarLinkr 1.4.0: Android 13+ blokkeert meldingstoegang en Toegankelijkheid voor apps uit een bestand («Beperkte instelling») ─────
+    private static final int ACC_NOTIF = 1, ACC_GUARD = 2;
+    /** Welke toegang net gevraagd is; bij terugkomst controleren we of het gelukt is. */
+    private static int accessAsked;
+    private final Runnable accessBack = new Runnable() { public void run() {
+        int k = accessAsked;
+        if (k == 0 || !resumed || isFinishing()) return;
+        accessAsked = 0;
+        if (k == ACC_NOTIF ? Modern.notificationAccess(Main.this) : NotifArt.running) toast("Listo: el permiso está activado");
+        else if (SDK >= 33) { restrictedHelp(k); return; }
+        if (settingsView != null) showSettings(settingsCat);
+    }};
+
+    private void restrictedHelp(final int k) {
+        new TB(this, dlg()).setTitle("¿No pudiste activar el permiso?")
+            .setMessage("Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.")
+            .setPositiveButton("Información de la app", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                    accessAsked = k;
+                } catch (Throwable e) { toast("No se pudo abrir el ajuste"); }
+            }})
+            .setNeutralButton("Reintentar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (k == ACC_NOTIF) openNotifAccess(); else openAccessibility();
+            }})
+            .setNegativeButton("Ahora no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { if (settingsView != null) showSettings(settingsCat); } })
             .show();
     }
 
@@ -15583,6 +15624,7 @@ public class Main extends Activity {
 
     /** «Mostrar sobre otras apps» para abrirse solo al encender (Android 10+, versión de GitHub). */
     private void askOverlay() {
+        if (!Modern.overlayPossible(this)) { askBootAccess(); return; }
         new TB(this, dlg()).setTitle("Abrir CarLinkrOS al encender")
             .setMessage("Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.")
             .setPositiveButton("Abrir el ajuste", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
@@ -15598,10 +15640,26 @@ public class Main extends Activity {
             .show();
     }
 
+    /** CarLinkr 1.4.0: openen bij het aanzetten én terugkeren uit het fabrieksmenu, met alleen de Toegankelijkheid. */
+    private void askBootAccess() {
+        new TB(this, dlg()).setTitle("Abrir CarLinkrOS al encender")
+            .setMessage("Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.")
+            .setPositiveButton("Abrir Accesibilidad", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openAccessibility(); } })
+            .setNegativeButton("Ahora no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
+            .show();
+    }
+
+    /** Knop in de installatiecontrole: CarLinkrOS als vaste launcher, ook op schermen die altijd hun fabrieksmenu openen. */
+    private void fixBoot() {
+        prefs.edit().putBoolean("boot_open", true).putBoolean("home_guard", true).apply();
+        NotifArt.refresh();
+        if (!NotifArt.running) askBootAccess(); else showSettings(settingsCat);
+    }
+
     /** La vuelta a CarLinkrOS usa el servicio de Accesibilidad de CarLinkrOS (el mismo de la carátula de Open Headunit). */
     private void askGuardAccess() {
         new TB(this, dlg()).setTitle("Volver a CarLinkrOS al tocar Inicio")
-            .setMessage("Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.")
+            .setMessage("Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.")
             .setPositiveButton("Abrir Accesibilidad", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openAccessibility(); } })
             .setNegativeButton("Ahora no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
             .show();
@@ -15609,8 +15667,9 @@ public class Main extends Activity {
 
     private void openAccessibility() {
         try {
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            toast("Activa «Carátula de Android Auto» (CarLinkrOS)");
+            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            accessAsked = NotifArt.running ? 0 : ACC_GUARD;
+            toast("Toca CarLinkrOS y actívalo");
         } catch (Throwable e) {
             toast("No se pudo abrir Accesibilidad");
         }
@@ -19098,8 +19157,7 @@ public class Main extends Activity {
         if (SDK >= 18) row(c, "Música de cualquier app", "Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)",
             Modern.notificationAccess(this) ? "Activado" : "Desactivado",
             new Runnable() { public void run() {
-                try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-                catch (Throwable e) { notifAccessAdb(); }
+                openNotifAccess();
             }});
         final boolean online = prefs.getBoolean("cover_online", false);
         toggle(c, "Buscar carátulas en internet", "Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista",
@@ -19191,8 +19249,12 @@ public class Main extends Activity {
             if (isDefaultHome()) homeHelp(); else makeDefaultHome();
         }});
         // 2.47 (Keishan_k, A18 con Android 13): desde Android 10, abrirse solo necesita «Mostrar sobre otras apps»
-        final boolean needOverlay = !Canal.PLAY && SDK >= 29 && !Modern.canOverlay(this);
-        toggle(hm, "Abrir CarLinkrOS al encender", !Canal.PLAY && SDK >= 29
+        final boolean needOverlay = !Canal.PLAY && SDK >= 29 && !Modern.canSelfOpen(this);
+        final boolean lowMem = !Modern.overlayPossible(this);
+        toggle(hm, "Abrir CarLinkrOS al encender", !Canal.PLAY && lowMem
+                ? (prefs.getBoolean("boot_open", false) && needOverlay ? "Falta activar la Accesibilidad de CarLinkrOS: toca para abrirla"
+                    : "Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS")
+                : !Canal.PLAY && SDK >= 29
                 ? (prefs.getBoolean("boot_open", false) && needOverlay ? "Falta el permiso «Mostrar sobre otras apps»: toca para darlo"
                     : "Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»")
                 : SDK >= 29 ? "Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)"
@@ -20306,7 +20368,8 @@ public class Main extends Activity {
 
     private String chkSign() {
         return gpsState() + "," + bgLocation() + "," + gpsFixNow() + "," + isDefaultHome() + "," + (Canal.PLAY || Modern.installAllowed(this)) + "," + plateState()
-            + "," + prefs.contains("odo_base_km") + "," + Rdw.online(this) + "," + btOn() + "," + obdOn() + "," + (Obd.status == Obd.LIVE);
+            + "," + prefs.contains("odo_base_km") + "," + Rdw.online(this) + "," + btOn() + "," + obdOn() + "," + (Obd.status == Obd.LIVE)
+            + "," + prefs.getBoolean("boot_open", false) + "," + Modern.canSelfOpen(this) + "," + Modern.notificationAccess(this);
     }
 
     private void chkRow(LinearLayout card, int st, String title, String sub, String action, final Runnable run) {
@@ -20357,8 +20420,21 @@ public class Main extends Activity {
                 toast("Buscando satélites");
             }});
         final boolean home = isDefaultHome();
-        chkRow(a, home ? CK_OK : CK_FIX, "Pantalla de inicio", home ? "CarLinkrOS se abre solo al encender" : "Al encender aparece el menú de fábrica",
+        chkRow(a, home ? CK_OK : CK_FIX, "Pantalla de inicio", home ? "CarLinkrOS es la pantalla de inicio" : "Otra app es la pantalla de inicio",
             home ? "En orden" : "Fijar ahora", home ? null : new Runnable() { public void run() { makeDefaultHome(); } });
+        if (!Canal.PLAY) {
+            // het scherm kan toch zijn fabrieksmenu openen, ook als CarLinkrOS de standaard is: dat kan de app niet zien
+            final boolean want = prefs.getBoolean("boot_open", false), boot = want && Modern.canSelfOpen(this);
+            chkRow(a, boot ? CK_OK : home && !want ? CK_NA : CK_FIX, "Abrir al encender",
+                boot ? "CarLinkrOS se abre solo al encender" : want ? "Falta activar la Accesibilidad de CarLinkrOS: toca para abrirla"
+                    : home ? "Actívalo si al encender aparece el menú de fábrica" : "Al encender aparece el menú de fábrica",
+                boot ? "En orden" : "Activar", boot ? null : new Runnable() { public void run() { fixBoot(); } });
+        }
+        if (SDK >= 18 && !(SDK <= 29 && Modern.lowRam(this))) {
+            final boolean mus = Modern.notificationAccess(this);
+            chkRow(a, mus ? CK_OK : CK_FIX, "Canción y carátula", mus ? "CarLinkrOS puede ver la música de otras apps" : "Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula",
+                mus ? "En orden" : "Activar", mus ? null : new Runnable() { public void run() { openNotifAccess(); } });
+        }
         if (!Canal.PLAY) {
             final boolean up = Modern.installAllowed(this);
             chkRow(a, up ? CK_OK : CK_FIX, "Instalar actualizaciones", up ? "CarLinkrOS puede instalar sus actualizaciones" : "CarLinkrOS todavía no puede instalar actualizaciones",

@@ -83,6 +83,29 @@ public class Modern {
         catch (Throwable e) { return true; }
     }
 
+    /** Alleen voor de testversie: doet alsof dit een scherm met weinig geheugen is. */
+    static boolean testLow;
+
+    static boolean lowRam(Context c) {
+        try { return testLow || ((android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE)).isLowRamDevice(); }
+        catch (Throwable e) { return false; }
+    }
+
+    /** CarLinkr 1.4.0: op schermen met weinig geheugen weigert Android 10+ «Weergeven over andere apps» altijd. */
+    static boolean overlayPossible(Context c) {
+        return android.os.Build.VERSION.SDK_INT < 29 || !lowRam(c) || (!testLow && canOverlay(c));
+    }
+
+    /** Mag CarLinkrOS zichzelf openen bij het aanzetten? Android 10+ staat dat ook toe met een actieve Toegankelijkheid. */
+    static boolean canSelfOpen(Context c) {
+        return android.os.Build.VERSION.SDK_INT < 29 || NotifArt.running || (!testLow && canOverlay(c));
+    }
+
+    /** Volgnummer van de laatste keer opstarten (-1 = onbekend). */
+    static int bootCount(Context c) {
+        return android.os.Build.VERSION.SDK_INT < 24 ? -1 : Settings.Global.getInt(c.getContentResolver(), Settings.Global.BOOT_COUNT, -1);
+    }
+
     /** Android 10+: ventana del sistema «¿Usar CarLinkrOS como app de inicio?». Devuelve false si no se pudo pedir. */
     public static boolean requestHomeRole(Activity a, int req) {
         if (android.os.Build.VERSION.SDK_INT < 29) return false;

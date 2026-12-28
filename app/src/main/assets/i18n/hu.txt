@@ -2221,7 +2221,7 @@ Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launc
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	Android 10 óta egy alkalmazás csak akkor nyílhat meg magától bekapcsoláskor, ha megvan a „Megjelenítés más alkalmazások fölött” engedélye. A CarLinkrOS csak erre használja.\n\nA megnyíló ablakban keresd meg a CarLinkrOS-t, és kapcsold be.
 Abrir el ajuste	Beállítás megnyitása
 Esta pantalla no tiene ese ajuste	Ennek a kijelzőnek nincs ilyen beállítása
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Egyes kijelzők bekapcsoláskor vagy a Kezdőlap gombra a gyári menüt nyitják meg, akkor is, ha a CarLinkrOS a launcher. Ezzel a CarLinkrOS magától visszatér, amikor az a menü megjelenik.\n\nEhhez az Android kéri a CarLinkrOS kisegítő lehetőségének („Android Auto albumborító”) bekapcsolását. Nem olvassa, amit beírsz, és semmit nem ment vagy küld el. A gyári menübe így jutsz: Beállítások → Rendszer → A gyári launcher megnyitása.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Egyes kijelzők bekapcsoláskor vagy a Kezdőlap gombra a gyári menüt nyitják meg, akkor is, ha a CarLinkrOS a launcher. Ezzel a CarLinkrOS magától visszatér, amikor az a menü megjelenik.\n\nEhhez az Android kéri a CarLinkrOS kisegítő lehetőségének bekapcsolását. Nem olvassa, amit beírsz, és semmit nem ment vagy küld el. A gyári menübe így jutsz: Beállítások → Rendszer → A gyári launcher megnyitása.
 Abrir Accesibilidad	Kisegítő lehetőségek megnyitása
 Pantalla TW (com.tw.bt): no aplica	TW kijelző (com.tw.bt): nem releváns
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW kijelző (com.tw.bt): kérések {} · üzenetek {}
@@ -2624,3 +2624,16 @@ Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	A hiányzó
 Terminar después	Befejezés később
 Abrir la cámara	Kamera megnyitása
 Todavía no	Még nem
+Abrir al encender	Megnyitás bekapcsoláskor
+Canción y carátula	Szám és borító
+¿No pudiste activar el permiso?	Nem sikerült bekapcsolni az engedélyt?
+Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.	Az Android ezt első alkalommal letiltja a fájlból telepített alkalmazásoknál. Elég egyszer feloldani:\n\n1. Koppints erre: „Alkalmazásinfó”.\n2. Jobbra fent koppints a ⋮ → „Korlátozott beállítások engedélyezése” (Allow restricted settings) lehetőségre.\n3. Gyere vissza ide, és koppints erre: „Újra”.\n\nNincs ⋮? Előbb koppints erre: „Újra”, és próbáld bekapcsolni a CarLinkrOS-t: a lehetőség a próbálkozás után jelenik meg.
+Listo: el permiso está activado	Kész: az engedély be van kapcsolva
+Toca CarLinkrOS y actívalo	Koppints a CarLinkrOS-re, és kapcsold be
+Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.	Ahhoz, hogy bekapcsoláskor magától megnyíljon, és visszatérjen, amikor megjelenik a gyári menü, a CarLinkrOS-nek szüksége van az Android kisegítő lehetőségeire.\n\nA megnyíló listában koppints a CarLinkrOS-re, és kapcsold be. Nem olvassa, amit írsz, és nem ment vagy küld semmit.
+Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak. A CarLinkrOS kisegítő lehetőségét használja
+CarLinkrOS es la pantalla de inicio	A CarLinkrOS a kezdőképernyő
+Otra app es la pantalla de inicio	Másik alkalmazás a kezdőképernyő
+Actívalo si al encender aparece el menú de fábrica	Kapcsold be, ha bekapcsoláskor a gyári menü jelenik meg
+CarLinkrOS puede ver la música de otras apps	A CarLinkrOS látja a többi alkalmazás zenéjét
+Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Hiányzik az értesítési hozzáférés: nélküle nem látszik sem a szám, sem a borító

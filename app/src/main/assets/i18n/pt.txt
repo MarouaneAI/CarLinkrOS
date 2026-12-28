@@ -2239,7 +2239,7 @@ Para pantallas que vuelven a su menú de fábrica aunque CarLinkrOS sea el launc
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». CarLinkrOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca CarLinkrOS y actívalo.	Desde o Android 10, um app só pode abrir sozinho ao ligar se tiver a permissão “Sobrepor a outros apps”. O CarLinkrOS a usa apenas para isso.\n\nNa janela que abrir, procure o CarLinkrOS e ative.
 Abrir el ajuste	Abrir o ajuste
 Esta pantalla no tiene ese ajuste	Esta tela não tem esse ajuste
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Algumas telas abrem o menu de fábrica ao ligar ou ao tocar em Início, mesmo com o CarLinkrOS como launcher. Com isto, o CarLinkrOS volta sozinho quando esse menu aparece.\n\nPara ver isso, o Android pede para ativar a Acessibilidade do CarLinkrOS (“Capa do Android Auto”). Não lê o que você digita nem salva ou envia nada. Para entrar no menu de fábrica: Ajustes → Sistema → Abrir o launcher de fábrica.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque CarLinkrOS sea el launcher. Con esto, CarLinkrOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de CarLinkrOS. No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Algumas telas abrem o menu de fábrica ao ligar ou ao tocar em Início, mesmo com o CarLinkrOS como launcher. Com isto, o CarLinkrOS volta sozinho quando esse menu aparece.\n\nPara ver isso, o Android pede para ativar a Acessibilidade do CarLinkrOS. Não lê o que você digita nem salva ou envia nada. Para entrar no menu de fábrica: Ajustes → Sistema → Abrir o launcher de fábrica.
 Abrir Accesibilidad	Abrir Acessibilidade
 Pantalla TW (com.tw.bt): no aplica	Tela TW (com.tw.bt): não se aplica
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Tela TW (com.tw.bt): pedidos {} · avisos {}
@@ -2642,3 +2642,16 @@ Lo que falta tiene un signo de exclamación. Tócalo para arreglarlo	O que falta
 Terminar después	Terminar depois
 Abrir la cámara	Abrir a câmera
 Todavía no	Ainda não
+Abrir al encender	Abrir ao ligar
+Canción y carátula	Música e capa
+¿No pudiste activar el permiso?	Não conseguiu ativar a permissão?
+Android lo bloquea la primera vez en apps instaladas desde un archivo. Se quita una sola vez:\n\n1. Toca «Información de la app».\n2. Arriba a la derecha, toca ⋮ → «Permitir ajustes restringidos».\n3. Vuelve aquí y toca «Reintentar».\n\n¿No aparece ⋮? Toca primero «Reintentar» e intenta activar CarLinkrOS: la opción sale después de ese intento.	O Android bloqueia isto na primeira vez em apps instalados a partir de um arquivo. Basta liberar uma única vez:\n\n1. Toque em «Informações do app».\n2. No canto superior direito, toque em ⋮ → «Permitir configurações restritas» (Allow restricted settings).\n3. Volte aqui e toque em «Tentar de novo».\n\nNão aparece ⋮? Toque primeiro em «Tentar de novo» e tente ativar o CarLinkrOS: a opção aparece depois dessa tentativa.
+Listo: el permiso está activado	Pronto: a permissão está ativada
+Toca CarLinkrOS y actívalo	Toque em CarLinkrOS e ative
+Para abrirse solo al encender y volver cuando aparece el menú de fábrica, CarLinkrOS necesita la Accesibilidad de Android.\n\nEn la lista que se abre, toca CarLinkrOS y actívalo. No lee lo que escribes ni guarda ni envía nada.	Para abrir sozinho ao ligar e voltar quando aparece o menu de fábrica, o CarLinkrOS precisa da Acessibilidade do Android.\n\nNa lista que se abre, toque em CarLinkrOS e ative. Não lê o que você escreve nem guarda ou envia nada.
+Para pantallas que siempre arrancan en su menú de fábrica. Usa la Accesibilidad de CarLinkrOS	Para telas que sempre iniciam no menu de fábrica. Usa a Acessibilidade do CarLinkrOS
+CarLinkrOS es la pantalla de inicio	O CarLinkrOS é a tela inicial
+Otra app es la pantalla de inicio	Outro app é a tela inicial
+Actívalo si al encender aparece el menú de fábrica	Ative se o menu de fábrica aparecer ao ligar
+CarLinkrOS puede ver la música de otras apps	O CarLinkrOS pode ver a música de outros apps
+Falta el acceso a notificaciones: sin él no se ve la canción ni la carátula	Falta o acesso a notificações: sem ele não aparecem a música nem a capa
