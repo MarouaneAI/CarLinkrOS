@@ -15449,10 +15449,13 @@ public class Main extends Activity {
         return NotifArt.lastPosMs + (Boolean.FALSE.equals(NotifArt.lastPlaying) ? 0 : age);
     }
 
+    /** CarLinkr: leeg of onbekend is een streepje, nooit «null». */
+    static String nn(Object o) { String v = o == null ? "" : String.valueOf(o).trim(); return v.length() == 0 || "null".equals(v) ? "—" : v; }
+
     private void showPlayerDiag() {
         if (privLocked()) return;
         String msg = "Fuente: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
-                + "\nPista: " + curTitle + " — " + curArtist
+                + "\nPista: " + nn(curTitle) + " — " + nn(curArtist)
                 + "\nCarátula: " + (curArt != null ? curArt.getWidth() + "x" + curArt.getHeight() : "no")
                 + "\nCarátula de internet: " + (prefs.getBoolean("cover_online", false) ? CoverFetch.lastInfo
                     + (coverArt != null ? " · en pantalla " + coverArt.getWidth() + "x" + coverArt.getHeight() : "") : "apagada")
@@ -15462,8 +15465,8 @@ public class Main extends Activity {
                 + "\n\nLector de notificaciones (accesibilidad): " + (NotifArt.running ? "ACTIVO" : "apagado")
                 + "\nÚltima notificación de Open Headunit: " + (NotifArt.lastAt == 0 ? "ninguna"
                     : ((SystemClock.elapsedRealtime() - NotifArt.lastAt) / 1000) + " s, carátula "
-                    + (NotifArt.lastArt != null ? "sí" : "no") + ", textos " + NotifArt.lastTexts
-                    + "\n  leída: «" + NotifArt.lastTitle + "» — " + NotifArt.lastArtist
+                    + (NotifArt.lastArt != null ? "sí" : "no") + ", textos " + nn(NotifArt.lastTexts)
+                    + "\n  leída: «" + nn(NotifArt.lastTitle) + "» — " + nn(NotifArt.lastArtist)
                     + " · " + (NotifArt.lastPosMs / 1000) + "/" + (NotifArt.lastDurMs / 1000) + " s · "
                     + (NotifArt.lastPlaying == null ? "estado ?" : NotifArt.lastPlaying ? "sonando" : "en pausa"))
                 + "\nOpen Headunit corriendo: " + (processRunning(PKG_HUR) ? "sí" : "no")
@@ -15483,14 +15486,14 @@ public class Main extends Activity {
                 + (Fyt.detect(this) ? "\nMúsica USB FYT (com.syu.music): " + NowPlaying.fytMusicGot + " avisos" + (NowPlaying.fytMusicAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt) / 1000) + " s: " + NowPlaying.fytMusicLast : "") : "")
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
-                    + " s: " + NowPlaying.avrcpLast)
+                    + " s: " + nn(NowPlaying.avrcpLast))
                 + "\n" + NowPlaying.nwdReport()
                 + (btSameSkips > 0 ? "\nBluetooth con la misma canción de otra fuente: " + btSameSkips : "")
                 + "\nApp Bluetooth conectada: " + (bt != null && bt.isConnected() ? "sí" : "no")
                 + "\nAudio Bluetooth automático: " + (clwBt ? (btAutoOn() ? "activado" : "desactivado") : "no aplica (otra marca)")
                 + (clwBt ? "" : "\nApp de música Bluetooth: " + (btMusicApp() != null ? btMusicApp().getPackageName() : "no encontrada")
                     + " · abrir al conectar: " + (prefs.getBoolean("bt_open_connect", false) ? "sí" : "no"))
-                + "\nSonido en Bluetooth (estimado): " + (btRouted ? "sí" : "no") + " · app al frente: " + topPackage()
+                + "\nSonido en Bluetooth (estimado): " + (btRouted ? "sí" : "no") + " · app al frente: " + nn(topPackage())
                 + "\nActivaciones: " + BtBridge.activations
                 + "\n\nEventos Bluetooth:\n" + BtBridge.logText();
         new TB(this, dlg()).diag()
@@ -15715,7 +15718,8 @@ public class Main extends Activity {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
             trackTv.setText(curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : ""));
-            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
+            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist
+                : MediaWatcher.ZLINK_SRC.equals(curSource) ? I18n.t("Toca para abrir Z-Link") : ""));   // CarLinkr: Z-Link deelt het nummer niet
             sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
             playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
             updateProgress();
@@ -20323,9 +20327,9 @@ public class Main extends Activity {
         diagLine(b, prefs.contains("odo_base_km"), "Kilometraje", prefs.contains("odo_base_km") ? "≈ " + fmtOdo(odoKm()) : "no configurado");
         diagLine(b, isDefaultHome(), "Pantalla de inicio predeterminada", isDefaultHome() ? "Sí" : "No");
         diagLine(b, Guard.read(this) == null, "Registro de fallos", Guard.read(this) == null ? "Sin fallos" : "hay fallos guardados");
-        diagLine(b, Perf.startMs >= 0 && Perf.startMs < 4000, "Tiempo de arranque", Perf.startMs < 0 ? "midiendo…" : String.format(I18n.loc(), "%.1f s", Perf.startMs / 1000f));
+        diagLine(b, Perf.startMs >= 0 && Perf.startMs < 4000, "Tiempo de arranque", Perf.startMs < 0 ? "midiendo…" : String.format(I18n.num, "%.1f s", Perf.startMs / 1000f));
         diagLine(b, Perf.known() && Perf.lateTenths() < 100, "Fluidez", SDK < 24 ? "no disponible" : !Perf.known() ? "midiendo…"
-            : I18n.t("{} % de las imágenes llega tarde").replace("{}", String.format(I18n.loc(), "%.1f", Perf.lateTenths() / 10f)));
+            : I18n.t("{} % de las imágenes llega tarde").replace("{}", String.format(I18n.num, "%.1f", Perf.lateTenths() / 10f)));
         TextView v = tv(b.toString().trim(), 15, TEXT, false);
         v.setSingleLine(false);
         v.setPadding((int) (20 * s), (int) (8 * s), (int) (20 * s), (int) (8 * s));

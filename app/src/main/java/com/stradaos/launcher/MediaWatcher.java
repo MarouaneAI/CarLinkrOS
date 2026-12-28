@@ -195,7 +195,7 @@ public class MediaWatcher {
                 MediaMetadata md = m.getMetadata();
                 if (md != null) {
                     String t = md.getString(MediaMetadata.METADATA_KEY_TITLE), a = md.getString(MediaMetadata.METADATA_KEY_ARTIST);
-                    if (t != null || a != null) song = "«" + t + "» — " + a;
+                    if (t != null || a != null) song = "«" + Main.nn(t) + "» — " + Main.nn(a);
                 }
             } catch (Throwable ignored) { }
             sb.append("\n  ").append(cur ? "* " : "· ").append(m.getPackageName()).append(": ").append(st).append(", ").append(song);

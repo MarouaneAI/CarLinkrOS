@@ -54,7 +54,7 @@ final class Projection {
         try {
             if (x != null) for (String k : new java.util.TreeSet<String>(x.keySet())) {
                 if (b.length() > 600) { b.append(" …"); break; }
-                b.append(" · ").append(k).append("=").append(cut(String.valueOf(x.get(k))));
+                b.append(" · ").append(k).append("=").append(cut(Main.nn(x.get(k))));
             }
         } catch (Throwable e) { b.append(" · ").append(e.getClass().getSimpleName()); }
         casts.put(action, b.toString());

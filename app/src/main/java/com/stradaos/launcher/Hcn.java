@@ -146,11 +146,11 @@ class Hcn {
     private void process(Object mi, boolean event) {
         long now = SystemClock.elapsedRealtime();
         lastAt = now;
-        try { if (getSourcePackage != null) sourcePkg = String.valueOf(getSourcePackage.invoke(info)); } catch (Throwable ignored) { }
+        try { if (getSourcePackage != null) sourcePkg = Main.nn(getSourcePackage.invoke(info)); } catch (Throwable ignored) { }
         if (mi == null) { lastInfo = "vacía"; hide(); return; }
         String cls = sf(mi, "className"), file = sf(mi, "fileName"), state = sf(mi, "state");
         long dur = nf(mi, "duration"), pos = nf(mi, "position");
-        lastInfo = cls + " · " + (file == null || file.length() == 0 ? "(sin archivo)" : file) + " · " + state
+        lastInfo = Main.nn(cls) + " · " + (file == null || file.length() == 0 ? "(sin archivo)" : file) + " · " + Main.nn(state)
                 + " · " + (pos / 1000) + "/" + (dur / 1000) + " s" + (event ? " (aviso)" : "");
         if (file == null || file.trim().length() == 0) { hide(); return; }
         boolean playing = "start".equalsIgnoreCase(state);

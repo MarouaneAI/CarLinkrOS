@@ -410,7 +410,7 @@ public class NowPlaying {
         }
         avrcpCount++;
         avrcpAt = android.os.SystemClock.elapsedRealtime();
-        avrcpLast = "«" + btTitle + "» — " + btArtist
+        avrcpLast = "«" + Main.nn(btTitle) + "» — " + Main.nn(btArtist)
                 + (t.playing == null ? "" : t.playing ? " · sonando" : " · en pausa")
                 + (t.positionMs >= 0 ? " · " + (t.positionMs / 1000) + " s" : "");
         if (t.title == null && t.artist == null && t.playing == null) return true;
