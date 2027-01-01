@@ -2685,3 +2685,56 @@ cargando	جارٍ التحميل
 estado {}	الحالة {}
 canción nueva	أغنية جديدة
 Android Auto (corregido)	Android Auto (مصحَّح)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	تبدو الصورة الجانبية أفضل. يمكنك أيضًا إضافتها لاحقًا من الإعدادات ← المركبة.
+Cambiar la foto	تغيير الصورة
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	اضغط على إذن لمنحه. يمكنك تغييره لاحقًا من الإعدادات ← النظام ← الأذونات.
+Permisos	الأذونات
+Foto del perfil	صورة الملف الشخصي
+Perfil {}	الملف الشخصي {}
+¿Quién conduce?	من يقود؟
+No se pudo cambiar de perfil	تعذّر تبديل الملف الشخصي
+Perfil: {}	الملف الشخصي: {}
+Perfiles	الملفات الشخصية
+Dos conductores	سائقان
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	لكل سائق سمته ولونه واسمه وصورته وشريط تطبيقاته. بيانات السيارة (المسافة المقطوعة والصيانة والضمان) واحدة للاثنين.
+Nombre y foto	الاسم والصورة
+Cambiar a este perfil, nombre y foto	التبديل إلى هذا الملف الشخصي، الاسم والصورة
+Usar este perfil	استخدام هذا الملف الشخصي
+La foto va directo a la pantalla del carro, no a internet.	تنتقل الصورة مباشرةً إلى شاشة السيارة، وليس إلى الإنترنت.
+Consejo: usa una foto con la cara en el centro.	نصيحة: استخدم صورة يكون الوجه في وسطها.
+Buscar en Ajustes	البحث في الإعدادات
+Escribe lo que buscas, por ejemplo: mapa	اكتب ما تبحث عنه، مثلًا: خريطة
+No encontramos nada con eso. Prueba con otra palabra.	لم يتم العثور على شيء. جرّب كلمة أخرى.
+Toca para elegir otro, dejar de usarlo o borrarlo	اضغط لاختيار خريطة أخرى أو إيقاف استخدامها أو حذفها
+Elegir otro mapa	اختيار خريطة أخرى
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	ليس لدى CarLinkrOS إذن لقراءة الملفات، لذلك لا يمكنه البحث عن الخرائط. امنح الإذن أو ابحث عن الملف بنفسك.
+Dar permiso	منح الإذن
+Nombre, vehículo, color, foto y permisos	الاسم والمركبة واللون والصورة والأذونات
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	كل إذن من أذونات CarLinkrOS: فائدته، وهل هو ممنوح، وزر لمنحه
+Permisos → Archivos → Permitir	الأذونات ← الملفات ← السماح
+Permisos → Almacenamiento → Permitir	الأذونات ← التخزين ← السماح
+Android ya no lo pregunta	لم يعد Android يسأل عن ذلك
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	لا يمكن منح هذا الإذن إلا من إعدادات Android. اضغط هناك على:
+Permisos de CarLinkrOS	أذونات CarLinkrOS
+Todos los permisos en Android	كل الأذونات في Android
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	صفحة CarLinkrOS في إعدادات Android لمنح الأذونات أو إلغائها
+Permitido	مسموح
+Ubicación	الموقع
+Para el mapa, la velocidad y los kilómetros	للخريطة والسرعة والكيلومترات
+Archivos y USB	الملفات وUSB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	للعثور على الخرائط بلا اتصال ومقاطع الفيديو والنسخ الاحتياطية في الذاكرة أو على USB
+Fotos	الصور
+Para elegir la foto del vehículo, los fondos y los íconos	لاختيار صورة المركبة والخلفيات والأيقونات
+Permisos → Fotos y videos → Permitir	الأذونات ← الصور والفيديو ← السماح
+Acceso a notificaciones	الوصول إلى الإشعارات
+Para ver la canción y la carátula de otras apps	لعرض الأغنية والغلاف من التطبيقات الأخرى
+Para instalar las versiones nuevas de CarLinkrOS	لتثبيت الإصدارات الجديدة من CarLinkrOS
+Mostrar sobre otras apps	الظهور فوق التطبيقات الأخرى
+Para que CarLinkrOS se abra solo al encender	ليفتح CarLinkrOS تلقائيًا عند التشغيل
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	اختياري. للعودة إلى CarLinkrOS عند ظهور قائمة المصنع
+Android se actualizó	تم تحديث Android
+Después de la actualización, CarLinkrOS perdió esto:	بعد التحديث فقد CarLinkrOS ما يلي:
+El mapa sin conexión no abre	الخريطة بلا اتصال لا تفتح
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	ليس لدى CarLinkrOS إذن لقراءة الملفات. امنح الإذن أو اختر الخريطة مرة أخرى.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	عثر CarLinkrOS على خريطة أخرى تعمل. هل تريد استخدامها؟
+Usar este mapa	استخدام هذه الخريطة

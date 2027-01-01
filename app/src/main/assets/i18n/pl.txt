@@ -2664,3 +2664,56 @@ cargando	ładowanie
 estado {}	stan {}
 canción nueva	nowy utwór
 Android Auto (corregido)	Android Auto (skorygowano)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Najlepiej wygląda zdjęcie z boku. Możesz je też dodać później w Ustawienia → Pojazd.
+Cambiar la foto	Zmień zdjęcie
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Dotknij uprawnienia, aby je nadać. Możesz je później zmienić w Ustawienia → System → Uprawnienia.
+Permisos	Uprawnienia
+Foto del perfil	Zdjęcie profilu
+Perfil {}	Profil {}
+¿Quién conduce?	Kto prowadzi?
+No se pudo cambiar de perfil	Nie udało się zmienić profilu
+Perfil: {}	Profil: {}
+Perfiles	Profile
+Dos conductores	Dwóch kierowców
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Każdy ma własny motyw, kolor, imię, zdjęcie i pasek aplikacji. Dane samochodu (przebieg, konserwacja, gwarancja) są wspólne dla obu.
+Nombre y foto	Imię i zdjęcie
+Cambiar a este perfil, nombre y foto	Przełącz na ten profil, imię i zdjęcie
+Usar este perfil	Użyj tego profilu
+La foto va directo a la pantalla del carro, no a internet.	Zdjęcie trafia prosto na ekran w samochodzie, nie do internetu.
+Consejo: usa una foto con la cara en el centro.	Wskazówka: użyj zdjęcia z twarzą na środku.
+Buscar en Ajustes	Szukaj w ustawieniach
+Escribe lo que buscas, por ejemplo: mapa	Wpisz, czego szukasz, na przykład: mapa
+No encontramos nada con eso. Prueba con otra palabra.	Nic nie znaleziono. Spróbuj innego słowa.
+Toca para elegir otro, dejar de usarlo o borrarlo	Dotknij, aby wybrać inną, przestać jej używać lub ją usunąć
+Elegir otro mapa	Wybierz inną mapę
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS nie ma uprawnień do odczytu plików, więc nie może szukać map. Nadaj uprawnienie lub znajdź plik samodzielnie.
+Dar permiso	Nadaj uprawnienie
+Nombre, vehículo, color, foto y permisos	Imię, pojazd, kolor, zdjęcie i uprawnienia
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	Każde uprawnienie CarLinkrOS: do czego służy, czy jest nadane i przycisk, aby je nadać
+Permisos → Archivos → Permitir	Uprawnienia → Pliki → Zezwól
+Permisos → Almacenamiento → Permitir	Uprawnienia → Pamięć → Zezwól
+Android ya no lo pregunta	Android już o to nie pyta
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	To uprawnienie można nadać tylko w ustawieniach Androida. Dotknij tam:
+Permisos de CarLinkrOS	Uprawnienia CarLinkrOS
+Todos los permisos en Android	Wszystkie uprawnienia w Androidzie
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	Strona CarLinkrOS w ustawieniach Androida, gdzie można nadać lub cofnąć uprawnienia
+Permitido	Dozwolone
+Ubicación	Lokalizacja
+Para el mapa, la velocidad y los kilómetros	Do mapy, prędkości i kilometrów
+Archivos y USB	Pliki i USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Aby znaleźć mapy offline, filmy i kopie zapasowe w pamięci lub na USB
+Fotos	Zdjęcia
+Para elegir la foto del vehículo, los fondos y los íconos	Aby wybrać zdjęcie pojazdu, tła i ikony
+Permisos → Fotos y videos → Permitir	Uprawnienia → Zdjęcia i filmy → Zezwól
+Acceso a notificaciones	Dostęp do powiadomień
+Para ver la canción y la carátula de otras apps	Aby widzieć utwór i okładkę z innych aplikacji
+Para instalar las versiones nuevas de CarLinkrOS	Aby instalować nowe wersje CarLinkrOS
+Mostrar sobre otras apps	Wyświetlanie nad innymi aplikacjami
+Para que CarLinkrOS se abra solo al encender	Aby CarLinkrOS sam się otwierał po włączeniu
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Opcjonalne. Aby wrócić do CarLinkrOS, gdy pojawi się menu fabryczne
+Android se actualizó	Android został zaktualizowany
+Después de la actualización, CarLinkrOS perdió esto:	Po aktualizacji CarLinkrOS utracił to:
+El mapa sin conexión no abre	Mapa offline się nie otwiera
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS nie ma uprawnień do odczytu plików. Nadaj uprawnienie lub wybierz mapę ponownie.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS znalazł inną mapę, która działa. Chcesz jej użyć?
+Usar este mapa	Użyj tej mapy

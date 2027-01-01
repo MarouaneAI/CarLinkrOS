@@ -2648,3 +2648,56 @@ cargando	laden
 estado {}	status {}
 canción nueva	nieuw nummer
 Android Auto (corregido)	Android Auto (gecorrigeerd)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Een foto van de zijkant ziet er het best uit. Je kunt hem ook later toevoegen via Instellingen → Voertuig.
+Cambiar la foto	Foto wijzigen
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Tik op een recht om het te geven. Je kunt het later wijzigen via Instellingen → Systeem → Rechten.
+Permisos	Rechten
+Foto del perfil	Profielfoto
+Perfil {}	Profiel {}
+¿Quién conduce?	Wie rijdt er?
+No se pudo cambiar de perfil	Kan niet van profiel wisselen
+Perfil: {}	Profiel: {}
+Perfiles	Profielen
+Dos conductores	Twee bestuurders
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Ieder met een eigen thema, kleur, naam, foto en balk met apps. De gegevens van de auto (kilometerstand, onderhoud, garantie) zijn voor beiden gelijk.
+Nombre y foto	Naam en foto
+Cambiar a este perfil, nombre y foto	Naar dit profiel wisselen, naam en foto
+Usar este perfil	Dit profiel gebruiken
+La foto va directo a la pantalla del carro, no a internet.	De foto gaat rechtstreeks naar het scherm in de auto, niet naar internet.
+Consejo: usa una foto con la cara en el centro.	Tip: gebruik een foto met het gezicht in het midden.
+Buscar en Ajustes	Zoeken in instellingen
+Escribe lo que buscas, por ejemplo: mapa	Typ wat je zoekt, bijvoorbeeld: kaart
+No encontramos nada con eso. Prueba con otra palabra.	Niets gevonden. Probeer een ander woord.
+Toca para elegir otro, dejar de usarlo o borrarlo	Tik om een andere te kiezen, deze niet meer te gebruiken of te verwijderen
+Elegir otro mapa	Andere kaart kiezen
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS mag geen bestanden lezen en kan daarom geen kaarten zoeken. Geef toestemming of zoek het bestand zelf.
+Dar permiso	Toestemming geven
+Nombre, vehículo, color, foto y permisos	Naam, voertuig, kleur, foto en rechten
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	Elk recht van CarLinkrOS: waar het voor is, of het aan staat en een knop om het te geven
+Permisos → Archivos → Permitir	Rechten → Bestanden → Toestaan
+Permisos → Almacenamiento → Permitir	Rechten → Opslag → Toestaan
+Android ya no lo pregunta	Android vraagt het niet meer
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	Dit recht kun je alleen in de instellingen van Android geven. Tik daar op:
+Permisos de CarLinkrOS	Rechten van CarLinkrOS
+Todos los permisos en Android	Alle rechten in Android
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	De pagina van CarLinkrOS in de Android-instellingen, om rechten te geven of in te trekken
+Permitido	Toegestaan
+Ubicación	Locatie
+Para el mapa, la velocidad y los kilómetros	Voor de kaart, de snelheid en de kilometers
+Archivos y USB	Bestanden en USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Om offline kaarten, video's en back-ups te vinden in het geheugen of op een USB-stick
+Fotos	Foto's
+Para elegir la foto del vehículo, los fondos y los íconos	Om de foto van het voertuig, achtergronden en iconen te kiezen
+Permisos → Fotos y videos → Permitir	Rechten → Foto's en video's → Toestaan
+Acceso a notificaciones	Toegang tot meldingen
+Para ver la canción y la carátula de otras apps	Om het nummer en de albumhoes van andere apps te zien
+Para instalar las versiones nuevas de CarLinkrOS	Om nieuwe versies van CarLinkrOS te installeren
+Mostrar sobre otras apps	Boven andere apps weergeven
+Para que CarLinkrOS se abra solo al encender	Zodat CarLinkrOS vanzelf opent bij het starten
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Optioneel. Om terug te gaan naar CarLinkrOS als het fabrieksmenu verschijnt
+Android se actualizó	Android is bijgewerkt
+Después de la actualización, CarLinkrOS perdió esto:	Na de update is CarLinkrOS dit kwijt:
+El mapa sin conexión no abre	De offline kaart opent niet
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS mag geen bestanden lezen. Geef toestemming of kies de kaart opnieuw.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS heeft een andere kaart gevonden die wel werkt. Wil je die gebruiken?
+Usar este mapa	Deze kaart gebruiken

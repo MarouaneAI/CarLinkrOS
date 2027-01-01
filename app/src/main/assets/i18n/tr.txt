@@ -2687,3 +2687,56 @@ cargando	yükleniyor
 estado {}	durum {}
 canción nueva	yeni şarkı
 Android Auto (corregido)	Android Auto (düzeltildi)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Yandan çekilmiş fotoğraf daha iyi görünür. Daha sonra Ayarlar → Araç bölümünden de ekleyebilirsin.
+Cambiar la foto	Fotoğrafı değiştir
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Vermek için bir izne dokun. Daha sonra Ayarlar → Sistem → İzinler bölümünden değiştirebilirsin.
+Permisos	İzinler
+Foto del perfil	Profil fotoğrafı
+Perfil {}	Profil {}
+¿Quién conduce?	Kim sürüyor?
+No se pudo cambiar de perfil	Profil değiştirilemedi
+Perfil: {}	Profil: {}
+Perfiles	Profiller
+Dos conductores	İki sürücü
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Her birinin kendi teması, rengi, adı, fotoğrafı ve uygulama çubuğu var. Araç bilgileri (kilometre, bakım, garanti) ikisi için de aynıdır.
+Nombre y foto	Ad ve fotoğraf
+Cambiar a este perfil, nombre y foto	Bu profile geç, ad ve fotoğraf
+Usar este perfil	Bu profili kullan
+La foto va directo a la pantalla del carro, no a internet.	Fotoğraf internete değil, doğrudan araçtaki ekrana gider.
+Consejo: usa una foto con la cara en el centro.	İpucu: yüzün ortada olduğu bir fotoğraf kullan.
+Buscar en Ajustes	Ayarlarda ara
+Escribe lo que buscas, por ejemplo: mapa	Aradığını yaz, örneğin: harita
+No encontramos nada con eso. Prueba con otra palabra.	Hiçbir şey bulunamadı. Başka bir kelime dene.
+Toca para elegir otro, dejar de usarlo o borrarlo	Başka birini seçmek, kullanmayı bırakmak veya silmek için dokun
+Elegir otro mapa	Başka harita seç
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS dosyaları okuma iznine sahip değil, bu yüzden harita arayamıyor. İzin ver veya dosyayı kendin bul.
+Dar permiso	İzin ver
+Nombre, vehículo, color, foto y permisos	Ad, araç, renk, fotoğraf ve izinler
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	CarLinkrOS'un her izni: ne işe yaradığı, verilip verilmediği ve vermek için bir düğme
+Permisos → Archivos → Permitir	İzinler → Dosyalar → İzin ver
+Permisos → Almacenamiento → Permitir	İzinler → Depolama → İzin ver
+Android ya no lo pregunta	Android artık sormuyor
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	Bu izin yalnızca Android ayarlarından verilebilir. Orada şuna dokun:
+Permisos de CarLinkrOS	CarLinkrOS izinleri
+Todos los permisos en Android	Android'deki tüm izinler
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	İzin vermek veya kaldırmak için Android ayarlarındaki CarLinkrOS sayfası
+Permitido	İzin verildi
+Ubicación	Konum
+Para el mapa, la velocidad y los kilómetros	Harita, hız ve kilometre için
+Archivos y USB	Dosyalar ve USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Bellekteki veya USB'deki çevrimdışı haritaları, videoları ve yedekleri bulmak için
+Fotos	Fotoğraflar
+Para elegir la foto del vehículo, los fondos y los íconos	Araç fotoğrafını, arka planları ve simgeleri seçmek için
+Permisos → Fotos y videos → Permitir	İzinler → Fotoğraflar ve videolar → İzin ver
+Acceso a notificaciones	Bildirim erişimi
+Para ver la canción y la carátula de otras apps	Diğer uygulamalardaki şarkıyı ve kapağı görmek için
+Para instalar las versiones nuevas de CarLinkrOS	CarLinkrOS'un yeni sürümlerini yüklemek için
+Mostrar sobre otras apps	Diğer uygulamaların üzerinde göster
+Para que CarLinkrOS se abra solo al encender	CarLinkrOS'un açılışta kendiliğinden açılması için
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	İsteğe bağlı. Fabrika menüsü çıktığında CarLinkrOS'a dönmek için
+Android se actualizó	Android güncellendi
+Después de la actualización, CarLinkrOS perdió esto:	Güncellemeden sonra CarLinkrOS şunları kaybetti:
+El mapa sin conexión no abre	Çevrimdışı harita açılmıyor
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS dosyaları okuma iznine sahip değil. İzin ver veya haritayı yeniden seç.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS çalışan başka bir harita buldu. Kullanmak ister misin?
+Usar este mapa	Bu haritayı kullan

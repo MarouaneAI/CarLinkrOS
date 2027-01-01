@@ -2686,3 +2686,56 @@ cargando	загрузка
 estado {}	состояние {}
 canción nueva	новая песня
 Android Auto (corregido)	Android Auto (исправлено)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Лучше всего смотрится фото сбоку. Его можно добавить и позже: Настройки → Автомобиль.
+Cambiar la foto	Изменить фото
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Нажмите на разрешение, чтобы выдать его. Позже его можно изменить: Настройки → Система → Разрешения.
+Permisos	Разрешения
+Foto del perfil	Фото профиля
+Perfil {}	Профиль {}
+¿Quién conduce?	Кто за рулём?
+No se pudo cambiar de perfil	Не удалось сменить профиль
+Perfil: {}	Профиль: {}
+Perfiles	Профили
+Dos conductores	Два водителя
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	У каждого своя тема, цвет, имя, фото и панель приложений. Данные автомобиля (пробег, обслуживание, гарантия) общие для обоих.
+Nombre y foto	Имя и фото
+Cambiar a este perfil, nombre y foto	Перейти на этот профиль, имя и фото
+Usar este perfil	Использовать этот профиль
+La foto va directo a la pantalla del carro, no a internet.	Фото передаётся прямо на экран в машине, а не в интернет.
+Consejo: usa una foto con la cara en el centro.	Совет: выберите фото, где лицо находится в центре.
+Buscar en Ajustes	Поиск в настройках
+Escribe lo que buscas, por ejemplo: mapa	Введите, что ищете, например: карта
+No encontramos nada con eso. Prueba con otra palabra.	Ничего не найдено. Попробуйте другое слово.
+Toca para elegir otro, dejar de usarlo o borrarlo	Нажмите, чтобы выбрать другую, отключить или удалить её
+Elegir otro mapa	Выбрать другую карту
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	У CarLinkrOS нет разрешения на чтение файлов, поэтому он не может искать карты. Дайте разрешение или найдите файл сами.
+Dar permiso	Дать разрешение
+Nombre, vehículo, color, foto y permisos	Имя, автомобиль, цвет, фото и разрешения
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	Все разрешения CarLinkrOS: для чего нужны, выданы ли они, и кнопка, чтобы их выдать
+Permisos → Archivos → Permitir	Разрешения → Файлы → Разрешить
+Permisos → Almacenamiento → Permitir	Разрешения → Память → Разрешить
+Android ya no lo pregunta	Android больше не спрашивает
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	Это разрешение можно дать только в настройках Android. Нажмите там:
+Permisos de CarLinkrOS	Разрешения CarLinkrOS
+Todos los permisos en Android	Все разрешения в Android
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	Страница CarLinkrOS в настройках Android, где можно выдать или отозвать разрешения
+Permitido	Разрешено
+Ubicación	Геолокация
+Para el mapa, la velocidad y los kilómetros	Для карты, скорости и пробега
+Archivos y USB	Файлы и USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Чтобы находить офлайн-карты, видео и копии в памяти или на USB-накопителе
+Fotos	Фотографии
+Para elegir la foto del vehículo, los fondos y los íconos	Чтобы выбирать фото автомобиля, фоны и значки
+Permisos → Fotos y videos → Permitir	Разрешения → Фото и видео → Разрешить
+Acceso a notificaciones	Доступ к уведомлениям
+Para ver la canción y la carátula de otras apps	Чтобы видеть песню и обложку из других приложений
+Para instalar las versiones nuevas de CarLinkrOS	Чтобы устанавливать новые версии CarLinkrOS
+Mostrar sobre otras apps	Показ поверх других приложений
+Para que CarLinkrOS se abra solo al encender	Чтобы CarLinkrOS сам открывался при включении
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Необязательно. Чтобы вернуться в CarLinkrOS, когда появляется заводское меню
+Android se actualizó	Android обновился
+Después de la actualización, CarLinkrOS perdió esto:	После обновления CarLinkrOS потерял следующее:
+El mapa sin conexión no abre	Офлайн-карта не открывается
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	У CarLinkrOS нет разрешения на чтение файлов. Дайте разрешение или выберите карту снова.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS нашёл другую карту, которая работает. Использовать её?
+Usar este mapa	Использовать эту карту

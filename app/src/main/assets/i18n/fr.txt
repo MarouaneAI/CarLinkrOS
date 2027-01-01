@@ -2685,3 +2685,56 @@ cargando	chargement
 estado {}	état {}
 canción nueva	nouveau titre
 Android Auto (corregido)	Android Auto (corrigé)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Une photo de profil rend mieux. Vous pouvez aussi l'ajouter plus tard dans Réglages → Véhicule.
+Cambiar la foto	Changer la photo
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Touchez une autorisation pour l'accorder. Vous pourrez la modifier plus tard dans Réglages → Système → Autorisations.
+Permisos	Autorisations
+Foto del perfil	Photo du profil
+Perfil {}	Profil {}
+¿Quién conduce?	Qui conduit ?
+No se pudo cambiar de perfil	Impossible de changer de profil
+Perfil: {}	Profil : {}
+Perfiles	Profils
+Dos conductores	Deux conducteurs
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Chacun avec son thème, sa couleur, son nom, sa photo et sa barre d'applis. Les données de la voiture (kilométrage, entretien, garantie) sont les mêmes pour les deux.
+Nombre y foto	Nom et photo
+Cambiar a este perfil, nombre y foto	Passer à ce profil, nom et photo
+Usar este perfil	Utiliser ce profil
+La foto va directo a la pantalla del carro, no a internet.	La photo va directement à l'écran de la voiture, pas sur internet.
+Consejo: usa una foto con la cara en el centro.	Astuce : utilisez une photo avec le visage au centre.
+Buscar en Ajustes	Rechercher dans les réglages
+Escribe lo que buscas, por ejemplo: mapa	Écrivez ce que vous cherchez, par exemple : carte
+No encontramos nada con eso. Prueba con otra palabra.	Aucun résultat. Essayez un autre mot.
+Toca para elegir otro, dejar de usarlo o borrarlo	Touchez pour en choisir une autre, ne plus l'utiliser ou la supprimer
+Elegir otro mapa	Choisir une autre carte
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS n'est pas autorisé à lire les fichiers et ne peut donc pas chercher de cartes. Accordez l'autorisation ou cherchez le fichier vous-même.
+Dar permiso	Accorder l'autorisation
+Nombre, vehículo, color, foto y permisos	Nom, véhicule, couleur, photo et autorisations
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	Chaque autorisation de CarLinkrOS : à quoi elle sert, si elle est accordée et un bouton pour l'accorder
+Permisos → Archivos → Permitir	Autorisations → Fichiers → Autoriser
+Permisos → Almacenamiento → Permitir	Autorisations → Stockage → Autoriser
+Android ya no lo pregunta	Android ne le demande plus
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	Cette autorisation ne peut être accordée que dans les réglages Android. Touchez-y :
+Permisos de CarLinkrOS	Autorisations de CarLinkrOS
+Todos los permisos en Android	Toutes les autorisations dans Android
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	La page de CarLinkrOS dans les réglages Android, pour accorder ou retirer des autorisations
+Permitido	Autorisé
+Ubicación	Position
+Para el mapa, la velocidad y los kilómetros	Pour la carte, la vitesse et les kilomètres
+Archivos y USB	Fichiers et USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Pour trouver les cartes hors ligne, les vidéos et les sauvegardes dans la mémoire ou sur une clé USB
+Fotos	Photos
+Para elegir la foto del vehículo, los fondos y los íconos	Pour choisir la photo du véhicule, les fonds d'écran et les icônes
+Permisos → Fotos y videos → Permitir	Autorisations → Photos et vidéos → Autoriser
+Acceso a notificaciones	Accès aux notifications
+Para ver la canción y la carátula de otras apps	Pour voir le titre et la pochette des autres applis
+Para instalar las versiones nuevas de CarLinkrOS	Pour installer les nouvelles versions de CarLinkrOS
+Mostrar sobre otras apps	Afficher par-dessus les autres applis
+Para que CarLinkrOS se abra solo al encender	Pour que CarLinkrOS s'ouvre tout seul au démarrage
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Facultatif. Pour revenir à CarLinkrOS quand le menu d'usine apparaît
+Android se actualizó	Android a été mis à jour
+Después de la actualización, CarLinkrOS perdió esto:	Après la mise à jour, CarLinkrOS a perdu ceci :
+El mapa sin conexión no abre	La carte hors ligne ne s'ouvre pas
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS n'est pas autorisé à lire les fichiers. Accordez l'autorisation ou choisissez de nouveau la carte.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS a trouvé une autre carte qui fonctionne. Voulez-vous l'utiliser ?
+Usar este mapa	Utiliser cette carte

@@ -1,15 +1,19 @@
 [](#lang-nl)
-# CarLinkrOS 1.5.0
+# CarLinkrOS 1.6.0
 
-- **Foto vanaf je telefoon:** scan een QR-code en stuur de foto van je auto via wifi of je hotspot naar het scherm. Er komt geen internet aan te pas.
-- **Minder werk op de achtergrond:** de controle op Bluetooth en muziek draait rustiger als een andere app open is. De kilometerteller telt gewoon door.
-- **Draadloze CarPlay:** nettere spelerkaart als het scherm geen nummer doorgeeft.
-- **Diagnose:** toont nu ook de opstarttijd en vloeiendheid. Het rapport voor CarLinkr is uitgebreider; je leest en verstuurt het zelf, zonder kenteken, locatie of kilometerstand.
+- **Kaart altijd te kiezen:** je kunt altijd een kaartbestand zoeken, ook als het vorige niet meer werkt. Vindt CarLinkrOS een andere kaart die wel werkt, dan vraagt hij of je die wilt gebruiken.
+- **Scherm Rechten:** in Instellingen → Systeem zie je per recht waar het voor is en of het aan staat.
+- **Controle na een Android-update:** mist CarLinkrOS daarna iets, dan krijg je één melding met een knop om het te herstellen.
+- **Profielen voor twee bestuurders:** ieder een eigen thema, kleur, naam en foto. Staat standaard uit; aan te zetten in Instellingen. De gegevens van de auto blijven gelijk.
+- **Zoeken in instellingen:** typ een woord en ga direct naar de juiste plek.
+- **Installatie:** rechten en standaard-app komen nu als laatste. Na een herstart ga je verder waar je was.
 
 [](#lang-en)
-# CarLinkrOS 1.5.0
+# CarLinkrOS 1.6.0
 
-- **Photo from your phone:** scan a QR code and send the photo of your car to the screen over Wi-Fi or your hotspot. No internet involved.
-- **Less background work:** the Bluetooth and music check runs less often while another app is open. The odometer keeps counting.
-- **Wireless CarPlay:** a neater player card when the screen shares no song.
-- **Diagnosis:** now also shows start-up time and smoothness. The report for CarLinkr is more complete; you read and send it yourself, without licence plate, location or mileage.
+- **Always choose a map:** you can always look for a map file, even if the previous one no longer works. If CarLinkrOS finds another map that does work, it asks whether you want to use it.
+- **Permissions screen:** Settings → System shows what each permission is for and whether it is granted.
+- **Check after an Android update:** if CarLinkrOS is missing something afterwards, you get one message with a button to fix it.
+- **Profiles for two drivers:** each with their own theme, color, name and photo. Off by default; turn it on in Settings. The car's data stays the same.
+- **Search settings:** type a word and go straight to the right place.
+- **Setup:** permissions and default app now come last. After a restart you continue where you left off.

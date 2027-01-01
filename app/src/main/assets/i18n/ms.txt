@@ -2685,3 +2685,56 @@ cargando	memuatkan
 estado {}	status {}
 canción nueva	lagu baharu
 Android Auto (corregido)	Android Auto (dibetulkan)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Foto dari sisi kelihatan paling baik. Anda juga boleh menambahnya kemudian di Tetapan → Kenderaan.
+Cambiar la foto	Tukar gambar
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Ketik kebenaran untuk memberikannya. Anda boleh menukarnya kemudian di Tetapan → Sistem → Kebenaran.
+Permisos	Kebenaran
+Foto del perfil	Gambar profil
+Perfil {}	Profil {}
+¿Quién conduce?	Siapa yang memandu?
+No se pudo cambiar de perfil	Tidak dapat menukar profil
+Perfil: {}	Profil: {}
+Perfiles	Profil
+Dos conductores	Dua pemandu
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Setiap satu dengan tema, warna, nama, gambar dan bar aplikasi sendiri. Data kereta (perbatuan, penyelenggaraan, waranti) adalah sama untuk kedua-duanya.
+Nombre y foto	Nama dan gambar
+Cambiar a este perfil, nombre y foto	Tukar ke profil ini, nama dan gambar
+Usar este perfil	Guna profil ini
+La foto va directo a la pantalla del carro, no a internet.	Foto dihantar terus ke skrin kereta, bukan ke internet.
+Consejo: usa una foto con la cara en el centro.	Petua: gunakan gambar dengan wajah di tengah.
+Buscar en Ajustes	Cari dalam tetapan
+Escribe lo que buscas, por ejemplo: mapa	Taip apa yang anda cari, contohnya: peta
+No encontramos nada con eso. Prueba con otra palabra.	Tiada apa-apa ditemui. Cuba perkataan lain.
+Toca para elegir otro, dejar de usarlo o borrarlo	Ketik untuk memilih yang lain, berhenti menggunakannya atau memadamnya
+Elegir otro mapa	Pilih peta lain
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS tiada kebenaran untuk membaca fail, jadi ia tidak dapat mencari peta. Beri kebenaran atau cari fail itu sendiri.
+Dar permiso	Beri kebenaran
+Nombre, vehículo, color, foto y permisos	Nama, kenderaan, warna, gambar dan kebenaran
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	Setiap kebenaran CarLinkrOS: kegunaannya, sama ada sudah diberi dan butang untuk memberikannya
+Permisos → Archivos → Permitir	Kebenaran → Fail → Benarkan
+Permisos → Almacenamiento → Permitir	Kebenaran → Storan → Benarkan
+Android ya no lo pregunta	Android tidak lagi bertanya
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	Kebenaran ini hanya boleh diberi dalam tetapan Android. Ketik di sana:
+Permisos de CarLinkrOS	Kebenaran CarLinkrOS
+Todos los permisos en Android	Semua kebenaran dalam Android
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	Halaman CarLinkrOS dalam tetapan Android, untuk memberi atau menarik balik kebenaran
+Permitido	Dibenarkan
+Ubicación	Lokasi
+Para el mapa, la velocidad y los kilómetros	Untuk peta, kelajuan dan kilometer
+Archivos y USB	Fail dan USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Untuk mencari peta luar talian, video dan sandaran dalam storan atau pada USB
+Fotos	Gambar
+Para elegir la foto del vehículo, los fondos y los íconos	Untuk memilih gambar kenderaan, latar belakang dan ikon
+Permisos → Fotos y videos → Permitir	Kebenaran → Foto dan video → Benarkan
+Acceso a notificaciones	Akses pemberitahuan
+Para ver la canción y la carátula de otras apps	Untuk melihat lagu dan kulit album daripada aplikasi lain
+Para instalar las versiones nuevas de CarLinkrOS	Untuk memasang versi baharu CarLinkrOS
+Mostrar sobre otras apps	Papar di atas aplikasi lain
+Para que CarLinkrOS se abra solo al encender	Supaya CarLinkrOS terbuka sendiri semasa dihidupkan
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Pilihan. Untuk kembali ke CarLinkrOS apabila menu kilang muncul
+Android se actualizó	Android telah dikemas kini
+Después de la actualización, CarLinkrOS perdió esto:	Selepas kemas kini, CarLinkrOS kehilangan ini:
+El mapa sin conexión no abre	Peta luar talian tidak dapat dibuka
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS tiada kebenaran untuk membaca fail. Beri kebenaran atau pilih peta sekali lagi.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS menemui peta lain yang berfungsi. Mahu menggunakannya?
+Usar este mapa	Guna peta ini

@@ -2685,3 +2685,56 @@ cargando	加载中
 estado {}	状态 {}
 canción nueva	新歌曲
 Android Auto (corregido)	Android Auto（已校正）
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	侧面照片效果最好。以后也可以在 设置 → 车辆 中添加。
+Cambiar la foto	更换照片
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	点按某项权限即可授予。以后可以在 设置 → 系统 → 权限 中更改。
+Permisos	权限
+Foto del perfil	个人资料照片
+Perfil {}	个人资料 {}
+¿Quién conduce?	谁在开车？
+No se pudo cambiar de perfil	无法切换个人资料
+Perfil: {}	个人资料：{}
+Perfiles	个人资料
+Dos conductores	两位驾驶员
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	每人都有自己的主题、颜色、名称、照片和应用栏。车辆数据（里程、保养、保修）两人共用。
+Nombre y foto	名称和照片
+Cambiar a este perfil, nombre y foto	切换到此个人资料、名称和照片
+Usar este perfil	使用此个人资料
+La foto va directo a la pantalla del carro, no a internet.	照片会直接发送到车机屏幕，不会上传到互联网。
+Consejo: usa una foto con la cara en el centro.	提示：请使用人脸位于中间的照片。
+Buscar en Ajustes	搜索设置
+Escribe lo que buscas, por ejemplo: mapa	输入要查找的内容，例如：地图
+No encontramos nada con eso. Prueba con otra palabra.	没有找到结果。请换个词试试。
+Toca para elegir otro, dejar de usarlo o borrarlo	点按可选择其他地图、停用或删除
+Elegir otro mapa	选择其他地图
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS 没有读取文件的权限，因此无法搜索地图。请授予权限或自行查找文件。
+Dar permiso	授予权限
+Nombre, vehículo, color, foto y permisos	名称、车辆、颜色、照片和权限
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	CarLinkrOS 的每项权限：用途、是否已授予以及授予按钮
+Permisos → Archivos → Permitir	权限 → 文件 → 允许
+Permisos → Almacenamiento → Permitir	权限 → 存储 → 允许
+Android ya no lo pregunta	Android 不再询问
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	此权限只能在 Android 设置中授予。请在那里点按：
+Permisos de CarLinkrOS	CarLinkrOS 的权限
+Todos los permisos en Android	Android 中的所有权限
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	Android 设置中的 CarLinkrOS 页面，用于授予或撤销权限
+Permitido	已允许
+Ubicación	位置
+Para el mapa, la velocidad y los kilómetros	用于地图、车速和里程
+Archivos y USB	文件和 USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	用于在存储空间或 USB 中查找离线地图、视频和备份
+Fotos	照片
+Para elegir la foto del vehículo, los fondos y los íconos	用于选择车辆照片、壁纸和图标
+Permisos → Fotos y videos → Permitir	权限 → 照片和视频 → 允许
+Acceso a notificaciones	通知使用权
+Para ver la canción y la carátula de otras apps	用于显示其他应用的歌曲和封面
+Para instalar las versiones nuevas de CarLinkrOS	用于安装 CarLinkrOS 的新版本
+Mostrar sobre otras apps	显示在其他应用上层
+Para que CarLinkrOS se abra solo al encender	让 CarLinkrOS 在开机时自动打开
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	可选。出厂菜单出现时用于返回 CarLinkrOS
+Android se actualizó	Android 已更新
+Después de la actualización, CarLinkrOS perdió esto:	更新后，CarLinkrOS 失去了以下内容：
+El mapa sin conexión no abre	离线地图打不开
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS 没有读取文件的权限。请授予权限或重新选择地图。
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS 找到了另一张可用的地图。要使用吗？
+Usar este mapa	使用此地图

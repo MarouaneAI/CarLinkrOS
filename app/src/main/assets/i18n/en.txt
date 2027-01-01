@@ -2689,3 +2689,56 @@ cargando	loading
 estado {}	state {}
 canción nueva	new song
 Android Auto (corregido)	Android Auto (corrected)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	A photo from the side looks best. You can also add it later in Settings → Vehicle.
+Cambiar la foto	Change photo
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Tap a permission to grant it. You can change it later in Settings → System → Permissions.
+Permisos	Permissions
+Foto del perfil	Profile photo
+Perfil {}	Profile {}
+¿Quién conduce?	Who is driving?
+No se pudo cambiar de perfil	Couldn't switch profiles
+Perfil: {}	Profile: {}
+Perfiles	Profiles
+Dos conductores	Two drivers
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Each with their own theme, color, name, photo and app bar. The car's data (mileage, maintenance, warranty) is the same for both.
+Nombre y foto	Name and photo
+Cambiar a este perfil, nombre y foto	Switch to this profile, name and photo
+Usar este perfil	Use this profile
+La foto va directo a la pantalla del carro, no a internet.	The photo goes straight to the screen in the car, not to the internet.
+Consejo: usa una foto con la cara en el centro.	Tip: use a photo with the face in the center.
+Buscar en Ajustes	Search settings
+Escribe lo que buscas, por ejemplo: mapa	Type what you are looking for, for example: map
+No encontramos nada con eso. Prueba con otra palabra.	Nothing found. Try another word.
+Toca para elegir otro, dejar de usarlo o borrarlo	Tap to choose another one, stop using it or delete it
+Elegir otro mapa	Choose another map
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	CarLinkrOS is not allowed to read files, so it can't look for maps. Grant the permission or find the file yourself.
+Dar permiso	Grant permission
+Nombre, vehículo, color, foto y permisos	Name, vehicle, color, photo and permissions
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	Every CarLinkrOS permission: what it is for, whether it is granted and a button to grant it
+Permisos → Archivos → Permitir	Permissions → Files → Allow
+Permisos → Almacenamiento → Permitir	Permissions → Storage → Allow
+Android ya no lo pregunta	Android no longer asks for it
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	This permission can only be granted in the Android settings. Tap there:
+Permisos de CarLinkrOS	CarLinkrOS permissions
+Todos los permisos en Android	All permissions in Android
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	The CarLinkrOS page in the Android settings, to grant or remove permissions
+Permitido	Allowed
+Ubicación	Location
+Para el mapa, la velocidad y los kilómetros	For the map, the speed and the mileage
+Archivos y USB	Files and USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	To find offline maps, videos and backups in the storage or on a USB drive
+Fotos	Photos
+Para elegir la foto del vehículo, los fondos y los íconos	To choose the vehicle photo, wallpapers and icons
+Permisos → Fotos y videos → Permitir	Permissions → Photos and videos → Allow
+Acceso a notificaciones	Notification access
+Para ver la canción y la carátula de otras apps	To show the song and cover art from other apps
+Para instalar las versiones nuevas de CarLinkrOS	To install new versions of CarLinkrOS
+Mostrar sobre otras apps	Display over other apps
+Para que CarLinkrOS se abra solo al encender	So CarLinkrOS opens by itself at startup
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Optional. To return to CarLinkrOS when the factory menu appears
+Android se actualizó	Android was updated
+Después de la actualización, CarLinkrOS perdió esto:	After the update, CarLinkrOS lost this:
+El mapa sin conexión no abre	The offline map won't open
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	CarLinkrOS is not allowed to read files. Grant the permission or choose the map again.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	CarLinkrOS found another map that does work. Do you want to use it?
+Usar este mapa	Use this map

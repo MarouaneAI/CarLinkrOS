@@ -2670,3 +2670,56 @@ cargando	betöltés
 estado {}	állapot: {}
 canción nueva	új szám
 Android Auto (corregido)	Android Auto (javítva)
+Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.	Oldalról készült fotó mutat a legjobban. Később is hozzáadhatod itt: Beállítások → Jármű.
+Cambiar la foto	Fotó módosítása
+Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.	Koppints egy engedélyre a megadásához. Később itt módosíthatod: Beállítások → Rendszer → Engedélyek.
+Permisos	Engedélyek
+Foto del perfil	Profilfotó
+Perfil {}	{}. profil
+¿Quién conduce?	Ki vezet?
+No se pudo cambiar de perfil	Nem sikerült profilt váltani
+Perfil: {}	Profil: {}
+Perfiles	Profilok
+Dos conductores	Két vezető
+Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.	Mindkettőnek saját témája, színe, neve, fotója és alkalmazássávja van. Az autó adatai (kilométeróra, karbantartás, garancia) mindkettőnél ugyanazok.
+Nombre y foto	Név és fotó
+Cambiar a este perfil, nombre y foto	Váltás erre a profilra, név és fotó
+Usar este perfil	Profil használata
+La foto va directo a la pantalla del carro, no a internet.	A fotó közvetlenül az autó kijelzőjére kerül, nem az internetre.
+Consejo: usa una foto con la cara en el centro.	Tipp: olyan fotót használj, amelyen az arc középen van.
+Buscar en Ajustes	Keresés a beállításokban
+Escribe lo que buscas, por ejemplo: mapa	Írd be, mit keresel, például: térkép
+No encontramos nada con eso. Prueba con otra palabra.	Nincs találat. Próbálj másik szót.
+Toca para elegir otro, dejar de usarlo o borrarlo	Koppints másik választásához, a használat leállításához vagy a törléshez
+Elegir otro mapa	Másik térkép választása
+CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo.	A CarLinkrOS nem olvashat fájlokat, ezért nem tud térképet keresni. Add meg az engedélyt, vagy keresd meg te a fájlt.
+Dar permiso	Engedély megadása
+Nombre, vehículo, color, foto y permisos	Név, jármű, szín, fotó és engedélyek
+Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo	A CarLinkrOS minden engedélye: mire való, meg van-e adva, és egy gomb a megadásához
+Permisos → Archivos → Permitir	Engedélyek → Fájlok → Engedélyezés
+Permisos → Almacenamiento → Permitir	Engedélyek → Tárhely → Engedélyezés
+Android ya no lo pregunta	Az Android már nem kérdezi meg
+Este permiso solo se puede dar en los ajustes de Android. Ahí toca:	Ezt az engedélyt csak az Android beállításaiban lehet megadni. Ott koppints erre:
+Permisos de CarLinkrOS	A CarLinkrOS engedélyei
+Todos los permisos en Android	Minden engedély az Androidban
+La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos	A CarLinkrOS oldala az Android beállításaiban, az engedélyek megadásához vagy visszavonásához
+Permitido	Engedélyezve
+Ubicación	Helymeghatározás
+Para el mapa, la velocidad y los kilómetros	A térképhez, a sebességhez és a kilométerekhez
+Archivos y USB	Fájlok és USB
+Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB	Offline térképek, videók és biztonsági mentések kereséséhez a tárhelyen vagy USB-n
+Fotos	Fotók
+Para elegir la foto del vehículo, los fondos y los íconos	A jármű fotójának, a hátterek és az ikonok kiválasztásához
+Permisos → Fotos y videos → Permitir	Engedélyek → Fotók és videók → Engedélyezés
+Acceso a notificaciones	Hozzáférés az értesítésekhez
+Para ver la canción y la carátula de otras apps	Más alkalmazások zeneszámának és borítójának megjelenítéséhez
+Para instalar las versiones nuevas de CarLinkrOS	A CarLinkrOS új verzióinak telepítéséhez
+Mostrar sobre otras apps	Megjelenítés más alkalmazások felett
+Para que CarLinkrOS se abra solo al encender	Hogy a CarLinkrOS bekapcsoláskor magától elinduljon
+Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica	Nem kötelező. Hogy visszatérj a CarLinkrOS-hez, amikor megjelenik a gyári menü
+Android se actualizó	Az Android frissült
+Después de la actualización, CarLinkrOS perdió esto:	A frissítés után a CarLinkrOS ezt elvesztette:
+El mapa sin conexión no abre	Az offline térkép nem nyílik meg
+CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.	A CarLinkrOS nem olvashat fájlokat. Add meg az engedélyt, vagy válaszd ki újra a térképet.
+CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?	A CarLinkrOS talált egy másik, működő térképet. Szeretnéd használni?
+Usar este mapa	Térkép használata
