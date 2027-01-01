@@ -30,8 +30,8 @@ import java.util.List;
  * - CarLinkrOS/ y CarLinkrDiag/ van dentro de Download/ (Android 11+ deja crear archivos ahí sin permisos);
  * - los mapas que descarga van a la carpeta propia de CarLinkrOS (Android/data/…), que se lee sin permisos.
  *
- * Solo se usa con {@link Canal#PLAY}: los llamados van detrás de «Canal.PLAY &&», que el compilador quita de la
- * versión de GitHub (esa sigue leyendo la memoria y las USB como siempre, desde Android 4.1).
+ * La versión de GitHub sigue leyendo la memoria y las USB por su ruta, desde Android 4.1. CarLinkr: ahí también se puede
+ * elegir el .map con el selector (Android 4.4+), por si el permiso de archivos falta; todo lo demás es de {@link Canal#PLAY}.
  */
 final class Store {
     private Store() { }

@@ -15,7 +15,7 @@ public class Modern {
     public static boolean ensurePermissions(Activity a, int req) {
         java.util.ArrayList<String> need = new java.util.ArrayList<String>();
         String[] all = android.os.Build.VERSION.SDK_INT >= 33
-                ? new String[]{Manifest.permission.ACCESS_FINE_LOCATION, "android.permission.READ_MEDIA_IMAGES"}
+                ? new String[]{Manifest.permission.ACCESS_FINE_LOCATION, "android.permission.READ_MEDIA_IMAGES", Manifest.permission.READ_EXTERNAL_STORAGE}   // CarLinkr: sin READ_EXTERNAL_STORAGE no se leen mapas ni USB
                 : new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.READ_EXTERNAL_STORAGE};
         // Versión Play: en Android 11+ los archivos se eligen con el selector de Android (sin permisos de almacenamiento;
         // Play no deja a un launcher los de fotos y videos). Android 6 a 10 sigue leyendo la memoria como siempre.

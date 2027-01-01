@@ -205,7 +205,8 @@ public class Main extends Activity {
         createdAt = SystemClock.elapsedRealtime();
         super.onCreate(b);
         Guard.install(this);
-        if (Canal.PLAY) Store.init(this);
+        Store.init(this);   // CarLinkr: siempre (el .map también se puede elegir con el selector de Android)
+        LiveMapView.fileGaveUp = mapLost;
         Guard.startWatchdog();
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
@@ -502,6 +503,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (LiveMapView.fileGaveUp == mapLost) LiveMapView.fileGaveUp = null;
         if (winSeen != null) winSeen.stop();
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
@@ -567,7 +569,7 @@ public class Main extends Activity {
         try { Odo.obd(this); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras CarLinkrOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
         immersive();
-        if (SDK >= 23 && !askedPerms) {
+        if (SDK >= 23 && !askedPerms && prefs.getBoolean("setup_done", false)) {
             askedPerms = true;
             try { Modern.ensurePermissions(this, 77); } catch (Throwable ignored) { }
         }
@@ -740,19 +742,16 @@ public class Main extends Activity {
             else toast("Sin permiso de almacenamiento no se pueden buscar videos");
             return;
         }
+        if (req == REQ_PERM) { permResult(res); return; }
         if (req == REQ_STORAGE) {
-            if (res.length > 0 && res[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) pickMapFile();
-            else toast("Sin permiso de almacenamiento no se pueden buscar mapas");
+            permsChanged();
+            h.post(new Runnable() { public void run() { searchMapFiles(); } });   // CarLinkr: con o sin permiso se sigue
             return;
         }
         if (req == REQ_BACKUP_W) { h.post(new Runnable() { public void run() { backupSave0(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_BACKUP_R) { h.post(new Runnable() { public void run() { backupRestore0(); } }); return; }
         if (req != 77 && req != 78) return;
-        startOdo();
-        stopGps();
-        startGps();
-        seedLastLocation();
-        updateMapTag();
+        permsChanged();
     }
 
     @Override
@@ -1605,7 +1604,7 @@ public class Main extends Activity {
         if (ppanel != null && ppanel.isOpen()) { if (ppanel.isExpanded()) ppanel.setExpanded(false); else ppanel.close(); return; }
         if (settingsView != null) {
             if (settingsSub != null && settingsCat == C_VEHICLE) { settingsBack(); return; }
-            if (settingsCat == C_CHECK) { showSettings(C_SYS); return; }
+            if (settingsCat == C_CHECK || settingsCat == C_PERM) { showSettings(C_SYS); return; }
             closeSettings(); return;
         }
         closeDrawer(); // es la pantalla de inicio: atrás no la cierra
@@ -15964,6 +15963,11 @@ public class Main extends Activity {
     /** Usuario que actualiza desde una versión anterior: conserva su carro. Usuario nuevo: asistente. */
     private void migrateOrSetup() {
         if (prefs.getBoolean("setup_done", false)) return;
+        final int at = prefs.getInt("wiz_step", -1);
+        if (at >= 0) {   // CarLinkr: el asistente quedó a medias (la app se cerró): sigue donde iba
+            h.postDelayed(new Runnable() { public void run() { wizStep(at); } }, 600);
+            return;
+        }
         boolean upgrade = false;
         try {
             android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
@@ -15983,8 +15987,106 @@ public class Main extends Activity {
         rebuild();
     }
 
+    private void wizard() { wizStep(0); }
+
+    /**
+     * CarLinkr 1.6.0: los pasos del asistente, en orden. Se guarda el paso antes de mostrarlo, para seguir ahí si la app se
+     * cierra. «App de inicio» va de último: al elegirla Android reinicia CarLinkrOS, y por eso setup_done se guarda justo antes.
+     */
+    private void wizStep(final int n) {
+        if (isFinishing()) return;
+        if (!prefs.getBoolean("setup_done", false)) prefs.edit().putInt("wiz_step", n).apply();
+        final Runnable next = new Runnable() { public void run() { wizStep(n + 1); } };
+        switch (n) {
+            case 0: wizardLang(next); break;
+            case 1: wizardWelcome(next); break;
+            case 2: ask("user_name", "¿Cómo te llamas?", "", next); break;
+            case 3: plateDialog(true, next); break;
+            case 4: ask("car_name", "Nombre del vehículo (ej.: Mazda 2, Spark GT)", "Mi vehículo", next); break;
+            case 5: chooseAccent(next); break;
+            case 6: chooseFontSize(next); break;
+            case 7: wizardWarranty(next); break;
+            case 8: rebuild(); reviewShortcuts(next); break;
+            case 9: wizardPhoto(next); break;
+            case 10: wizardPerms(next); break;
+            default: wizardDone(); askDefaultHome(null);
+        }
+    }
+
+    private void wizardDone() {
+        askedPerms = true;   // los permisos ya se vieron en el asistente
+        prefs.edit().putBoolean("setup_done", true).remove("wiz_step").commit();
+        refreshStates();
+    }
+
+    /** Vuelve a dibujar la ventana del asistente que esté abierta (foto o permisos). */
+    private Runnable wizRefresh;
+
+    /** Ventana del asistente con contenido propio: se queda abierta mientras se elige la foto o se da un permiso. */
+    private void wizardPage(String title, final Runnable fill, View body, final Runnable next) {
+        wizRefresh = fill;
+        fill.run();
+        new TB(this, dlg()).wide().setTitle(title).setView(body).setCancelable(false)
+            .setPositiveButton("Siguiente", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (wizRefresh == fill) wizRefresh = null;
+                next.run();
+            }}).show();
+    }
+
+    private void wizardPhoto(final Runnable next) {
+        final LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * s);
+        col.setPadding(pad, pad / 2, pad, pad / 2);
+        wizardPage("Foto del vehículo", new Runnable() { public void run() {
+            col.removeAllViews();
+            Bitmap b = CarPhoto.load(Main.this);
+            if (b != null) {
+                ImageView iv = new ImageView(Main.this);
+                iv.setImageBitmap(b);
+                iv.setAdjustViewBounds(true);
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                col.addView(iv, new LinearLayout.LayoutParams(-1, (int) (130 * s)));
+            }
+            TextView t = tv("Una foto de lado se ve mejor. También la puedes poner después en Ajustes → Vehículo.", 14, MUTED, false);
+            t.setPadding(0, (int) (8 * s), 0, (int) (14 * s));
+            col.addView(t);
+            TextView go = tv(b != null ? "Cambiar la foto" : "Elegir foto", 15, TEXT, true);
+            go.setGravity(Gravity.CENTER);
+            go.setPadding(0, (int) (13 * s), 0, (int) (13 * s));
+            go.setBackground(round(INNER, 12));
+            go.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
+            col.addView(go, new LinearLayout.LayoutParams(-1, -2));
+        }}, col, next);
+    }
+
+    private void wizardPerms(final Runnable next) {
+        final LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (12 * s);
+        col.setPadding(pad, 0, pad, 0);
+        final android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(col);
+        final String[] sig = {""};
+        final Runnable fill = new Runnable() { public void run() {
+            if (sig[0].equals(permSign())) return;
+            sig[0] = permSign();
+            col.removeAllViews();
+            TextView t = tv("Toca un permiso para darlo. Lo puedes cambiar después en Ajustes → Sistema → Permisos.", 14, MUTED, false);
+            t.setPadding((int) (6 * s), (int) (4 * s), (int) (6 * s), (int) (8 * s));
+            col.addView(t);
+            permRows(col, true);
+        }};
+        wizardPage("Permisos", fill, sv, next);
+        h.postDelayed(new Runnable() { public void run() {
+            if (wizRefresh != fill || isFinishing()) return;
+            fill.run();
+            h.postDelayed(this, 1500);
+        }}, 1500);
+    }
+
     /** Primer paso del asistente: idioma (preseleccionado el del sistema). */
-    private void wizard() {
+    private void wizardLang(final Runnable next) {
         int sel = Math.max(0, java.util.Arrays.asList(I18n.CODES).indexOf(I18n.lang));
         wizardDlg = new TB(this, dlg()).raw()
             .setTitle("Idioma · Language · Langue · Lingua · Sprache · Bahasa · Dil · Nyelv · اللغة")
@@ -15992,7 +16094,7 @@ public class Main extends Activity {
                 public void onClick(DialogInterface d, int w) {
                     d.dismiss();
                     setLanguage(I18n.CODES[w]);
-                    wizardWelcome();
+                    next.run();
                 }
             })
             .setCancelable(false)
@@ -16000,34 +16102,21 @@ public class Main extends Activity {
     }
     private android.app.Dialog wizardDlg;
 
-    private void wizardWelcome() {
+    private void wizardWelcome(final Runnable next) {
         new TB(this, dlg())
             .setTitle("Bienvenido a CarLinkrOS")
             .setMessage("Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.")
             .setPositiveButton("Empezar", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    ask("user_name", "¿Cómo te llamas?", "", new Runnable() { public void run() {
-                    plateDialog(true, new Runnable() { public void run() {
-                    ask("car_name", "Nombre del vehículo (ej.: Mazda 2, Spark GT)", "Mi vehículo", new Runnable() { public void run() {
-                    chooseAccent(new Runnable() { public void run() {
-                    chooseFontSize(new Runnable() { public void run() {
-                    wizardWarranty(new Runnable() { public void run() {
-                        prefs.edit().putBoolean("setup_done", true).apply();
-                        rebuild();
-                        reviewShortcuts(new Runnable() { public void run() {
-                            if (!askDefaultHome(new Runnable() { public void run() { photoMenu(); } })) photoMenu();
-                        } });
-                    }});
-                    }});
-                    }});
-                    }});
-                    }});
-                    }});
-                }
+                public void onClick(DialogInterface d, int w) { next.run(); }
             })
             .setNegativeButton("Después", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { prefs.edit().putBoolean("setup_done", true).apply(); }
+                public void onClick(DialogInterface d, int w) {
+                    boolean first = !prefs.getBoolean("setup_done", false);
+                    wizardDone();
+                    if (first) try { Modern.ensurePermissions(Main.this, 77); } catch (Throwable ignored) { }
+                }
             })
+            .setCancelable(false)
             .show();
     }
 
@@ -16239,9 +16328,13 @@ public class Main extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == REQ_HOME) { homeResult(); return; }
-        if (Canal.PLAY && (req == REQ_MAP_DOC || req == REQ_VIDEO_TREE)) {
+        if (req == REQ_MAP_DOC) {
+            if (res == RESULT_OK && data != null && data.getData() != null) mapDocumentPicked(data.getData());
+            return;
+        }
+        if (Canal.PLAY && req == REQ_VIDEO_TREE) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
-                if (req == REQ_MAP_DOC) mapDocumentPicked(data.getData()); else videoTreePicked(data.getData());
+                videoTreePicked(data.getData());
             } else videoTreeFromPicker = false;
             return;
         }
@@ -17157,10 +17250,10 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Control de instalación"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "fact_check"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Control de instalación", "Permisos"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "fact_check", "lock"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11, C_CHECK = 12;   // C_CHECK (CarLinkr) no está en la barra lateral: se abre desde Sistema
+        C_STYLE = 11, C_CHECK = 12, C_PERM = 13;   // C_CHECK (CarLinkr) no está en la barra lateral: se abre desde Sistema
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · CarLinkrOS
     static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
@@ -17175,6 +17268,7 @@ public class Main extends Activity {
     private void closeSettings() {
         settingsCat = -1;
         h.removeCallbacks(chkTick);
+        h.removeCallbacks(permTick);
         styleTab = -1;
         styleFlip.clear();
         settingsSub = null;
@@ -17203,8 +17297,9 @@ public class Main extends Activity {
                 : settingsPendingY >= 0 ? settingsPendingY : settingsScroll.getScrollY();
         settingsPendingY = keepY > 0 ? keepY : -1;
         settingsCat = cat;
-        final int side0 = cat == C_CHECK ? C_SYS : cat;
+        final int side0 = cat == C_CHECK || cat == C_PERM ? C_SYS : cat;
         h.removeCallbacks(chkTick);
+        h.removeCallbacks(permTick);
         if (settingsView != null) root.removeView(settingsView);
         settingsView = new FrameLayout(this);
         settingsView.setBackgroundColor(BG);
@@ -17324,6 +17419,7 @@ public class Main extends Activity {
             case C_ABOUT: catAbout(body); break;
             case C_STYLE: catStyle(body); break;
             case C_CHECK: catCheck(body); break;
+            case C_PERM: catPerms(body); break;
         }
     }
 
@@ -18662,7 +18758,7 @@ public class Main extends Activity {
             new Runnable() { public void run() { pickMapFile(); } });
         if (mf.length() > 0) {
             row(off, LiveMapView.fileMap != null ? LiveMapView.fileMap.describe() : I18n.t("No se pudo abrir: " + LiveMapView.fileErr),
-                "Toca para dejar de usarlo o borrarlo", null, new Runnable() { public void run() { mapFileOptions(); } });
+                "Toca para elegir otro, dejar de usarlo o borrarlo", null, new Runnable() { public void run() { mapFileOptions(); } });
             // 2.49: con internet, el mapa de internet; el archivo solo sin conexión
             toggle(off, "Usar el mapa de internet si hay conexión", "El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo",
                 prefs.getBoolean("map_file_backup", false), new IntCb() { public void on(int i) {
@@ -18879,29 +18975,23 @@ public class Main extends Activity {
     /** Mapa en uso: dejar de usarlo o, si lo descargó CarLinkrOS, borrarlo. */
     private void mapFileOptions() {
         final String mf = prefs.getString("map_file", "");
-        final boolean doc = Canal.PLAY && Store.isContent(mf);
+        final boolean doc = Store.isContent(mf);
         final File f = new File(mf);
         File dir = MapDownload.folder(this);
         boolean ours = !doc && f.getParentFile() != null && f.getParentFile().equals(dir);
         String title = Priv.on ? Priv.name("", "Archivo", 1) : LiveMapView.fileMap != null ? LiveMapView.fileMap.name : doc ? Store.name(Uri.parse(mf)) : f.getName();
-        android.app.AlertDialog.Builder b = new TB(this, dlg()).setTitle(title)
-            .setMessage(ours ? "Este mapa lo descargó CarLinkrOS. Puedes dejar de usarlo o borrarlo para liberar espacio." : "Puedes dejar de usar este mapa (el archivo no se borra).")
-            .setPositiveButton("Dejar de usarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                prefs.edit().remove("map_file").apply();
-                LiveMapView.loadFile(Main.this);
-                if (doc) Store.release(Uri.parse(mf));
-                toast("Mapa sin conexión quitado");
-                rebuild(); showSettings(settingsCat);
-            }})
-            .setNegativeButton("Cancelar", null);
-        if (ours) b.setNeutralButton("Borrar el archivo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+        String[] items = ours
+            ? new String[]{I18n.t("Elegir otro mapa"), I18n.t("Dejar de usarlo"), I18n.t("Borrar el archivo")}
+            : new String[]{I18n.t("Elegir otro mapa"), I18n.t("Dejar de usarlo")};
+        new TB(this, dlg()).setTitle(title).setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            if (w == 0) { pickMapFile(); return; }
             prefs.edit().remove("map_file").apply();
             LiveMapView.loadFile(Main.this);
-            f.delete();
-            toast("Mapa borrado");
+            if (doc) Store.release(Uri.parse(mf));
+            if (w == 2) f.delete();
+            toast(w == 2 ? "Mapa borrado" : "Mapa sin conexión quitado");
             rebuild(); showSettings(settingsCat);
-        }});
-        b.show();
+        }}).setNegativeButton("Cancelar", null).show();
     }
 
     /** Fin de una descarga (correcta o con error). */
@@ -18910,7 +19000,7 @@ public class Main extends Activity {
             toast(I18n.t("Descarga en pausa") + ": " + MapDownload.error);
         } else if (MapDownload.finishedOk && LiveMapView.fileMap != null) {
             MapDownload.finishedOk = false;
-            toast("Mapa descargado y listo: " + Priv.name(LiveMapView.fileMap.file.getName(), "Archivo", 1));
+            toast("Mapa descargado y listo: " + Priv.name(LiveMapView.fileMap.name, "Archivo", 1));
             rebuild();
             if (settingsView != null) showSettings(settingsCat);
             return;
@@ -19033,10 +19123,19 @@ public class Main extends Activity {
 
     /** Busca archivos .map en la memoria y en las USB, y deja elegir uno. */
     private void pickMapFile() {
-        if (!(Canal.PLAY && Store.saf()) && SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_STORAGE);
-            return;
+        if (!storageOk()) {   // CarLinkr: se pide, pero con o sin permiso se sigue (onRequestPermissionsResult)
+            try { Modern.requestPermissions(this, REQ_STORAGE, android.Manifest.permission.READ_EXTERNAL_STORAGE); return; }
+            catch (Throwable ignored) { }
         }
+        searchMapFiles();
+    }
+
+    /** CarLinkr: ¿puede leer archivos (.map) de la memoria y de las USB por su ruta? */
+    private boolean storageOk() {
+        return Canal.PLAY && Store.saf() || Modern.hasPermissions(this, android.Manifest.permission.READ_EXTERNAL_STORAGE);
+    }
+
+    private void searchMapFiles() {
         toast("Buscando mapas…");
         new Thread(new Runnable() { public void run() {
             final java.util.List<File> found = findMapFiles();
@@ -19044,16 +19143,29 @@ public class Main extends Activity {
         }}).start();
     }
 
+    /** CarLinkr: la página de Android de esta app, donde se dan y se quitan los permisos. */
+    private void openAppDetails() {
+        try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+        catch (Throwable e) { openSystemSettings(); }
+    }
+
     private void showMapFiles(final java.util.List<File> found) {
         if (isFinishing()) return;
         // versión Play en Android 11+: solo se ven los mapas que descargó CarLinkrOS; los demás, con el selector de Android
-        final boolean saf = Canal.PLAY && Store.saf();
-        if (saf && found.isEmpty()) { pickMapDocument(); return; }
+        if (Canal.PLAY && Store.saf() && found.isEmpty()) { pickMapDocument(); return; }
+        // CarLinkr: siempre se puede buscar el archivo a mano con el selector de Android, aunque la búsqueda no encuentre nada
+        final boolean saf = SDK >= 19, noPerm = !storageOk();
         if (found.isEmpty()) {
-            new TB(this, dlg()).setTitle("No se encontró ningún mapa")
-                .setMessage("No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.")
-                .setPositiveButton("Cómo conseguirlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { mapHowTo(); } })
-                .setNegativeButton("Cerrar", null).show();
+            TB b = new TB(this, dlg()).setTitle("No se encontró ningún mapa")
+                .setMessage(noPerm
+                    ? "CarLinkrOS no tiene permiso para leer archivos y por eso no puede buscar mapas. Da el permiso o busca el archivo tú mismo."
+                    : "No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.")
+                .setNegativeButton("Cerrar", null);
+            if (saf) b.setPositiveButton("Buscar el archivo…", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { pickMapDocument(); } });
+            b.setNeutralButton(noPerm ? "Dar permiso" : "Cómo conseguirlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (noPerm) askFiles(); else mapHowTo();
+            } });
+            b.show();
             return;
         }
         String[] items = new String[found.size() + (saf ? 1 : 0)];
@@ -19086,7 +19198,7 @@ public class Main extends Activity {
             return false;
         }
         // versión Play: el permiso del mapa de antes (si era uno elegido con el selector) ya no hace falta
-        if (Canal.PLAY && Store.isContent(was) && !was.equals(id)) Store.release(Uri.parse(was));
+        if (Store.isContent(was) && !was.equals(id)) Store.release(Uri.parse(was));
         toast("Mapa sin conexión listo: " + name);
         rebuild();
         if (settingsView != null) showSettings(settingsCat);
@@ -19097,7 +19209,7 @@ public class Main extends Activity {
     /** «Agregar carpeta…» se pidió desde «Elegir video»: al volver, se abre otra vez en esa carpeta. */
     private boolean videoTreeFromPicker;
 
-    /** Versión Play en Android 11+: el .map se elige con el selector de Android (memoria, USB, …). */
+    /** El .map se elige con el selector de Android (memoria, USB, …). CarLinkr: en todas las versiones desde Android 4.4. */
     private void pickMapDocument() {
         try { startActivityForResult(Store.openDocument("*/*"), REQ_MAP_DOC); }
         catch (Throwable e) { toast("No se pudo abrir el selector de archivos"); }
@@ -19176,6 +19288,9 @@ public class Main extends Activity {
             roots.add(MapDownload.folder(this).getAbsolutePath());
             roots.add(new File(Store.root(), "CarLinkrOS").getAbsolutePath());
         } else {
+            // CarLinkr: las carpetas propias (Android/data/…) primero: se leen sin permiso y scanMaps no entra en «Android»
+            for (File d : Backup.appDirs(this)) if (d != null) roots.add(d.getAbsolutePath());
+            roots.add(new File(getFilesDir(), "mapas").getAbsolutePath());
             roots.add(android.os.Environment.getExternalStorageDirectory().getAbsolutePath());
             String sec = System.getenv("SECONDARY_STORAGE");
             if (sec != null) for (String r : sec.split(":")) if (r.length() > 0) roots.add(r);
@@ -19421,7 +19536,8 @@ public class Main extends Activity {
         row(c, "Ajustes del equipo", "Los ajustes de la pantalla (los de la marca si los tiene)", null, new Runnable() { public void run() {
             openSystemSettings();
         }});
-        row(c, "Asistente de configuración inicial", "Nombre, vehículo, color y foto", null, new Runnable() { public void run() { closeSettings(); wizard(); } });
+        row(c, "Asistente de configuración inicial", "Nombre, vehículo, color, foto y permisos", null, new Runnable() { public void run() { closeSettings(); wizard(); } });
+        row(c, "Permisos", "Cada permiso de CarLinkrOS: para qué sirve, si está dado y un botón para darlo", null, new Runnable() { public void run() { showSettings(C_PERM); } });
         row(c, "Control de instalación", "Recorre todo después de instalar la pantalla y arregla ahí mismo lo que falte", null, new Runnable() { public void run() { showSettings(C_CHECK); } });
         LinearLayout k = section(body, "Compatibilidad");
         row(k, "Qué funciona en esta pantalla", "Cada función, desde qué Android sirve y su estado aquí", null, new Runnable() { public void run() { showCompat(); } });
@@ -20004,6 +20120,8 @@ public class Main extends Activity {
     private void autoChecks() {
         if (welcome != null) { h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, welcome.remaining() + 800); return; }
         if (!hasWindowFocus() || settingsView != null || drawer != null) return;
+        if (!prefs.getBoolean("setup_done", false)) return;   // el asistente sigue abierto
+        if (osCheck() || mapRescue()) return;
         if (!homeAsked && prefs.getBoolean("setup_done", false) && !prefs.getBoolean("home_never", false) && askDefaultHome(null)) return;
         if (oilAlert()) return;
         if (maintAlert()) return;
@@ -20403,6 +20521,230 @@ public class Main extends Activity {
             .setNegativeButton(I18n.t("Cerrar"), null)
             .show();
     }
+
+    // ───────────────────────── CarLinkr 1.6.0: rechten, controle na een Android-update, reservekaart ─────────────────────────
+
+    private static final int REQ_PERM = 90;
+    private static final String P_FILES = "android.permission.READ_EXTERNAL_STORAGE", P_IMAGES = "android.permission.READ_MEDIA_IMAGES",
+        P_LOC = "android.permission.ACCESS_FINE_LOCATION";
+    private static final int PM_LOC = 1, PM_FILES = 2, PM_PHOTOS = 4, PM_NOTIF = 8, PM_OVER = 16, PM_GUARD = 32, PM_INSTALL = 64, PM_HOME = 128;
+    private long permAskAt;
+    private String permPath = "";
+    private String permSig = "";
+
+    /** Con la página abierta: se vuelve a dibujar cuando se da o se quita un permiso. */
+    private final Runnable permTick = new Runnable() { public void run() {
+        if (settingsView == null || settingsCat != C_PERM) return;
+        if (!permSig.equals(permSign())) showSettings(C_PERM);
+        else h.postDelayed(this, 1500);
+    }};
+
+    /** Los permisos que están dados ahora (PM_*). Lo que esta pantalla no tiene no cuenta. */
+    private int permMask() {
+        int m = 0;
+        if (Modern.hasPermissions(this, P_LOC)) m |= PM_LOC;
+        if (storageOk()) m |= PM_FILES;
+        if (SDK < 33 || Modern.hasPermissions(this, P_IMAGES)) m |= PM_PHOTOS;
+        if (Modern.notificationAccess(this)) m |= PM_NOTIF;
+        if (Modern.canOverlay(this)) m |= PM_OVER;
+        if (guardOn()) m |= PM_GUARD;
+        if (Canal.PLAY || Modern.installAllowed(this)) m |= PM_INSTALL;
+        if (isDefaultHome()) m |= PM_HOME;
+        return m;
+    }
+
+    /** ¿Está activada la Accesibilidad de CarLinkrOS en los ajustes de Android? */
+    private boolean guardOn() {
+        if (NotifArt.running) return true;
+        try {
+            String on = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            return on != null && on.contains(getPackageName() + "/");
+        } catch (Throwable e) { return false; }
+    }
+
+    private String permSign() { return permMask() + "," + gpsState() + "," + bgLocation(); }
+
+    /** Pide un permiso de Android. path = dónde se da en los ajustes, por si Android ya no muestra la pregunta. */
+    private void askPerm(String path, String... perms) {
+        permPath = path;
+        permAskAt = SystemClock.uptimeMillis();
+        try { Modern.requestPermissions(this, REQ_PERM, perms); }
+        catch (Throwable e) { openAppDetails(); toast(path); }
+    }
+
+    private void askFiles() {
+        String p = SDK >= 30 ? "Permisos → Archivos → Permitir" : "Permisos → Almacenamiento → Permitir";
+        if (SDK >= 23 && SDK <= 28) askPerm(p, P_FILES, android.Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        else askPerm(p, P_FILES);
+    }
+
+    private void permResult(int[] res) {
+        boolean ok = res.length > 0;
+        for (int x : res) if (x != PackageManager.PERMISSION_GRANTED) ok = false;
+        permsChanged();
+        if (ok) return;
+        // Android contestó sin preguntar (ya se negó antes o esta pantalla no muestra la pregunta): solo se puede en los ajustes
+        if (SystemClock.uptimeMillis() - permAskAt > 700) return;
+        final String path = permPath;
+        new TB(this, dlg()).setTitle("Android ya no lo pregunta")
+            .setMessage(I18n.t("Este permiso solo se puede dar en los ajustes de Android. Ahí toca:") + "\n\n" + I18n.t(path))
+            .setPositiveButton("Abrir el ajuste", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openAppDetails(); toast(path); } })
+            .setNegativeButton("Ahora no", null).show();
+    }
+
+    /** Después de dar o quitar permisos: el GPS, el mapa sin conexión y lo que esté a la vista se ponen al día. */
+    private void permsChanged() {
+        if (Modern.hasPermissions(this, P_LOC)) {
+            startOdo();
+            stopGps();
+            startGps();
+            seedLastLocation();
+            updateMapTag();
+        }
+        if (storageOk()) LiveMapView.retryNow(this);
+        if (settingsView != null && settingsCat == C_PERM) showSettings(C_PERM);
+        if (wizRefresh != null) wizRefresh.run();
+    }
+
+    private void catPerms(LinearLayout body) {
+        LinearLayout c = section(body, "Permisos de CarLinkrOS");
+        permRows(c, false);
+        LinearLayout o = section(body, "Más");
+        final boolean home = isDefaultHome();
+        permRow(o, home, "Pantalla de inicio", home ? "CarLinkrOS es la pantalla de inicio" : "Otra app es la pantalla de inicio", "Fijar ahora",
+            new Runnable() { public void run() { makeDefaultHome(); } });
+        row(o, "Todos los permisos en Android", "La página de CarLinkrOS en los ajustes de Android, para dar o quitar permisos", null, new Runnable() { public void run() { openAppDetails(); } });
+        permSig = permSign();
+        h.removeCallbacks(permTick);
+        h.postDelayed(permTick, 1500);
+    }
+
+    private void permRow(LinearLayout card, boolean ok, String title, String sub, String action, Runnable run) {
+        chkRow(card, ok ? CK_OK : CK_FIX, title, sub, ok ? "Permitido" : action, ok ? null : run);
+    }
+
+    /** Una fila por permiso, con su estado y el botón para darlo. basic = solo los que hacen falta al empezar (asistente). */
+    private void permRows(LinearLayout c, boolean basic) {
+        final int m = permMask(), gs = gpsState();
+        final boolean loc = (m & PM_LOC) != 0, bg = bgLocation();
+        permRow(c, loc && gs == 0 && bg, "Ubicación",
+            !loc ? "Para el mapa, la velocidad y los kilómetros" : gs == 2 ? "La ubicación de la pantalla está apagada"
+                : bg ? "Para el mapa, la velocidad y los kilómetros" : "Elige «Permitir todo el tiempo» para que se sigan contando los kilómetros con otra app abierta",
+            loc ? "Arreglar" : "Permitir", new Runnable() { public void run() {
+                if (!loc) askPerm("Permisos → Ubicación → Permitir", P_LOC);
+                else if (gs != 0) fixGps();
+                else { openAppDetails(); toast("Permisos → Ubicación → Permitir todo el tiempo"); }
+            }});
+        permRow(c, (m & PM_FILES) != 0, "Archivos y USB", "Para encontrar mapas sin conexión, videos y copias en la memoria o en una USB", "Permitir",
+            new Runnable() { public void run() { askFiles(); } });
+        if (SDK >= 33 && !Canal.PLAY) permRow(c, (m & PM_PHOTOS) != 0, "Fotos", "Para elegir la foto del vehículo, los fondos y los íconos", "Permitir",
+            new Runnable() { public void run() { askPerm("Permisos → Fotos y videos → Permitir", P_IMAGES); } });
+        if (SDK >= 18 && !(SDK <= 29 && Modern.lowRam(this))) permRow(c, (m & PM_NOTIF) != 0, "Acceso a notificaciones", "Para ver la canción y la carátula de otras apps", "Activar",
+            new Runnable() { public void run() { openNotifAccess(); } });
+        if (!Canal.PLAY) permRow(c, (m & PM_INSTALL) != 0, "Instalar actualizaciones", "Para instalar las versiones nuevas de CarLinkrOS", "Permitir",
+            new Runnable() { public void run() { Modern.canInstall(Main.this); } });
+        if (basic) return;
+        if (SDK >= 23 && Modern.overlayPossible(this)) permRow(c, (m & PM_OVER) != 0, "Mostrar sobre otras apps", "Para que CarLinkrOS se abra solo al encender", "Activar",
+            new Runnable() { public void run() { askOverlay(); } });
+        if (!Canal.PLAY) {
+            boolean g = (m & PM_GUARD) != 0;
+            chkRow(c, g ? CK_OK : CK_NA, "Accesibilidad", "Opcional. Para volver a CarLinkrOS cuando aparece el menú de fábrica", g ? "Permitido" : "Activar",
+                g ? null : new Runnable() { public void run() { askGuardAccess(); } });
+        }
+    }
+
+    /**
+     * Después de una actualización de Android se mira una vez qué permisos se perdieron (los que antes sí estaban) y si
+     * CarLinkrOS dejó de ser la pantalla de inicio. Un solo aviso, con un botón que lleva a la página de permisos.
+     */
+    private boolean osCheck() {
+        if (!prefs.getBoolean("setup_done", false)) return false;
+        String now = SDK + "|" + android.os.Build.FINGERPRINT, was = prefs.getString("os_seen", "");
+        int had = prefs.getInt("os_perms", 0), have = permMask();
+        if (now.equals(was) || was.length() == 0) {
+            if (had != have || was.length() == 0) prefs.edit().putString("os_seen", now).putInt("os_perms", have).apply();
+            return false;
+        }
+        int lost = had & ~have;
+        prefs.edit().putString("os_seen", now).putInt("os_perms", have).apply();
+        if (lost == 0) return false;
+        String[] names = {"Ubicación", "Archivos y USB", "Fotos", "Acceso a notificaciones", "Mostrar sobre otras apps", "Accesibilidad", "Instalar actualizaciones", "Pantalla de inicio"};
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < names.length; i++) if ((lost & (1 << i)) != 0) sb.append("\n•  ").append(I18n.t(names[i]));
+        if ((lost & PM_HOME) != 0) homeAsked = true;   // no se pregunta dos veces lo mismo
+        String mf = prefs.getString("map_file", "");
+        if ((lost & PM_FILES) != 0 && mf.length() > 0) prefs.edit().putString("map_file_asked", "p:" + mf).apply();
+        new TB(this, dlg()).raw().setTitle(I18n.t("Android se actualizó"))
+            .setMessage(I18n.t("Después de la actualización, CarLinkrOS perdió esto:") + "\n" + sb)
+            .setPositiveButton(I18n.t("Arreglar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(C_PERM); } })
+            .setNegativeButton(I18n.t("Ahora no"), null).show();
+        return true;
+    }
+
+    private boolean mapRescueBusy;
+    private long mapRescueAt = -1;
+
+    /**
+     * El mapa sin conexión elegido ya no abre: si falta el permiso de archivos, se ofrece darlo; si no, cuando se acaban
+     * los reintentos, se busca otro .map que sí sirva y se pregunta si se usa. Nunca cambia solo y pregunta una vez por archivo.
+     */
+    private boolean mapRescue() {
+        final String mf = prefs.getString("map_file", "");
+        if (mf.length() == 0 || !prefs.getBoolean("setup_done", false)) return false;
+        String asked = prefs.getString("map_file_asked", "");
+        if (LiveMapView.fileMap != null) {
+            if (asked.length() > 0) prefs.edit().remove("map_file_asked").apply();
+            return false;
+        }
+        if (mapRescueBusy || lastKmh > 5) return false;
+        if (!Store.isContent(mf) && !storageOk() && !asked.endsWith(":" + mf)) {
+            prefs.edit().putString("map_file_asked", "p:" + mf).apply();
+            new TB(this, dlg()).setTitle("El mapa sin conexión no abre")
+                .setMessage("CarLinkrOS no tiene permiso para leer archivos. Da el permiso o elige el mapa otra vez.")
+                .setPositiveButton("Dar permiso", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { askFiles(); } })
+                .setNeutralButton("Elegir otro mapa", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { pickMapFile(); } })
+                .setNegativeButton("Ahora no", null).show();
+            return true;
+        }
+        if (!LiveMapView.fileLost() || asked.equals("r:" + mf)) return false;
+        if (mapRescueAt >= 0 && SystemClock.elapsedRealtime() - mapRescueAt < 600000) return false;
+        mapRescueAt = SystemClock.elapsedRealtime();
+        mapRescueBusy = true;
+        new Thread(new Runnable() { public void run() {
+            File good = null;
+            for (File f : findMapFiles()) {
+                if (f.getAbsolutePath().equals(mf)) continue;
+                try { OfflineMap.open(f).close(); good = f; break; } catch (Throwable ignored) { }
+            }
+            final File g = good;
+            h.post(new Runnable() { public void run() {
+                mapRescueBusy = false;
+                if (g == null) return;   // ninguno sirve: se ve en Ajustes → Mapa y clima
+                if (!quiet() || lastKmh > 5) { mapRescueAt = -1; return; }
+                if (LiveMapView.fileMap != null || !mf.equals(prefs.getString("map_file", ""))) return;
+                prefs.edit().putString("map_file_asked", "r:" + mf).apply();
+                String old = Priv.name(mapLabel(mf), "Archivo", 1), nw = Priv.name(g.getName(), "Archivo", 2);
+                new TB(Main.this, dlg()).raw().setTitle(I18n.t("El mapa sin conexión no abre"))
+                    .setMessage(old + "\n\n" + I18n.t("CarLinkrOS encontró otro mapa que sí funciona. ¿Quieres usarlo?") + "\n\n" + nw)
+                    .setPositiveButton(I18n.t("Usar este mapa"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { useMapFile(g.getAbsolutePath(), g.getName()); } })
+                    .setNeutralButton(I18n.t("Elegir otro mapa"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { pickMapFile(); } })
+                    .setNegativeButton(I18n.t("Ahora no"), null).show();
+            }});
+        }}, "MapaReserva").start();
+        return false;
+    }
+
+    private String mapLabel(String id) { return Store.isContent(id) ? Store.name(Uri.parse(id)) : new File(id).getName(); }
+
+    /** ¿Se puede mostrar un aviso ahora? (CarLinkrOS a la vista, sin ajustes ni ventanas encima) */
+    private boolean quiet() { return resumed && !isFinishing() && hasWindowFocus() && welcome == null && settingsView == null && drawer == null; }
+
+    private final Runnable mapLost = new Runnable() { public void run() {
+        h.removeCallbacks(this);
+        if (isFinishing() || !LiveMapView.fileLost()) return;
+        if (!quiet() || lastKmh > 5) { h.postDelayed(this, 60000); return; }
+        mapRescue();
+    }};
 
     // ───────────────────────── CarLinkr: installatiecontrole ─────────────────────────
     // Eén scherm om na het inbouwen na te lopen. Wat de app zelf kan zien, controleert hij zelf; de rest vink je af (chk_*).

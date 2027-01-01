@@ -37,7 +37,7 @@ public class Backup {
 
     /** Datos que no se copian ni se restauran: son de este equipo o de este momento (descargas, cachés, pruebas). */
     static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
-        "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
+        "opens", "donate_url", "backup_", "wiz_", "os_seen", "os_perms", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
         "front_app", "boot_seen", "boot_front", "seen_version", "sys_night_seen", "cl_msg", "cl_review_asked", "cl_first", "warnat_", "tyre_done", "tyre_snooze", Priv.KEY};
 
     /** Wat bij één auto of klant hoort: gaat niet mee als de instellingen op een andere auto worden gezet. */

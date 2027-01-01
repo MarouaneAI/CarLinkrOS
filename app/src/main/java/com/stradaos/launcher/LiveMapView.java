@@ -78,13 +78,30 @@ public class LiveMapView extends View {
     // no se volvía a intentar hasta entrar a Ajustes → Mapa. Ahora se reintenta solo (3 s, 6 s, 10 s… hasta ~5 min) y
     // las vistas del mapa se redibujan al lograrlo.
     private static int fileTries;
+    private static String fileFor = "";
     private static long fileRetryAt;
     static String fileRetryInfo = "";
     private static final Handler FILE_UI = new Handler(Looper.getMainLooper());
     private static final java.util.ArrayList<java.lang.ref.WeakReference<LiveMapView>> VIEWS = new java.util.ArrayList<java.lang.ref.WeakReference<LiveMapView>>();
 
+    /** CarLinkr: se llama cuando el .map no abrió después de todos los reintentos (Main busca otro mapa). */
+    static Runnable fileGaveUp;
+    /** ¿El .map elegido no abre y ya no se reintenta? */
+    static boolean fileLost() { return fileMap == null && fileErr != null && fileTries >= 30; }
+
+    /** CarLinkr: dieron el permiso o volvió la USB: se intenta otra vez desde cero, si hace falta. */
+    static void retryNow(Context c) {
+        if (fileMap != null) return;
+        fileTries = 0;
+        loadFile(c);
+        if (fileMap != null) redrawAll();
+    }
+
     private static void fileRetry(final Context c) {
-        if (fileTries >= 30) return;
+        if (fileTries >= 30) {
+            if (fileGaveUp != null) FILE_UI.post(fileGaveUp);
+            return;
+        }
         long wait = fileTries < 3 ? 3000 : fileTries < 6 ? 6000 : 10000;
         fileTries++;
         fileRetryAt = android.os.SystemClock.uptimeMillis() + wait;
@@ -156,7 +173,7 @@ public class LiveMapView extends View {
 
     /** Abre (o cierra) el mapa sin conexión según el ajuste «map_file». */
     static void loadFile(Context c) {
-        if (Canal.PLAY) Store.init(c);
+        Store.init(c);
         String p = c.getSharedPreferences("launcher", 0).getString("map_file", "");
         if (p.length() == 0) {
             if (fileMap != null) { fileMap.close(); mem.evictAll(); labelMem.evictAll(); }
@@ -164,6 +181,7 @@ public class LiveMapView extends View {
             return;
         }
         if (fileMap != null && fileMap.id.equals(p)) return;
+        if (!p.equals(fileFor)) { fileFor = p; fileTries = 0; }   // CarLinkr: otro archivo, otros reintentos
         if (fileMap != null) {
             fileMap.close();
             fileMap = null;
@@ -174,7 +192,7 @@ public class LiveMapView extends View {
         // reintento de fileRetry vaciaba la memoria y el mapa de internet se apagaba y volvía a entrar: cada 10 s durante unos
         // 5 minutos (S23 Ultra de Andrés, 16 dic.)
         try {
-            OfflineMap m = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
+            OfflineMap m = Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
             dropFileTiles();
             fileMap = m;
             fileErr = null;
