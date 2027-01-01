@@ -281,9 +281,11 @@ public class CarPhoto {
         return out;
     }
 
-    public static boolean save(Context ctx, Bitmap b) {
+    public static boolean save(Context ctx, Bitmap b) { return save(ctx, b, FILE); }
+
+    static boolean save(Context ctx, Bitmap b, String name) {
         try {
-            FileOutputStream os = new FileOutputStream(new File(ctx.getFilesDir(), FILE));
+            FileOutputStream os = new FileOutputStream(new File(ctx.getFilesDir(), name));
             b.compress(Bitmap.CompressFormat.PNG, 100, os);
             os.close();
             return true;
@@ -292,8 +294,10 @@ public class CarPhoto {
         }
     }
 
-    public static Bitmap load(Context ctx) {
-        File f = new File(ctx.getFilesDir(), FILE);
+    public static Bitmap load(Context ctx) { return load(ctx, FILE); }
+
+    static Bitmap load(Context ctx, String name) {
+        File f = new File(ctx.getFilesDir(), name);
         if (!f.exists()) return null;
         try { return BitmapFactory.decodeFile(f.getAbsolutePath()); } catch (Throwable e) { return null; }
     }

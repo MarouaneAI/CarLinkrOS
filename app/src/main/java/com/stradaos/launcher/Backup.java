@@ -42,7 +42,7 @@ public class Backup {
 
     /** Wat bij één auto of klant hoort: gaat niet mee als de instellingen op een andere auto worden gezet. */
     static final String[] CAR = {"plate", "rdw_", "odo_", "maint", "oil_on", "oil_last", "oil_snooze", "cl_installed", "chk_", "car_name", "user_name", "tyre_on",
-        "obd_on", "obd_addr", "obd_name", "obd_codes", "obd_vehicle", "obd_protocol", "obd_multi_bad", "obd_displacement", "front_"};
+        "obd_on", "obd_addr", "obd_name", "obd_codes", "obd_vehicle", "obd_protocol", "obd_multi_bad", "obd_displacement", "front_", "prof_"};
 
     private static boolean skip(String k, boolean otherCar) {
         if (skip(k)) return true;
@@ -84,21 +84,8 @@ public class Backup {
             String k = e.getKey();
             Object v = e.getValue();
             if (k == null || v == null || skip(k)) continue;
-            JSONObject o = new JSONObject();
-            if (v instanceof String) o.put("t", "s").put("v", v);
-            else if (v instanceof Boolean) o.put("t", "b").put("v", ((Boolean) v).booleanValue());
-            else if (v instanceof Integer) o.put("t", "i").put("v", ((Integer) v).intValue());
-            else if (v instanceof Long) o.put("t", "l").put("v", ((Long) v).longValue());
-            else if (v instanceof Float) {
-                float f = (Float) v;
-                if (Float.isNaN(f) || Float.isInfinite(f)) continue;
-                o.put("t", "f").put("v", String.valueOf(f));   // como texto: vuelve exactamente el mismo número
-            } else if (v instanceof Set) {
-                JSONArray a = new JSONArray();
-                for (Object x : (Set<?>) v) a.put(String.valueOf(x));
-                o.put("t", "ss").put("v", a);
-            } else continue;
-            pr.put(k, o);
+            JSONObject o = pack(v);
+            if (o != null) pr.put(k, o);
         }
         root.put("prefs", pr);
         // la foto del vehículo (un PNG pequeño) va dentro del mismo archivo
@@ -112,11 +99,52 @@ public class Backup {
                 root.put("photo", photoCache);
             }
         }
+        // foto's van de bestuurders; gaat altijd mee, ook leeg: bij terugzetten wordt het vervangen
+        JSONObject pf = new JSONObject();
+        for (int i = 0; i < Profiles.COUNT; i++) {
+            File f = new File(c.getFilesDir(), Profiles.photoFile(i));
+            if (f.isFile() && f.length() > 0 && f.length() < 2L * 1024 * 1024) pf.put(String.valueOf(i), Base64.encodeToString(readAll(new FileInputStream(f)), Base64.NO_WRAP));
+        }
+        root.put("profiles", pf);
         // íconos propios de las apps (PNG pequeños); siempre va, aunque esté vacío: al restaurar se reemplazan
         JSONObject ic = new JSONObject();
         for (Map.Entry<String, byte[]> e : AppIcons.all(c).entrySet()) ic.put(e.getKey(), Base64.encodeToString(e.getValue(), Base64.NO_WRAP));
         root.put("icons", ic);
         return root.toString();
+    }
+
+    /** Een instelling met haar type, of null als die niet te bewaren is. Ook gebruikt door Profiles. */
+    static JSONObject pack(Object v) throws Exception {
+        JSONObject o = new JSONObject();
+        if (v instanceof String) o.put("t", "s").put("v", v);
+        else if (v instanceof Boolean) o.put("t", "b").put("v", ((Boolean) v).booleanValue());
+        else if (v instanceof Integer) o.put("t", "i").put("v", ((Integer) v).intValue());
+        else if (v instanceof Long) o.put("t", "l").put("v", ((Long) v).longValue());
+        else if (v instanceof Float) {
+            float f = (Float) v;
+            if (Float.isNaN(f) || Float.isInfinite(f)) return null;
+            o.put("t", "f").put("v", String.valueOf(f));   // como texto: vuelve exactamente el mismo número
+        } else if (v instanceof Set) {
+            JSONArray a = new JSONArray();
+            for (Object x : (Set<?>) v) a.put(String.valueOf(x));
+            o.put("t", "ss").put("v", a);
+        } else return null;
+        return o;
+    }
+
+    static void unpack(SharedPreferences.Editor e, String k, JSONObject o) throws Exception {
+        String t = o.optString("t");
+        if ("s".equals(t)) e.putString(k, o.getString("v"));
+        else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
+        else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
+        else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
+        else if ("f".equals(t)) e.putFloat(k, Float.parseFloat(o.getString("v")));
+        else if ("ss".equals(t)) {
+            JSONArray a = o.getJSONArray("v");
+            HashSet<String> set = new HashSet<String>();
+            for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
+            e.putStringSet(k, set);
+        }
     }
 
     static byte[] readAll(InputStream in) throws Exception {
@@ -374,19 +402,7 @@ public class Backup {
                 String k = it.next();
                 if (skip(k, otherCar)) continue;
                 JSONObject o = pr.optJSONObject(k);
-                if (o == null) continue;
-                String t = o.optString("t");
-                if ("s".equals(t)) e.putString(k, o.getString("v"));
-                else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
-                else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
-                else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
-                else if ("f".equals(t)) e.putFloat(k, Float.parseFloat(o.getString("v")));
-                else if ("ss".equals(t)) {
-                    JSONArray a = o.getJSONArray("v");
-                    HashSet<String> set = new HashSet<String>();
-                    for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
-                    e.putStringSet(k, set);
-                }
+                if (o != null) unpack(e, k, o);
             }
             e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
             String photo = otherCar ? "" : root.optString("photo", "");
@@ -399,10 +415,22 @@ public class Backup {
                 Iterator<String> ik = ic.keys();
                 while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
             }
+            JSONObject pf = otherCar ? null : root.optJSONObject("profiles");   // oudere kopieën hebben dit niet
+            byte[][] faces = new byte[Profiles.COUNT][];
+            if (pf != null) for (int i = 0; i < faces.length; i++) {
+                String f = pf.optString(String.valueOf(i), "");
+                if (f.length() > 0) faces[i] = Base64.decode(f, Base64.DEFAULT);
+            }
             if (!e.commit()) return "No se pudo guardar la configuración";
             if (data != null && data.length > 0) {
                 FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE));
                 try { os.write(data); } finally { os.close(); }
+            }
+            if (pf != null) for (int i = 0; i < faces.length; i++) {
+                File f = new File(c.getFilesDir(), Profiles.photoFile(i));
+                if (faces[i] == null) { f.delete(); continue; }
+                FileOutputStream os = new FileOutputStream(f);
+                try { os.write(faces[i]); } finally { os.close(); }
             }
             if (icons != null) AppIcons.replaceAll(c, icons);
             return null;

@@ -35,7 +35,12 @@ final class PhotoDrop {
     private ServerSocket server;
     private volatile boolean closed;
 
-    PhotoDrop(Context c, Listener l) {
+    /** Titel en uitleg op de pagina van de telefoon (Spaans, wordt vertaald). */
+    private final String title, text;
+
+    PhotoDrop(Context c, String title, String text, Listener l) {
+        this.title = title;
+        this.text = text;
         app = c.getApplicationContext();
         listener = l;
         byte[] r = new byte[16];
@@ -176,7 +181,7 @@ final class PhotoDrop {
             + "label{background:#26303c}button{margin-top:14px}button[hidden],img[hidden]{display:none}input{position:absolute;opacity:0;width:1px;height:1px}"
             + "input:focus-visible+label{outline:3px solid #7ab8ff}img{display:block;width:100%;max-height:46vh;object-fit:contain;margin:0 0 18px;border-radius:12px}"
             + "#m{margin:20px 0 0;color:#f2f5f9;min-height:1.5em}</style></head><body><main>"
-            + "<h1>" + h("Foto del vehículo") + "</h1><p>" + h("Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet.") + "</p>"
+            + "<h1>" + h(title) + "</h1><p>" + h(text) + "</p>"
             + "<img id=\"v\" alt=\"\" hidden><input id=\"f\" type=\"file\" accept=\"image/*\"><label for=\"f\">" + h("Elegir foto") + "</label>"
             + "<button id=\"b\" hidden>" + h("Enviar a la pantalla") + "</button><p id=\"m\" role=\"status\"></p></main><script>"
             + "var f=document.getElementById('f'),b=document.getElementById('b'),v=document.getElementById('v'),m=document.getElementById('m'),ready=null;"

@@ -864,7 +864,9 @@ public class Main extends Activity {
                 // 2.47: avisos de «Abrir CarLinkrOS al encender» (Android 10+) y de «Volver a CarLinkrOS al tocar Inicio»
                 else if ("aviso-superponer".equals(v)) askOverlay();
                 else if ("aviso-inicio".equals(v)) askGuardAccess();
-                else if ("foto-qr".equals(v)) phonePhoto();
+                else if ("foto-qr".equals(v)) { photoFor = -1; phonePhoto(); }
+                else if (v.startsWith("perfil:")) useProfile(Integer.parseInt(v.substring(7)));
+                else if ("perfil-menu".equals(v)) profileMenu();
                 else if (v.startsWith("tema-id:")) { prefs.edit().putString("premium_theme", v.substring(8)).apply(); rebuild(); }
                 else if (v.startsWith("informe:")) informeTest(v.endsWith("largo"));
                 else if (v.startsWith("poca-memoria:")) Modern.testLow = v.endsWith("1");
@@ -1767,6 +1769,7 @@ public class Main extends Activity {
     private void build(int W, int H) {
         winBtn = null;
         build0(W, H);
+        greetAvatar();
         attachVehicle();
         attachPhone();
         Perf.built(this, root);
@@ -16235,20 +16238,158 @@ public class Main extends Activity {
 
     // ── foto del vehículo ──
 
-    private static final int REQ_PHOTO = 41;
+    private static final int REQ_PHOTO = 41, REQ_FACE = 91;   // 91 en 92: foto van profiel 1 en 2
 
-    private void photoMenu() {
-        final boolean has = CarPhoto.load(this) != null;
+    /** Voor wie de foto is: -1 = de auto, 0 of 1 = dat profiel. */
+    private int photoFor = -1;
+
+    private void photoMenu() { photoMenu(-1); }
+
+    private void photoMenu(final int who) {
+        photoFor = who;
+        final boolean has = who < 0 ? CarPhoto.load(this) != null : new File(getFilesDir(), Profiles.photoFile(who)).exists();
         String[] opts = has ? new String[]{"Elegir otra foto", "Desde el celular (código QR)", "Quitar la foto"} : new String[]{"Elegir foto", "Desde el celular (código QR)"};
         new TB(this, dlg())
-            .setTitle("Foto del vehículo")
+            .setTitle(who < 0 ? "Foto del vehículo" : "Foto del perfil")
             .setItems(opts, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
+                    photoFor = who;
                     if (w == 0) pickPhoto();
                     else if (w == 1) phonePhoto();
+                    else if (who >= 0) { new File(getFilesDir(), Profiles.photoFile(who)).delete(); profilesChanged(); }
                     else { CarPhoto.delete(Main.this); rebuild(); if (wizRefresh != null) wizRefresh.run(); }
                 }
             }).show();
+    }
+
+    // ── perfiles (CarLinkr): dos conductores, cada uno con su aspecto ──
+
+    private String profileName(int i) {
+        String n = Priv.on ? "" : Profiles.name(prefs, i);
+        return n.length() > 0 ? n : I18n.t("Perfil {}").replace("{}", String.valueOf(i + 1));
+    }
+
+    /** Foto redonda del perfil, o un ícono de persona si no tiene foto. */
+    private Bitmap avatar(int i, int px) {
+        Bitmap b = Priv.on ? null : CarPhoto.load(this, Profiles.photoFile(i));
+        Bitmap out = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas c = new android.graphics.Canvas(out);
+        android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);
+        p.setColor(BTN);
+        c.drawCircle(px / 2f, px / 2f, px / 2f, p);
+        if (b != null) c.drawBitmap(CarPhoto.cardCrop(b, px, px, px / 2f), 0, 0, p);
+        else {
+            Bitmap ic = asset("ic/person.png");
+            p.setColor(0xFFFFFFFF);
+            if (ICON != 0xFFFFFFFF) p.setColorFilter(new android.graphics.PorterDuffColorFilter(ICON, android.graphics.PorterDuff.Mode.SRC_IN));
+            float m = px * 0.22f;
+            if (ic != null) c.drawBitmap(ic, null, new android.graphics.RectF(m, m, px - m, px - m), p);
+        }
+        return out;
+    }
+
+    /** Foto van de bestuurder naast de begroeting, in thema's die de begroeting tonen. */
+    private void greetAvatar() {
+        if (greetTv == null || greetTv.getParent() == null || greetTv.getVisibility() != View.VISIBLE || !Profiles.on(prefs)) return;
+        int px = (int) (26 * s);
+        android.graphics.drawable.BitmapDrawable d = new android.graphics.drawable.BitmapDrawable(getResources(), avatar(Profiles.current(prefs), px));
+        d.setBounds(0, 0, px, px);
+        greetTv.setCompoundDrawables(d, null, null, null);
+        greetTv.setCompoundDrawablePadding((int) (8 * s));
+        greetTv.setGravity(Gravity.CENTER_VERTICAL);
+        greetTv.setContentDescription(I18n.t("¿Quién conduce?"));
+        greetTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { profileMenu(); } });
+    }
+
+    private void profileMenu() {
+        final int cur = Profiles.current(prefs);
+        String[] n = new String[Profiles.COUNT];
+        for (int i = 0; i < n.length; i++) n[i] = profileName(i);
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("¿Quién conduce?"))
+            .setSingleChoiceItems(n, cur, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                d.dismiss();
+                useProfile(w);
+            }})
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    private void useProfile(int i) {
+        if (!Profiles.on(prefs) || i < 0 || i >= Profiles.COUNT || i == Profiles.current(prefs)) return;
+        if (!Profiles.use(this, prefs, i)) { toast("No se pudo cambiar de perfil"); return; }
+        styleTab = -1;
+        stylePreview = -1;
+        applyThemeNow();
+        applyAccent();
+        profilesChanged();
+        maybeWeather();
+        toast(I18n.t("Perfil: {}").replace("{}", profileName(i)));
+    }
+
+    private void profilesChanged() {
+        rebuild();
+        if (settingsView != null) showSettings(settingsCat);
+    }
+
+    private void secProfiles(LinearLayout body) {
+        LinearLayout c = section(body, "Perfiles");
+        final boolean on = Profiles.on(prefs);
+        toggle(c, "Dos conductores", "Cada uno con su tema, color, nombre, foto y barra de apps. Los datos del carro (kilometraje, mantenimiento, garantía) son los mismos para los dos.", on, new IntCb() { public void on(int i) {
+            if (i == 1) { if (!Profiles.enable(Main.this, prefs)) toast("No se pudo cambiar de perfil"); }
+            else prefs.edit().putBoolean("prof_on", false).commit();
+            profilesChanged();
+        }});
+        if (!on) return;
+        for (int k = 0; k < Profiles.COUNT; k++) {
+            final int i = k;
+            final boolean cur = i == Profiles.current(prefs);
+            row(c, profileName(i), cur ? "Nombre y foto" : "Cambiar a este perfil, nombre y foto", cur ? "En uso" : null, new Runnable() { public void run() { profileEdit(i); } });
+            LinearLayout r = (LinearLayout) c.getChildAt(c.getChildCount() - 1);
+            ImageView av = new ImageView(this);
+            int px = (int) (40 * s);
+            av.setImageBitmap(avatar(i, px));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px, px);
+            lp.rightMargin = (int) (14 * s);
+            r.addView(av, 0, lp);
+        }
+    }
+
+    private void profileEdit(final int i) {
+        final boolean cur = i == Profiles.current(prefs);
+        String[] o = cur ? new String[]{I18n.t("Cambiar el nombre"), I18n.t("Foto del perfil")}
+            : new String[]{I18n.t("Usar este perfil"), I18n.t("Cambiar el nombre"), I18n.t("Foto del perfil")};
+        new TB(this, dlg()).raw()
+            .setTitle(profileName(i))
+            .setItems(o, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (cur) w++;
+                if (w == 0) useProfile(i);
+                else if (w == 2) photoMenu(i);
+                else profileRename(i);
+            }})
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    private void profileRename(final int i) {
+        if (privLocked()) return;
+        final android.widget.EditText et = field();
+        et.setSingleLine(true);
+        et.setText(Profiles.name(prefs, i));
+        et.setSelection(et.getText().length());
+        FrameLayout wrap = new FrameLayout(this);
+        int pad = (int) (20 * s);
+        wrap.setPadding(pad, pad / 2, pad, 0);
+        wrap.addView(et);
+        new TB(this, dlg())
+            .setTitle("Cambiar el nombre")
+            .setView(wrap)
+            .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                Profiles.rename(prefs, i, et.getText().toString().trim());
+                profilesChanged();
+            }})
+            .setNegativeButton("Cancelar", null)
+            .show();
     }
 
     private PhotoDrop photoDrop;
@@ -16269,7 +16410,8 @@ public class Main extends Activity {
     private void phonePhoto() {
         stopPhotoDrop();
         final PhotoDrop[] me = new PhotoDrop[1];
-        me[0] = new PhotoDrop(this, new PhotoDrop.Listener() { public void onPhoto(final File f) {
+        me[0] = new PhotoDrop(this, photoFor < 0 ? "Foto del vehículo" : "Foto del perfil",
+            photoFor < 0 ? "Una foto de lado se ve mejor. La foto va directo a la pantalla del carro, no a internet." : "La foto va directo a la pantalla del carro, no a internet.", new PhotoDrop.Listener() { public void onPhoto(final File f) {
             h.post(new Runnable() { public void run() {
                 if (photoDrop != me[0] || isFinishing()) { f.delete(); return; }
                 stopPhotoDrop();
@@ -16308,7 +16450,7 @@ public class Main extends Activity {
     private void pickPhoto() {
         new TB(this, dlg())
             .setTitle("¿De dónde sacamos la foto?")
-            .setMessage("Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.")
+            .setMessage(photoFor >= 0 ? "Consejo: usa una foto con la cara en el centro." : "Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.")
             .setPositiveButton("Memoria / USB", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { browseImages(); }
             })
@@ -16317,7 +16459,7 @@ public class Main extends Activity {
                     try {
                         Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                         i.setType("image/*");
-                        startActivityForResult(Intent.createChooser(i, "Elige la foto"), REQ_PHOTO);
+                        startActivityForResult(Intent.createChooser(i, "Elige la foto"), photoFor < 0 ? REQ_PHOTO : REQ_FACE + photoFor);
                     } catch (Throwable e) { browseImages(); }
                 }
             })
@@ -16359,7 +16501,9 @@ public class Main extends Activity {
             }
             return;
         }
-        if (req != REQ_PHOTO || res != RESULT_OK || data == null || data.getData() == null) return;
+        boolean face = req >= REQ_FACE && req < REQ_FACE + Profiles.COUNT;
+        if ((req != REQ_PHOTO && !face) || res != RESULT_OK || data == null || data.getData() == null) return;
+        photoFor = face ? req - REQ_FACE : -1;   // staat in de aanvraag zelf: ook goed als de app intussen opnieuw startte
         final Uri uri = data.getData();
         processPhoto(new CarPhoto.Opener() {
             public InputStream open() throws Exception { return getContentResolver().openInputStream(uri); }
@@ -16368,7 +16512,7 @@ public class Main extends Activity {
 
     private void browseImages() {
         // versión Play en Android 11+: Android no deja buscar fotos en la memoria; se eligen con su selector
-        if (Canal.PLAY && Store.saf()) { pickImageDocument(REQ_PHOTO, null); return; }
+        if (Canal.PLAY && Store.saf()) { pickImageDocument(photoFor < 0 ? REQ_PHOTO : REQ_FACE + photoFor, null); return; }
         findImages(15000, "Buscando fotos…", new FilesCb() {
             public void on(final List<File> found) {
                 if (found.isEmpty()) {
@@ -16488,7 +16632,8 @@ public class Main extends Activity {
      * repetir con más fuerza; «Usar la foto original» vuelve a la foto completa.
      */
     private void previewPhoto(final Bitmap src, final Bitmap cut, final int strength, final boolean already) {
-        final Bitmap shown = cut != null ? CarPhoto.fitToCard(cut) : already ? CarPhoto.fitToCard(src) : CarPhoto.scaled(src, 900);
+        final int who = photoFor;
+        final Bitmap shown = who >= 0 ? CarPhoto.scaled(cut != null ? cut : src, 400) : cut != null ? CarPhoto.fitToCard(cut) : already ? CarPhoto.fitToCard(src) : CarPhoto.scaled(src, 900);
         FrameLayout box = new FrameLayout(this);
         box.setBackgroundColor(CARD);
         int pad = (int) (16 * s);
@@ -16525,7 +16670,10 @@ public class Main extends Activity {
             .setView(col)
             .setPositiveButton("Usar esta", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (CarPhoto.save(Main.this, shown)) { toast("Foto guardada"); rebuild(); if (wizRefresh != null) wizRefresh.run(); }
+                    if (who >= 0) {
+                        if (CarPhoto.save(Main.this, shown, Profiles.photoFile(who))) { toast("Foto guardada"); profilesChanged(); }
+                        else toast("No se pudo guardar la foto");
+                    } else if (CarPhoto.save(Main.this, shown)) { toast("Foto guardada"); rebuild(); if (wizRefresh != null) wizRefresh.run(); }
                     else toast("No se pudo guardar la foto");
                 }
             })
@@ -17340,6 +17488,15 @@ public class Main extends Activity {
         TextView bt = tv("CarLinkrOS", 18, TEXT, true);
         bt.setPadding((int) (10 * s), 0, 0, 0);
         brand.addView(bt);
+        if (Profiles.on(prefs)) {   // CarLinkr: foto van de bestuurder; tikken = wisselen
+            ImageView av = new ImageView(this);
+            int apx = (int) (38 * s);
+            av.setImageBitmap(avatar(Profiles.current(prefs), apx));
+            av.setContentDescription(I18n.t("¿Quién conduce?"));
+            av.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { profileMenu(); } });
+            brand.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+            brand.addView(av, new LinearLayout.LayoutParams(apx, apx));
+        }
         side.addView(brand);
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
@@ -17774,6 +17931,7 @@ public class Main extends Activity {
     }
 
     private void catStyle(LinearLayout body) {
+        secProfiles(body);
         LinearLayout sc = section(body, "Tamaño");
         int sci = 1;
         for (int i = 0; i < UI_SCALES.length; i++) if (UI_SCALES[i] == prefs.getInt("ui_scale", 100)) sci = i;
