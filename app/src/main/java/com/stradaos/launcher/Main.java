@@ -1605,6 +1605,7 @@ public class Main extends Activity {
         if (settingsView != null) {
             if (settingsSub != null && settingsCat == C_VEHICLE) { settingsBack(); return; }
             if (settingsCat == C_CHECK || settingsCat == C_PERM) { showSettings(C_SYS); return; }
+            if (settingsCat == C_SEARCH) { showSettings(seekFrom); return; }
             closeSettings(); return;
         }
         closeDrawer(); // es la pantalla de inicio: atrás no la cierra
@@ -16245,7 +16246,7 @@ public class Main extends Activity {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) pickPhoto();
                     else if (w == 1) phonePhoto();
-                    else { CarPhoto.delete(Main.this); rebuild(); }
+                    else { CarPhoto.delete(Main.this); rebuild(); if (wizRefresh != null) wizRefresh.run(); }
                 }
             }).show();
     }
@@ -16524,7 +16525,7 @@ public class Main extends Activity {
             .setView(col)
             .setPositiveButton("Usar esta", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (CarPhoto.save(Main.this, shown)) { toast("Foto guardada"); rebuild(); }
+                    if (CarPhoto.save(Main.this, shown)) { toast("Foto guardada"); rebuild(); if (wizRefresh != null) wizRefresh.run(); }
                     else toast("No se pudo guardar la foto");
                 }
             })
@@ -17250,10 +17251,10 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Control de instalación", "Permisos"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "fact_check", "lock"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Control de instalación", "Permisos", "Buscar en Ajustes"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "fact_check", "lock", "search"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11, C_CHECK = 12, C_PERM = 13;   // C_CHECK (CarLinkr) no está en la barra lateral: se abre desde Sistema
+        C_STYLE = 11, C_CHECK = 12, C_PERM = 13, C_SEARCH = 14;   // C_CHECK (CarLinkr) no está en la barra lateral: se abre desde Sistema
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · CarLinkrOS
     static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
@@ -17274,6 +17275,8 @@ public class Main extends Activity {
         settingsSub = null;
         Obd.removeListener(obdSettingsL);
         settingsScroll = null; settingsScrollCat = -1; settingsPendingY = -1;
+        seekKeyboard(null);
+        seekIndex = null; seekText = "";
         if (settingsView != null) { root.removeView(settingsView); settingsView = null; }
         if (board != null) board.setVisibility(View.VISIBLE);
     }
@@ -17287,6 +17290,7 @@ public class Main extends Activity {
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
         if (cat != C_VEHICLE) settingsSub = null;
+        if (cat != C_SEARCH) seekKeyboard(null);
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
         // al cambiar un ajuste se redibuja la página: que se quede donde estaba, no que vuelva arriba
@@ -17402,8 +17406,13 @@ public class Main extends Activity {
         if (cat == C_VEHICLE && settingsSub != null) obdHeader(body);
         else {
         TextView title = tv(CAT_NAMES[cat], 24, TEXT, true);
-        title.setPadding((int) (4 * s), 0, 0, (int) (14 * s));
-        body.addView(title);
+        title.setPadding((int) (4 * s), 0, 0, 0);
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(0, 0, 0, (int) (12 * s));
+        head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
+        if (cat != C_SEARCH) head.addView(seekButton(cat));
+        body.addView(head);
         }
 
         switch (cat) {
@@ -17420,7 +17429,210 @@ public class Main extends Activity {
             case C_STYLE: catStyle(body); break;
             case C_CHECK: catCheck(body); break;
             case C_PERM: catPerms(body); break;
+            case C_SEARCH: catSearch(body); break;
         }
+        if (seekWant != null) {
+            final View hit = seekHit;
+            seekWant = null; seekHit = null;
+            if (hit != null) seekShow(sc, hit);
+        }
+    }
+
+    // ───────────────────────── buscar en Ajustes (CarLinkr) ─────────────────────────
+    // La lista se arma sola: se dibujan las páginas fuera de la pantalla y cada sección y cada fila se apunta (note).
+    // Así una opción nueva aparece en el buscador sin tener que añadirla a mano.
+
+    /** {categoría, sección, título, explicación}, todo ya traducido. */
+    private ArrayList<String[]> seekList, seekIndex;
+    private int seekCat, seekFrom = C_STYLE;
+    private String seekSec = "", seekText = "";
+    private String[] seekWant;   // lo que hay que mostrar al abrir la página
+    private View seekHit;
+
+    private void note(String title, String sub, View v) {
+        if (title == null || title.length() == 0) return;
+        String t = I18n.t(title);
+        if (seekList != null) seekList.add(new String[]{String.valueOf(seekCat), seekSec, t, sub == null ? "" : I18n.t(sub)});
+        else if (seekWant != null && seekHit == null && t.equals(seekWant[2]) && seekSec.equals(seekWant[1])) seekHit = v;
+    }
+
+    private View seekButton(final int from) {
+        LinearLayout b = new LinearLayout(this);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setBackground(round(CARD, 20));
+        b.setPadding((int) (16 * s), (int) (10 * s), (int) (18 * s), (int) (10 * s));
+        b.addView(icon("search", 20), new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
+        TextView t = tv("Buscar", 14, SOFT, true);
+        t.setPadding((int) (8 * s), 0, 0, 0);
+        b.addView(t);
+        b.setContentDescription(I18n.t("Buscar en Ajustes"));
+        b.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { seekFrom = from; seekText = ""; showSettings(C_SEARCH); }
+        });
+        return b;
+    }
+
+    /** Teclado abierto sobre este campo; null = cerrarlo. Mientras se busca, el teclado no cambia el tamaño de la ventana. */
+    private void seekKeyboard(View field) {
+        try {
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (field != null) {
+                getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+                field.requestFocus();
+                im.showSoftInput(field, 0);
+            } else if (seekOpen) {
+                im.hideSoftInputFromWindow(getWindow().getDecorView().getWindowToken(), 0);
+                getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED);
+            }
+            seekOpen = field != null;
+        } catch (Throwable ignored) { }
+    }
+    private boolean seekOpen;
+
+    private ArrayList<String[]> seekBuild() {
+        ArrayList<String[]> out = new ArrayList<String[]>();
+        seekList = out;
+        try {
+            int[] cats = new int[CAT_ORDER.length];
+            System.arraycopy(CAT_ORDER, 1, cats, 0, CAT_ORDER.length - 1);
+            cats[cats.length - 1] = C_PERM;
+            for (int c : cats) {
+                seekCat = c;
+                seekSec = "";
+                note(CAT_NAMES[c], null, null);
+                LinearLayout b = new LinearLayout(this);
+                b.setOrientation(LinearLayout.VERTICAL);
+                try {
+                    switch (c) {
+                        case C_VEHICLE: catVehicle(b); break;
+                        case C_MAINT: catMaint(b); break;
+                        case C_HOME: catHome(b); break;
+                        case C_DOCK: catDock(b); break;
+                        case C_LOOK: catLook(b); break;
+                        case C_CONN: catConnection(b); break;
+                        case C_MAP: catMapWeather(b); break;
+                        case C_MUSIC: catMusic(b); break;
+                        case C_SYS: catSystem(b); break;
+                        case C_ABOUT: catAbout(b); break;
+                        case C_STYLE: catStyle(b); break;
+                        case C_PERM: catPerms(b); break;
+                    }
+                } catch (Throwable e) { Guard.log("Buscador, página " + c + ": " + e); }
+            }
+        } finally {
+            seekList = null;
+            seekSec = "";
+            h.removeCallbacks(chkTick);
+            h.removeCallbacks(permTick);
+        }
+        return out;
+    }
+
+    /** Sin tildes ni mayúsculas, para comparar. */
+    private static String plain(String t) {
+        return java.text.Normalizer.normalize(t, java.text.Normalizer.Form.NFD).replaceAll("\\p{Mn}+", "")
+            .toLowerCase(java.util.Locale.US).replace('\u0131', 'i');
+    }
+
+    private void catSearch(LinearLayout body) {
+        if (seekIndex == null) seekIndex = seekBuild();
+        final android.widget.EditText et = field();
+        et.setSingleLine(true);
+        et.setHint(I18n.t("Escribe lo que buscas, por ejemplo: mapa"));
+        et.setInputType(android.text.InputType.TYPE_CLASS_TEXT);
+        et.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        et.setBackground(round(CARD, 14));
+        et.setText(seekText);
+        et.setSelection(et.getText().length());
+        body.addView(et, new LinearLayout.LayoutParams(-1, -2));
+        final LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        // sitio debajo para poder subir el último resultado por encima del teclado
+        list.setPadding(0, (int) (12 * s), 0, (int) (300 * s));
+        body.addView(list, new LinearLayout.LayoutParams(-1, -2));
+        seekResults(list);
+        et.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+            public void onTextChanged(CharSequence c, int a, int b, int d) { }
+            public void afterTextChanged(android.text.Editable e) {
+                seekText = e.toString();
+                float keep = s;
+                s = uiS;
+                try { seekResults(list); } finally { s = keep; }
+            }
+        });
+        et.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            public boolean onEditorAction(TextView v, int id, android.view.KeyEvent ev) {
+                try { ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(v.getWindowToken(), 0); } catch (Throwable ignored) { }
+                return true;
+            }
+        });
+        et.post(new Runnable() { public void run() { if (settingsCat == C_SEARCH && et.getWindowToken() != null) seekKeyboard(et); } });
+    }
+
+    private void seekResults(LinearLayout list) {
+        list.removeAllViews();
+        String q = plain(seekText).trim();
+        if (q.length() == 0) return;
+        String[] words = q.split("\\s+");
+        ArrayList<ArrayList<String[]>> rank = new ArrayList<ArrayList<String[]>>();
+        for (int i = 0; i < 3; i++) rank.add(new ArrayList<String[]>());
+        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        for (String[] x : seekIndex) {
+            String cat = I18n.t(CAT_NAMES[Integer.parseInt(x[0])]);
+            String title = plain(x[2]), sec = plain(x[1] + " " + cat), all = title + " " + sec + " " + plain(x[3]);
+            boolean inTitle = true, inSec = true, ok = true;
+            for (String w : words) {
+                if (!title.contains(w)) inTitle = false;
+                if (!title.contains(w) && !sec.contains(w)) inSec = false;
+                if (!all.contains(w)) { ok = false; break; }
+            }
+            if (ok && seen.add(x[0] + "|" + x[1] + "|" + x[2])) rank.get(inTitle ? 0 : inSec ? 1 : 2).add(x);
+        }
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(round(CARD, 16));
+        card.setPadding((int) (18 * s), (int) (4 * s), (int) (18 * s), (int) (4 * s));
+        int n = 0;
+        for (ArrayList<String[]> g : rank) for (final String[] x : g) {
+            if (n++ >= 30) break;
+            String cat = I18n.t(CAT_NAMES[Integer.parseInt(x[0])]);
+            String where = x[2].equals(cat) && x[1].length() == 0 ? "" : x[1].length() == 0 || x[1].equals(x[2]) ? cat : cat + "  ·  " + x[1];
+            row(card, x[2], where, null, new Runnable() { public void run() {
+                seekWant = x;
+                seekHit = null;
+                seekSec = "";
+                settingsSub = null;
+                showSettings(Integer.parseInt(x[0]));
+            }});
+        }
+        if (n == 0) {
+            TextView t = tv("No encontramos nada con eso. Prueba con otra palabra.", 14, MUTED, false);
+            t.setSingleLine(false);
+            t.setPadding((int) (6 * s), (int) (8 * s), 0, 0);
+            list.addView(t);
+        } else list.addView(card, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    /** Lleva la página hasta lo que se eligió en el buscador y lo resalta un momento. */
+    private void seekShow(final android.widget.ScrollView sc, final View hit) {
+        final int gap = (int) (70 * s);
+        final android.graphics.drawable.Drawable was = hit.getBackground();
+        final android.graphics.drawable.Drawable mark = round(RED_DARK, 12);
+        sc.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            public boolean onPreDraw() {
+                if (sc.getHeight() == 0) return true;
+                sc.getViewTreeObserver().removeOnPreDrawListener(this);
+                try {
+                    android.graphics.Rect r = new android.graphics.Rect(0, 0, hit.getWidth(), hit.getHeight());
+                    sc.offsetDescendantRectToMyCoords(hit, r);
+                    sc.scrollTo(0, Math.max(0, sc.getScrollY() + r.top - gap));
+                    hit.setBackground(mark);
+                } catch (Throwable ignored) { }
+                return true;
+            }
+        });
+        h.postDelayed(new Runnable() { public void run() { if (hit.getBackground() == mark) hit.setBackground(was); } }, 2200);
     }
 
     /** Ajustes en vertical: las categorías van arriba, en una fila que se desliza, con la elegida a la vista. */
@@ -17573,6 +17785,12 @@ public class Main extends Activity {
             prefs.edit().putInt("font_size", i).apply(); rebuild(); showSettings(settingsCat);
         }});
         secThemeOwn(body);   // 2.42: lo propio del tema premium puesto (antes en Pantalla de inicio)
+        if (seekList != null) {   // buscador: sin armar las miniaturas de los temas
+            seekSec = "";
+            note("Temas gratis", null, null);
+            note("Temas premium", null, null);
+            return;
+        }
         TextView intro = tv("Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.", 13, MUTED, false);
         multiLine(intro);
         intro.setPadding((int) (6 * s), 0, (int) (6 * s), (int) (10 * s));
@@ -17676,6 +17894,8 @@ public class Main extends Activity {
         TextView h2 = tv(I18n.t(name).toUpperCase(I18n.loc), 11, MUTED, true);
         h2.setPadding((int) (6 * s), (int) (10 * s), 0, (int) (8 * s));
         body.addView(h2);
+        seekSec = I18n.t(name);
+        note(name, null, h2);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(CARD, 16));
@@ -17710,6 +17930,7 @@ public class Main extends Activity {
         }
         r.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
         card.addView(r, new LinearLayout.LayoutParams(-1, -2));
+        note(title, sub, r);
         return r;
     }
 
